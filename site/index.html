@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mitzpe HaOlam</title>
+<meta name="description" content="Monitor de Risco de Guerra. Protótipo com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout v2: leitura em camadas. Resumo em uma frase, depois um número grande por frente com explicação, e o detalhe técnico fica recolhido. Tema escuro único, por escolha. */
+:root{
+  color-scheme: dark;
+  --bg:#0E1311;
+  --surface:#151C18;
+  --surface-2:#1B231F;
+  --line:#2B3630;
+  --line-soft:#212A25;
+  --grid:rgba(201,154,69,.03);
+  --fg:#EDE7D8;
+  --muted:#ACB1A3;
+  --faint:#7F877A;
+  --accent:#D1A250;
+  --accent-soft:rgba(209,162,80,.12);
+  --on-accent:#17130B;
+  --st-estavel:#94A56B;
+  --st-tensao:#D1A250;
+  --st-alerta:#D97C42;
+  --st-guerra:#D0645A;
+  --st-guerra-bg:#3A1B18;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-he:"IBM Plex Sans Hebrew","Arial Hebrew","Noto Sans Hebrew",sans-serif;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.1875rem; --fs-xl:1.625rem; --fs-2xl:2.125rem; --fs-big:3.75rem;
+  --r:4px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;
+  color:var(--fg);font-family:var(--font-sans);font-size:var(--fs-md);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tag{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* Faixa fixa de demonstração: remover quando os dados reais entrarem */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--accent)}
+.demo-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--accent);color:var(--on-accent)}
+.demo-bar .wrap{padding-block:7px;text-align:center;font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.2em}
+
+/* Cabeçalho */
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px 14px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+.brand-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:.2em;line-height:1.1}
+.brand .he{font-family:var(--font-he);font-size:var(--fs-sm);color:var(--accent)}
+.brand .sub{font-size:var(--fs-sm);color:var(--muted)}
+.clock{display:flex;gap:18px;font-size:var(--fs-sm);color:var(--muted)}
+.clock strong{display:block;color:var(--fg);font-family:var(--font-mono);font-weight:500;font-size:var(--fs-md)}
+.classif{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.classif b{color:var(--accent);font-weight:500}
+
+nav.tabs{border-bottom:1px solid var(--line);background:rgba(21,28,24,.9)}
+nav.tabs .scroller{overflow-x:auto;scrollbar-width:none}
+nav.tabs .scroller::-webkit-scrollbar{display:none}
+nav.tabs ul{list-style:none;margin:0;padding:0;display:flex;min-width:max-content}
+nav.tabs a{display:block;padding:12px 14px;font-size:var(--fs-sm);font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:var(--fg)}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+
+main{padding-block:28px 48px}
+section.view{display:flex;flex-direction:column;gap:28px}
+
+/* Resumo do dia */
+.hero{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.hero h2{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2;text-wrap:balance}
+.hero p{margin:0;color:var(--muted);font-size:var(--fs-lg);max-width:62ch}
+.hero .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--st);color:var(--st);padding:4px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;white-space:nowrap}
+.chip .glyph{width:9px;height:9px;display:inline-block;background:var(--st)}
+.st-ESTAVEL{--st:var(--st-estavel)} .st-TENSAO{--st:var(--st-tensao)} .st-ALERTA{--st:var(--st-alerta)} .st-GUERRA{--st:var(--st-guerra)}
+/* forma diferente por estado: nunca só a cor */
+.st-ESTAVEL .glyph{border-radius:50%}
+.st-TENSAO .glyph{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.st-ALERTA .glyph{transform:rotate(45deg) scale(.85)}
+.st-GUERRA .glyph{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
+.chip.st-ALERTA .glyph,.st-ALERTA>.card-head .chip .glyph{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.chip .glyph{animation:none!important}}
+
+/* Cartões */
+.cards{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:920px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:18px;padding:20px;min-width:0;border-top:3px solid var(--st)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-head h3{margin:0;font-size:var(--fs-lg);font-weight:600;line-height:1.25}
+.card-head .parties{font-size:var(--fs-sm);color:var(--faint)}
+
+.headline{display:flex;flex-direction:column;gap:4px}
+.headline .big{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:var(--fs-big);font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--fg)}
+.headline .big small{font-size:.45em;color:var(--muted);margin-left:2px;letter-spacing:0}
+.headline .cap{font-size:var(--fs-md);color:var(--fg);max-width:34ch}
+.headline .human{font-size:var(--fs-sm);color:var(--muted)}
+
+/* Escala de risco: 3 faixas com marcador */
+.scale{display:flex;flex-direction:column;gap:6px}
+.scale-bar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:8px}
+.scale-bar span{border-radius:2px;opacity:.35}
+.scale-bar .z1{background:var(--st-estavel)} .scale-bar .z2{background:var(--st-tensao)} .scale-bar .z3{background:var(--st-alerta)}
+.scale-bar span.on{opacity:1}
+.scale-bar .mk{position:absolute;top:50%;width:4px;height:20px;background:var(--fg);transform:translate(-50%,-50%);border-radius:1px;box-shadow:0 0 0 2px var(--surface)}
+.scale-lbl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:var(--fs-xs);color:var(--faint)}
+.scale-lbl span:nth-child(2){text-align:center} .scale-lbl span:nth-child(3){text-align:right}
+
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini div{background:var(--surface-2);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;min-width:0}
+.mini .l{font-size:var(--fs-sm);color:var(--muted)}
+.mini .v{font-family:var(--font-mono);font-size:var(--fs-xl);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
+.mini .v small{font-size:.6em;color:var(--muted)}
+
+.trend{display:flex;flex-direction:column;gap:6px}
+.trend-txt{font-size:var(--fs-sm);color:var(--muted)}
+.trend-txt b{color:var(--fg);font-weight:600}
+.trend-txt .up{color:var(--st-alerta)} .trend-txt .down{color:var(--st-estavel)}
+.spark{position:relative;height:48px}
+.spark svg{width:100%;height:100%;display:block;overflow:visible}
+.spark .dot{position:absolute;right:-4px;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-50%)}
+
+.why h4{margin:0 0 8px;font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+.factors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.factors li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:var(--fs-sm);line-height:1.45}
+.factors .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:var(--surface-2);color:var(--muted)}
+.factors .d.up{color:var(--st-alerta)} .factors .d.down{color:var(--st-estavel)}
+.card-foot{margin-top:auto;padding-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:var(--r);color:var(--fg);padding:11px 14px;text-decoration:none;font-size:var(--fs-sm);font-weight:500;background:transparent;width:100%}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.war{background:var(--st-guerra-bg);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.war .l{font-size:var(--fs-sm);color:var(--muted)}
+.war .v{font-family:var(--font-mono);font-size:var(--fs-2xl);font-weight:500;line-height:1.1}
+
+/* Como ler */
+.howto{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+@media (min-width:760px){.howto{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.howto>div{padding:16px 18px;min-width:0}
+.howto>div+div{border-top:1px solid var(--line-soft)}
+@media (min-width:760px){.howto>div+div{border-top:0;border-left:1px solid var(--line-soft)}}
+.howto h4{margin:0 0 4px;font-size:var(--fs-md);font-weight:600}
+.howto p{margin:0;font-size:var(--fs-sm);color:var(--muted)}
+
+/* Status */
+.status{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:var(--fs-sm);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.status b{color:var(--fg);font-weight:500}
+.sources{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.sources li{font-size:var(--fs-xs);border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-flex;gap:6px;align-items:center}
+.sources li.off{color:var(--faint);border-style:dashed}
+.sources li::before{content:"●";font-size:8px;color:var(--st-estavel)}
+.sources li.off::before{content:"○";color:var(--faint)}
+
+/* Página de frente */
+.back{font-size:var(--fs-sm);text-decoration:none}
+.detail-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.detail-head h2{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2}
+.grid2{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:920px){.grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px}
+.panel h3{margin:0;font-size:var(--fs-lg);font-weight:600}
+.panel .lead{margin:0;color:var(--muted);font-size:var(--fs-sm);max-width:62ch}
+.story{font-size:var(--fs-md);margin:0;max-width:60ch}
+.story b{font-family:var(--font-mono);font-weight:500;color:var(--accent)}
+
+.chart{width:100%;margin-inline:-4px}
+.chart svg{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-xs);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid var(--accent)}
+.legend i.l7{border-top-style:dashed;border-color:var(--fg)}
+.legend i.l1{border-top-style:dotted;border-color:var(--muted)}
+.legend i.band{height:8px;border:0;background:rgba(209,162,80,.2)}
+
+.push{display:flex;flex-direction:column;gap:0}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:var(--fs-sm)}
+.prow:last-child{border-bottom:0}
+.prow small{display:block;color:var(--faint);font-size:var(--fs-xs)}
+.bar{position:relative;height:10px;background:var(--line-soft);border-radius:2px}
+.bar .zero{position:absolute;top:-4px;bottom:-4px;left:50%;width:1px;background:var(--faint)}
+.bar .fill{position:absolute;top:0;bottom:0;background:var(--st-alerta);border-radius:2px}
+.bar .fill.neg{background:var(--st-estavel)}
+.bar-lbl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;font-size:var(--fs-xs);color:var(--faint)}
+.bar-lbl span:last-child{display:flex;justify-content:space-between}
+
+.vs{display:flex;flex-direction:column;gap:12px}
+.vs-row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:var(--fs-sm)}
+.vs-track{position:relative;height:8px;background:var(--line-soft);border-radius:4px}
+.vs-track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.vs-track .fill.m2{background:var(--fg)} .vs-track .fill.m3{background:var(--faint)}
+.vs-row .n{font-family:var(--font-mono);text-align:right}
+
+details.tech{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+details.tech summary{cursor:pointer;padding:14px 18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary::after{content:"+";font-family:var(--font-mono);color:var(--accent)}
+details.tech[open] summary::after{content:"−"}
+details.tech .in{padding:0 18px 18px;display:flex;flex-direction:column;gap:10px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:var(--fs-sm)}
+.kv span:nth-child(even){font-family:var(--font-mono);text-align:right}
+.kv span:nth-child(odd){color:var(--muted)}
+
+/* Histórico */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.kpi .l{font-size:var(--fs-sm);color:var(--muted)}
+.kpi .v{font-family:var(--font-mono);font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:var(--fs-xs);color:var(--faint)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:var(--fs-sm)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+th{font-size:var(--fs-xs);color:var(--muted);font-weight:600;background:var(--surface-2)}
+td.n,th.n{text-align:right} td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Texto longo */
+.prose{max-width:68ch;display:flex;flex-direction:column;gap:14px}
+.prose h2{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2}
+.prose h3{margin:16px 0 0;font-size:var(--fs-lg);font-weight:600}
+.prose p{margin:0}
+.prose .intro{font-size:var(--fs-lg);color:var(--muted)}
+.formula{font-family:var(--font-mono);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);padding:12px 14px;overflow-x:auto;white-space:pre;font-size:var(--fs-sm)}
+.deftable td,.deftable th{white-space:normal;vertical-align:top}
+.deftable table{min-width:560px}
+
+.scen{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:7px 12px;font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:500}
+
+/* Bandeiras (desenhadas em SVG, domínio público) */
+.flags{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flags .side{display:inline-flex;gap:3px}
+.flags .vs{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--faint);padding:0 2px}
+.flag{width:27px;height:18px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(237,231,216,.18)}
+.flags.lg .flag{width:39px;height:26px}
+
+/* Mapa de pontos */
+.map-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.map-wrap{position:relative;width:100%}
+.map-wrap canvas{display:block;width:100%;height:auto}
+.hot{position:absolute;transform:translate(-50%,-50%);text-decoration:none;color:var(--fg)}
+.hot .ring{display:block;width:22px;height:22px;border-radius:50%;border:2px solid var(--st);background:color-mix(in srgb,var(--st) 25%,transparent)}
+.hot .lbl{position:absolute;left:28px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(14,19,17,.92);border:1px solid var(--line);border-radius:var(--r);padding:4px 9px;font-size:var(--fs-sm);display:none}
+.hot .lbl b{font-family:var(--font-mono);font-weight:500;color:var(--st);margin-left:6px}
+.hot.left .lbl{left:auto;right:28px}
+.hot:hover .ring,.hot:focus-visible .ring{box-shadow:0 0 0 4px rgba(237,231,216,.15)}
+@media (min-width:720px){.hot .lbl{display:block}}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:var(--fs-sm)}
+.map-legend a{display:inline-flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none}
+.map-legend a:hover{color:var(--accent)}
+.map-legend .dotk{width:10px;height:10px;border-radius:50%;background:var(--st)}
+.map-legend b{font-family:var(--font-mono);font-weight:500}
+.map-cap{font-size:var(--fs-xs);color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (min-width:720px){.map-legend{display:none}}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:8px 12px;z-index:30}
+.skip:focus{left:16px;top:44px}
+
+footer.foot{border-top:1px solid var(--line)}
+footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:var(--fs-xs);color:var(--faint)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#app">Pular para o conteúdo</a>
+<div class="demo-bar" role="status"><div class="wrap">DEMONSTRAÇÃO · DADOS FICTÍCIOS</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#painel">
+      <span class="brand-row">
+        <h1>MITZPE HAOLAM</h1>
+        <span class="he" lang="he" dir="rtl">מצפה העולם</span>
+      </span>
+      <span class="sub">Monitor de Risco de Guerra</span>
+    </a>
+    <div class="clock" aria-label="Horário atual">
+      <div>UTC<strong id="clk-utc">--:--</strong></div>
+      <div>Brasília<strong id="clk-brt">--:--</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Seções">
+  <div class="wrap scroller"><ul id="nav"></ul></div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="classif">Classificação: <b>Ostensivo</b> · Protótipo, fase 1</span>
+    <span>Modelo estatístico experimental. Não é previsão garantida nem conselho de segurança.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ Utilidades ============ */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){var u=1-r(),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+var logit=function(p){return Math.log(p/(1-p))};
+var sig=function(x){return 1/(1+Math.exp(-x))};
+// Horizonte coerente: P(t) = 1 - exp(-λ·t). λ vem da probabilidade de 30 dias.
+function lambdaFrom30(p30){return -Math.log(1-p30)/30}
+function pAt(lambda,t){return 1-Math.exp(-lambda*t)}
+
+function pct(p){
+  var v=p*100;
+  if(v<0.1) return '&lt;0,1';
+  var d=v<10?1:0;
+  return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function pctTxt(p){return pct(p).replace('&lt;','<')+'%'}
+function num(x,d){return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function signed(x,d){return (x>0?'+':x<0?'−':'±')+num(Math.abs(x),d)}
+function pad(n){return String(n).padStart(2,'0')}
+function fmtDate(d){return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()}
+function fmtUTC(d){return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+// Brasília: UTC-3 fixo (sem horário de verão desde 2019)
+function toBRT(d){return new Date(d.getTime()-3*3600e3)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// Tradução leiga: "cerca de 1 em N"
+function umEm(p){
+  if(p<0.001) return 'menos de 1 chance em 1.000';
+  if(p>=0.5) return 'mais provável que sim do que não';
+  var n=Math.round(1/p);
+  return 'cerca de 1 chance em '+n.toLocaleString('pt-BR');
+}
+
+/* ============ latest.json de exemplo (FICTÍCIO) ============ */
+var GERADO_EM=new Date(Date.UTC(2026,10,29,18,0,0));
+var LATEST={
+  ficticio:true,
+  gerado_em:GERADO_EM.toISOString(),
+  proxima_coleta:new Date(GERADO_EM.getTime()+6*3600e3).toISOString(),
+  fontes:[
+    {nome:'GDELT Events 2.0',ativa:true},{nome:'GDELT GKG',ativa:true},
+    {nome:'Brent',ativa:true},{nome:'Ouro',ativa:true},{nome:'ITA',ativa:true},
+    {nome:'ILS',ativa:true},{nome:'RUB',ativa:true},{nome:'TWD',ativa:true},
+    {nome:'Polymarket',ativa:true},{nome:'Metaculus',ativa:false,motivo:'token não configurado'}
+  ],
+  frentes:[
+    {id:'ira-israel',nome:'Irã x Israel/EUA',curto:'Irã e Israel',partes:'Irã, Israel e EUA',seed:11,prior30:0.035,deriva:0.55,
+     contrib:[
+       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.62],['Ameaças','eventos CAMEO 13x',0.41],['Movimentação militar','eventos CAMEO 15x',0.18],
+       ['Tom das notícias','GDELT GKG',0.12],['Mercados','petróleo, ouro, shekel, defesa',0.09],
+       ['Mercados de previsão','Polymarket',0.15],['Ajuste de calibração','corrige exageros históricos',-0.21]],
+     mercados:{polymarket:0.15,metaculus:null},
+     fatores:[
+       ['up','Ameaças militares entre Irã e Israel estão 3,2 vezes acima do normal'],
+       ['up','Registros de uso de força no maior nível dos últimos 90 dias'],
+       ['up','Apostadores do Polymarket subiram de 11% para 15% em 24 horas']],
+     guerra:{dias:4,cessar30:0.58,ic:[0.41,0.73],fatores:[
+       ['up','Troca de ataques diretos confirmada por 2 agências independentes'],
+       ['down','Mediação de Omã e Catar anunciada nas últimas 24 horas'],
+       ['up','Petróleo 9% acima da média de 30 dias']]}},
+    {id:'russia-otan',nome:'Rússia x OTAN',curto:'Rússia e OTAN',partes:'Rússia e países da OTAN',seed:23,prior30:0.006,deriva:0.35,
+     contrib:[
+       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.38],['Ameaças','eventos CAMEO 13x',0.35],['Movimentação militar','eventos CAMEO 15x',0.22],
+       ['Tom das notícias','GDELT GKG',0.08],['Mercados','rublo, defesa',0.05],
+       ['Mercados de previsão','Polymarket',0.18],['Ajuste de calibração','corrige exageros históricos',-0.15]],
+     mercados:{polymarket:0.03,metaculus:null},
+     fatores:[
+       ['up','Drones invadindo o espaço aéreo de países da OTAN, 2,1 vezes acima do normal'],
+       ['up','Notícias sobre Rússia e OTAN mais tensas que em 92% dos últimos 90 dias'],
+       ['flat','Rublo estável: os mercados não mostram preocupação']]},
+    {id:'china-taiwan',nome:'China x Taiwan',curto:'China e Taiwan',partes:'China e Taiwan',seed:37,prior30:0.004,deriva:0.15,
+     contrib:[
+       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.02],['Ameaças','eventos CAMEO 13x',0.14],['Movimentação militar','eventos CAMEO 15x',0.31],
+       ['Tom das notícias','GDELT GKG',0.04],['Mercados','dólar taiwanês, defesa',-0.03],
+       ['Mercados de previsão','Polymarket',0.05],['Ajuste de calibração','corrige exageros históricos',-0.12]],
+     mercados:{polymarket:0.008,metaculus:null},
+     fatores:[
+       ['up','Movimentação militar chinesa 1,8 vezes acima do normal, após exercícios'],
+       ['flat','Ameaças diretas dentro da faixa normal'],
+       ['down','Dólar taiwanês e bolsas sem sinal de estresse']]}
+  ]
+};
+
+/* Lados, ponto no mapa e recorte regional de cada frente */
+var GEO={
+  'ira-israel':{lados:[['ir'],['il','us']],ponto:[44,32],janela:[22,68,17,46]},
+  'russia-otan':{lados:[['ru'],['nato']],ponto:[28,57],janela:[-14,62,34,72]},
+  'china-taiwan':{lados:[['cn'],['tw']],ponto:[121,24],janela:[92,138,8,46]}
+};
+LATEST.frentes.forEach(function(f){var g=GEO[f.id];f.lados=g.lados;f.ponto=g.ponto;f.janela=g.janela});
+
+/* ============ Bandeiras em SVG (desenhos simplificados; bandeiras nacionais são domínio público) ============ */
+var NOME_PAIS={ir:'Irã',il:'Israel',us:'Estados Unidos',ru:'Rússia',nato:'OTAN',cn:'China',tw:'Taiwan'};
+function star(cx,cy,r,rot){var p=[];for(var i=0;i<10;i++){var a=(rot||-90)*Math.PI/180+i*Math.PI/5,rr=i%2?r*.382:r;p.push((cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2))}return p.join(' ')}
+function flagSVG(k){
+  var b='';
+  if(k==='il'){b='<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="2.6" fill="#0038B8"/><rect y="15.4" width="30" height="2.6" fill="#0038B8"/><g fill="none" stroke="#0038B8" stroke-width=".9"><polygon points="15,6.4 18.1,11.8 11.9,11.8"/><polygon points="15,13.6 11.9,8.2 18.1,8.2"/></g>'}
+  else if(k==='ir'){b='<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#239F40"/><rect y="13.33" width="30" height="6.67" fill="#DA0000"/><path d="M15 7.6c-1.6.8-1.6 3.6 0 4.6 1.6-1 1.6-3.8 0-4.6zm-2.2.6c-1 1.2-.8 3.3.8 4.2m3.6-4.2c1 1.2.8 3.3-.8 4.2" fill="none" stroke="#DA0000" stroke-width=".7"/>'}
+  else if(k==='us'){b='<rect width="30" height="20" fill="#fff"/>';for(var i=0;i<7;i++)b+='<rect y="'+(i*20/6.5).toFixed(2)+'" width="30" height="1.54" fill="#B22234"/>';b+='<rect width="12" height="10.77" fill="#3C3B6E"/>';for(var r=0;r<4;r++)for(var c=0;c<5;c++)b+='<circle cx="'+(1.4+c*2.3+(r%2)*1.1).toFixed(1)+'" cy="'+(1.5+r*2.6).toFixed(1)+'" r=".45" fill="#fff"/>'}
+  else if(k==='ru'){b='<rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/>'}
+  else if(k==='nato'){b='<rect width="30" height="20" fill="#004990"/><circle cx="15" cy="10" r="4.2" fill="none" stroke="#fff" stroke-width=".7"/><polygon points="15,4 16.1,8.9 21,10 16.1,11.1 15,16 13.9,11.1 9,10 13.9,8.9" fill="#fff"/><g stroke="#fff" stroke-width=".7"><line x1="15" y1="1.6" x2="15" y2="3.2"/><line x1="15" y1="16.8" x2="15" y2="18.4"/><line x1="5.6" y1="10" x2="7.8" y2="10"/><line x1="22.2" y1="10" x2="24.4" y2="10"/></g>'}
+  else if(k==='cn'){b='<rect width="30" height="20" fill="#EE1C25"/><polygon points="'+star(5,5,3)+'" fill="#FFFF00"/>';[[10,2,18],[12,4,-5],[12,7,0],[10,9,18]].forEach(function(s){b+='<polygon points="'+star(s[0],s[1],1,s[2]-90)+'" fill="#FFFF00"/>'})}
+  else if(k==='tw'){b='<rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/>';var p=[];for(var j=0;j<24;j++){var a=j*Math.PI/12,rr=j%2?2.3:3.8;p.push((7.5+rr*Math.cos(a)).toFixed(2)+','+(5+rr*Math.sin(a)).toFixed(2))}b+='<polygon points="'+p.join(' ')+'" fill="#fff"/><circle cx="7.5" cy="5" r="2.05" fill="#000095"/><circle cx="7.5" cy="5" r="1.7" fill="#fff"/>'}
+  return '<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira: '+NOME_PAIS[k]+'"><title>'+NOME_PAIS[k]+'</title>'+b+'</svg>';
+}
+function flagsHTML(f,lg){return '<span class="flags'+(lg?' lg':'')+'"><span class="side">'+f.lados[0].map(flagSVG).join('')+'</span><span class="vs" aria-hidden="true">x</span><span class="side">'+f.lados[1].map(flagSVG).join('')+'</span></span>'}
+
+/* ============ Mapa de pontos ============
+   Grade de 1,5° gerada a partir do Natural Earth (domínio público), via world-atlas.
+   Códigos: . mar, # terra, i Irã, l Israel, u EUA, r Rússia, n OTAN, c China, t Taiwan */
+var DOTS={"S":1.5,"LON0":-180,"LAT0":82,"COLS":240,"rows":["57.2n2.15n3.26#.6#45.2r24.r56.","56.6n.2n.6n5.31#19.2n2.n2.4n43.r.4r53.","52.2n.n3.n2.8n2.34#24.3n.n51.3r51.","40.3n4.n7.3n2.8n6.32#58.2r21.4r28.r20.","42.7n.n2.2n.11n14.25#.#50.3r18.17r15.9r20.","37.6n6.n3.2n2.3n2.n20.23#50.2r18.16r.3r18.r25.","36.4n.9n3.3n4.2n.3n.3n13.21#51.2r9.2r4.r2.30r8.3r.2r21.","13.5u23.10n5.2n3.13n10.#.15#.#.2#29.5n16.2r7.3r.6r.50r14.","11.15u2n.12n3.8n2.2n2.n.n2.3n.2n.6n10.17#28.9n4r8.r7.3r2.3r.63r2.6r","3r7.16u18n.2n.4n.8n.3n3.2n2.5n7.14#32.10n7r2.r3.16r.70r",".6r2.2u2.13u38n6.5n.2n6.12#13.n19.11n3r2.2r.92r","4.r4.3u.13u39n3.8n9.#.6#12.6n17.6n2.4n3r.2r.92r.","6.2u4.14u34n12.5n9.7#32.8n2.6n98r.","9.17u32n10.4n15.5#31.9n2.6n85r2.9r4.","9.9u.3u2.3u30n11.7n48.9n3.2n2.84r5.2r3.r6.","14.4u10.3u27n10.5n3.2n46.2n.4n5.2n77r11.2r12.","14.2u.u11.3u26n11.10n37.3n7.n.3n3.n.3n74r12.4r11.","12.u18.2u29n7.11n37.2n6.2n7.4n2#71r13.4r12.","33.32n2.14n32.2#n2.2n6.n.n2.6n4#22r4#44r.r11.3r13.","34.31n2.16n31.2#.4n2.13n5#20r11#28r4c10r.r8.2r14.","35.46n.n35.3n.14n7#10r3#5r12#12r3#12r5c9r.r8.r15.","35.40n2.n3.2n37.15n11#5r26#3r12#3r3#r6c9r.r24.","38.21u18n4.3n33.12n2#4n12#4r26#2c18#10c2rc3r27.","37.26u10n2u2n2.n4.n34.5n3#n3#8n6#.7r2.20#6c19#9c3r3.r24.","37.28u5n.n3un.2n40.9n.4n#6n2.2r.7r2.20#7c15#13c2r3.#25.","37.28u4n4u3.n42.6n2.2n2.4#4n7.6r2.20#10c11#12c3r4.3#23.","37.28un7u41.8n6.2n3.6n9.2#2r3.19#14c3#15c#6.#.#24.","37.34u43.7n4.n4.2n.5n2.9n4#2.16#33c2#7.#26.","37.33u44.6n14.2n.12ni#i#3.13#30c5.#8.2#25.","39.31u44.5n9.2n4.n3.12n3i3.#2i11#29c.c3.2#7.#26.","39.30u51.7#15.n.6#11i10#29c4.2#5.3#26.","40.29u47.12#16.6#11i11#27c5.#3.3#29.","42.25u47.13#16.8#9i13#27c6.3#31.","42.3#3u#17u48.16#3.4#6.l8#9i11#29c5.2#32.","43.#.5#10u3.3u48.38#9i14#25c40.","44.9#3u9.u47.39#2.7i15#7c#17c39.","44.#.8#u10.2u44.32#.9#2.7i24#14c40.","45.#.8#11.u43.33#2.8#4.#3i25#14c40.","46.#.7#55.34#.10#.2#7.20#14c.t39.","49.6#9.3#3.#38.35#2.14#7.13#.5#3c2#6c3.t39.","50.5#5.2#6.#40.36#.13#8.11#3.6#c4#.c46.","16.u33.6#4.2#9.2#36.36#2.11#10.9#5.9#2.c46.","51.10#7.#2.2#2.#33.37#2.10#11.7#7.8#9.2#38.","54.7#48.37#2.8#13.6#8.9#8.2#38.","58.6#45.37#2.6#15.4#12.8#7.#39.","60.4#45.43#18.3#12.8#8.2#37.","62.2#8.#36.40#21.3#13.#.5#9.2#36.","63.#6.4#36.39#.4#17.2#12.#3.3#9.#38.","64.#2.#.3#.6#32.43#17.3#12.#3.#49.","66.#.13#31.41#20.#12.#14.#.#36.","68.14#31.8#2.30#20.#13.#9.#5.#36.","68.16#n29.2#8.28#32.#2.2#7.3#41.","68.16#n#41.24#34.#2.#6.3#42.","67.20#39.24#36.2#6.5#41.","67.19#40.23#37.2#5.5#42.","66.21#.#37.22#39.3#3.5#3.#5.2#31.","67.25#35.20#41.3#2.5#.#9.#.3#26.","66.29#33.18#42.3#10.#8.7#23.","66.31#31.18#44.#17.2#2.6#.2#19.","67.30#32.17#45.4#17.6#22.","67.30#32.17#51.2#.#2.2#9.2#2.#21.","68.28#33.18#55.#16.2#19.","69.26#34.18#61.#31.","69.25#34.19#60.4#3.2#24.","69.25#34.19#5.#50.2#.4#4.3#23.","71.23#34.19#3.3#49.10#2.3#23.","20.#52.21#34.17#4.4#48.16#21.#.","73.21#34.16#6.3#48.17#22.","73.20#36.14#6.3#46.21#12.#8.","73.19#38.14#5.3#44.24#20.","73.17#40.14#5.3#44.25#19.","73.15#42.12#8.#45.26#18.","73.15#42.12#54.26#18.","73.15#43.11#54.26#18.","72.15#44.10#56.25#18.","72.14#46.8#57.25#18.","72.13#47.7#58.6#6.12#19.","72.12#49.2#62.3#10.#.9#19.","72.10#129.#.7#20.","71.11#131.7#16.#3.","71.9#156.3#.","71.7#159.#2.","72.5#140.2#15.2#4.","70.7#140.#15.2#5.","70.6#156.2#6.","70.5#157.#7.","70.6#164.","70.5#165.","70.4#166.","71.3#166.","71.4#165.","240.","240."]};
+var GRADE=(function(){return DOTS.rows.map(function(r){return r.replace(/(\d+)(.)/g,function(m,n,c){return new Array(+n+1).join(c)})})})();
+var COR_PAIS={i:'ira-israel',l:'ira-israel',u:'ira-israel',r:'russia-otan',n:'russia-otan',c:'china-taiwan',t:'china-taiwan'};
+var COR_ESTADO={ESTAVEL:'#94A56B',TENSAO:'#D1A250',ALERTA:'#D97C42',GUERRA:'#D0645A'};
+function drawMap(cv,jan,foco){
+  var w=cv.parentNode.clientWidth; if(!w) return;
+  var lon0=jan[0],lon1=jan[1],lat0=jan[2],lat1=jan[3];
+  var h=Math.round(w*(lat1-lat0)/(lon1-lon0));
+  var dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr; cv.height=h*dpr; cv.style.height=h+'px';
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  var S=DOTS.S, px=w/(lon1-lon0)*S, rad=Math.max(0.8,Math.min(px*0.34,7));
+  var cores={}; LATEST.frentes.forEach(function(f){cores[f.id]=COR_ESTADO[estadoAtual(f)]});
+  for(var r=0;r<GRADE.length;r++){
+    var lat=DOTS.LAT0-(r+.5)*S; if(lat<lat0-S||lat>lat1+S) continue;
+    var row=GRADE[r], y=(lat1-lat)/(lat1-lat0)*h;
+    for(var c=0;c<row.length;c++){
+      var ch=row[c]; if(ch==='.') continue;
+      var lon=DOTS.LON0+(c+.5)*S; if(lon<lon0-S||lon>lon1+S) continue;
+      var x=(lon-lon0)/(lon1-lon0)*w, fid=COR_PAIS[ch];
+      // EUA e OTAN participam de mais de uma frente: ficam em tom neutro claro, sem cor de estado
+      if(ch==='u'||ch==='n'){ctx.fillStyle=(foco==='russia-otan'&&ch==='n')?cores[fid]:'#5E6A61';ctx.globalAlpha=1}
+      else if(fid&&(!foco||foco===fid)){ctx.fillStyle=cores[fid];ctx.globalAlpha=0.95}
+      else{ctx.fillStyle='#343F39';ctx.globalAlpha=1}
+      ctx.beginPath();ctx.arc(x,y,rad,0,6.2832);ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function posMapa(jan,p){return {x:(p[0]-jan[0])/(jan[1]-jan[0])*100,y:(jan[3]-p[1])/(jan[3]-jan[2])*100}}
+var MUNDO=[-170,180,-56,80];
+function mapaMundoHTML(){
+  var h='<div class="map-panel"><div class="map-wrap"><canvas id="map-world" aria-hidden="true"></canvas>';
+  LATEST.frentes.forEach(function(f){
+    var st=estadoAtual(f), p=posMapa(MUNDO,f.ponto), left=f.id==='russia-otan';
+    var val=st==='GUERRA'?'em guerra':pctTxt(f.p30);
+    h+='<a class="hot st-'+st+(left?' left':'')+'" href="#'+f.id+'" style="left:'+p.x.toFixed(2)+'%;top:'+p.y.toFixed(2)+'%" aria-label="'+f.nome+': '+NOME_ESTADO[st]+', '+val+'"><span class="ring"></span><span class="lbl">'+f.nome+'<b>'+val+'</b></span></a>';
+  });
+  h+='</div><div class="map-legend">';
+  LATEST.frentes.forEach(function(f){var st=estadoAtual(f);h+='<a class="st-'+st+'" href="#'+f.id+'"><span class="dotk"></span>'+f.nome+' <b>'+(st==='GUERRA'?'em guerra':pctTxt(f.p30))+'</b></a>'});
+  h+='</div><div class="map-cap"><span>Países em cor: lado principal de cada frente, na cor do seu estado. Em cinza claro: EUA e demais membros da OTAN. Chance em 30 dias.</span><span>Mapa: Natural Earth</span></div></div>';
+  return h;
+}
+
+/* Suposição: limites de estado pela probabilidade de 30 dias (a especificação não define). */
+var LIM={tensao:0.01,alerta:0.08};
+function estadoDe(p30){return p30>=LIM.alerta?'ALERTA':p30>=LIM.tensao?'TENSAO':'ESTAVEL'}
+var NOME_ESTADO={ESTAVEL:'ESTÁVEL',TENSAO:'TENSÃO',ALERTA:'ALERTA',GUERRA:'GUERRA ATIVA'};
+// posição na escala: cada faixa ocupa 1/3, alerta vai de 8% a 30%
+function posEscala(p){
+  if(p<LIM.tensao) return (p/LIM.tensao)/3;
+  if(p<LIM.alerta) return 1/3+((p-LIM.tensao)/(LIM.alerta-LIM.tensao))/3;
+  return 2/3+Math.min(1,(p-LIM.alerta)/(0.30-LIM.alerta))/3;
+}
+
+var DIAS=90, MEIA_IC=0.55;
+LATEST.frentes.forEach(function(f){
+  var L=logit(f.prior30)+f.contrib.reduce(function(s,c){return s+c[2]},0);
+  f.L=L; f.p30=sig(L); f.lambda=lambdaFrom30(f.p30);
+  f.p7=pAt(f.lambda,7); f.p1=pAt(f.lambda,1);
+  f.ic30=[sig(L-MEIA_IC),sig(L+MEIA_IC)];
+  f.estadoBase=estadoDe(f.p30);
+  var r=mulberry32(f.seed), cur=L, alvo=L-f.deriva, s=new Array(DIAS);
+  s[DIAS-1]=L;
+  for(var i=DIAS-2;i>=0;i--){cur=cur+(alvo-cur)*0.05+gauss(r)*0.09;s[i]=cur}
+  f.serie=s.map(function(l){var p=sig(l),lam=lambdaFrom30(p);return{p30:p,p7:pAt(lam,7),p1:pAt(lam,1),lo:sig(l-MEIA_IC),hi:sig(l+MEIA_IC)}});
+  f.delta7=f.p30-f.serie[DIAS-8].p30;
+});
+
+var cenario='base';
+try{cenario=localStorage.getItem('mh-cenario')||'base'}catch(e){}
+function estadoAtual(f){return (cenario==='guerra'&&f.guerra)?'GUERRA':f.estadoBase}
+
+var VIEWS=[
+  {id:'painel',nome:'Hoje'},
+  {id:'ira-israel',nome:'Irã x Israel'},
+  {id:'russia-otan',nome:'Rússia x OTAN'},
+  {id:'china-taiwan',nome:'China x Taiwan'},
+  {id:'historico',nome:'Acertos'},
+  {id:'metodologia',nome:'Como funciona'},
+  {id:'sobre',nome:'Sobre'}
+];
+var app=document.getElementById('app');
+
+function chip(st){return '<span class="chip st-'+st+'"><span class="glyph" aria-hidden="true"></span>'+NOME_ESTADO[st]+'</span>'}
+function seta(t){return t==='up'?'▲':t==='down'?'▼':'●'}
+function setaTxt(t){return t==='up'?'aumenta o risco':t==='down'?'reduz o risco':'neutro'}
+
+function sparkSVG(vals){
+  var max=Math.max.apply(null,vals)*1.1, min=Math.min.apply(null,vals)*0.9, n=vals.length;
+  var y=function(v){return 48-(v-min)/(max-min)*44-2};
+  var pts=vals.map(function(v,i){return (i/(n-1)*300).toFixed(1)+','+y(v).toFixed(1)});
+  return {svg:'<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 L'+pts.join(' L')+' L300,48 Z" fill="rgba(209,162,80,.10)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#D1A250" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>',
+          dotTop:(y(vals[n-1])/48*100).toFixed(1)};
+}
+
+function escalaHTML(f){
+  var z=f.estadoBase==='ESTAVEL'?1:f.estadoBase==='TENSAO'?2:3;
+  return '<div class="scale" aria-hidden="true"><div class="scale-bar"><span class="z1'+(z===1?' on':'')+'"></span><span class="z2'+(z===2?' on':'')+'"></span><span class="z3'+(z===3?' on':'')+'"></span><i class="mk" style="left:'+(posEscala(f.p30)*100).toFixed(1)+'%"></i></div><div class="scale-lbl"><span>Estável</span><span>Tensão</span><span>Alerta</span></div></div>';
+}
+function tendenciaTxt(f){
+  var d=f.delta7*100, dir=d>0.05?'up':d<-0.05?'down':'flat';
+  if(dir==='flat') return '<span class="trend-txt"><b>Estável</b> na última semana</span>';
+  return '<span class="trend-txt"><span class="'+dir+'" aria-hidden="true">'+seta(dir)+'</span> <b>'+(dir==='up'?'Subiu ':'Caiu ')+num(Math.abs(d),1)+' ponto'+(Math.abs(d)>=1.95?'s':'')+'</b> na última semana</span>';
+}
+function fatoresHTML(list){
+  return '<ul class="factors">'+list.map(function(x){return '<li><span class="d '+x[0]+'" role="img" aria-label="'+setaTxt(x[0])+'">'+seta(x[0])+'</span><span>'+esc(x[1])+'</span></li>'}).join('')+'</ul>';
+}
+
+function cardHTML(f){
+  var st=estadoAtual(f), h='<article class="card st-'+st+'" aria-labelledby="t-'+f.id+'">';
+  h+='<div class="card-head"><div style="display:flex;flex-direction:column;gap:8px">'+flagsHTML(f)+'<div><h3 id="t-'+f.id+'">'+f.nome+'</h3><div class="parties">'+f.partes+'</div></div></div>'+chip(st)+'</div>';
+  if(st==='GUERRA'){
+    var g=f.guerra;
+    h+='<div class="headline"><span class="big">'+g.dias+'<small> dias</small></span><span class="cap">de conflito aberto entre '+f.curto+'.</span></div>';
+    h+='<div class="war"><div><span class="l">Chance de cessar-fogo em 30 dias</span><div class="v">'+pct(g.cessar30)+'%</div></div><div><span class="l">Margem</span><div class="num" style="font-size:var(--fs-md)">'+pctTxt(g.ic[0])+' a '+pctTxt(g.ic[1])+'</div></div></div>';
+  }else{
+    h+='<div class="headline"><span class="big">'+pct(f.p30)+'<small>%</small></span><span class="cap">de chance de troca de ataques diretos nos próximos 30 dias.</span><span class="human">Ou seja, '+umEm(f.p30)+'.</span></div>';
+    h+=escalaHTML(f);
+    h+='<div class="mini"><div><span class="l">Próximas 24 horas</span><span class="v">'+pct(f.p1)+'<small>%</small></span></div><div><span class="l">Próximos 7 dias</span><span class="v">'+pct(f.p7)+'<small>%</small></span></div></div>';
+  }
+  var sp=sparkSVG(f.serie.slice(-30).map(function(x){return x.p30}));
+  h+='<div class="trend">'+tendenciaTxt(f)+'<div class="spark">'+sp.svg+'<span class="dot" style="top:'+sp.dotTop+'%" aria-hidden="true"></span></div></div>';
+  h+='<div class="why"><h4>Por que este número</h4>'+fatoresHTML(st==='GUERRA'?f.guerra.fatores:f.fatores)+'</div>';
+  h+='<div class="card-foot"><a class="btn" href="#'+f.id+'">Entender esta frente <span aria-hidden="true">→</span></a></div>';
+  return h+'</article>';
+}
+
+function resumo(){
+  var c={ESTAVEL:0,TENSAO:0,ALERTA:0,GUERRA:0};
+  LATEST.frentes.forEach(function(f){c[estadoAtual(f)]++});
+  var ext=['nenhuma','uma','duas','três'], partes=[];
+  if(c.GUERRA) partes.push(ext[c.GUERRA]+' em guerra ativa');
+  if(c.ALERTA) partes.push(ext[c.ALERTA]+' em alerta');
+  if(c.TENSAO) partes.push(ext[c.TENSAO]+' em tensão');
+  if(c.ESTAVEL) partes.push(ext[c.ESTAVEL]+(c.ESTAVEL>1?' estáveis':' estável'));
+  var frase=partes.length>1?partes.slice(0,-1).join(', ')+' e '+partes[partes.length-1]:partes[0];
+  frase=frase.charAt(0).toUpperCase()+frase.slice(1);
+  var maior=LATEST.frentes.slice().sort(function(a,b){return b.p30-a.p30})[0];
+  var sub=c.GUERRA?'O conflito entre '+LATEST.frentes.find(function(f){return estadoAtual(f)==='GUERRA'}).curto+' está em curso. As outras frentes seguem sendo monitoradas.'
+    :'A frente mais arriscada hoje é '+maior.curto+': '+pctTxt(maior.p30)+' de chance de troca de ataques diretos em 30 dias. Nenhuma guerra aberta entre essas partes no momento.';
+  return {frase:frase+'.',sub:sub};
+}
+
+function viewPainel(){
+  var r=resumo(), g=new Date(LATEST.gerado_em), p=new Date(LATEST.proxima_coleta);
+  var h='<section class="view">';
+  h+='<div class="hero"><span class="tag">Situação em '+fmtDate(toBRT(g))+', '+fmtUTC(toBRT(g))+' de Brasília</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p></div>';
+  h+=mapaMundoHTML();
+  h+='<div class="cards">'+LATEST.frentes.map(cardHTML).join('')+'</div>';
+  h+='<div class="howto"><div><h4>O que conta como guerra</h4><p>Os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>Notícias do mundo todo (GDELT), mercados financeiros e mercados de previsão, comparados com o histórico de cada região. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
+  var at=LATEST.fontes.filter(function(x){return x.ativa}).length;
+  h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+LATEST.fontes.length+'</b></span><ul class="sources">';
+  LATEST.fontes.forEach(function(x){h+='<li class="'+(x.ativa?'':'off')+'">'+esc(x.nome)+(x.ativa?'':' · fora do ar')+'</li>'});
+  h+='</ul></div>';
+  h+='<div class="scen"><span>Teste do protótipo:</span><div class="seg" role="group" aria-label="Cenário de teste"><button type="button" data-sc="base" aria-pressed="'+(cenario==='base')+'">Cenário normal</button><button type="button" data-sc="guerra" aria-pressed="'+(cenario==='guerra')+'">Simular guerra no Irã</button></div></div>';
+  return h+'</section>';
+}
+
+function lineChart(f,w){
+  var H=w<520?220:280, m={l:44,r:12,t:12,b:28}, iw=w-m.l-m.r, ih=H-m.t-m.b, s=f.serie, n=s.length;
+  var maxV=Math.max.apply(null,s.map(function(x){return x.hi}));
+  var steps=[0.001,0.002,0.005,0.01,0.02,0.025,0.05,0.1];
+  var step=steps.find(function(st){return maxV/st<=5})||0.1;
+  var top=Math.ceil(maxV/step)*step;
+  var X=function(i){return m.l+i/(n-1)*iw}, Y=function(v){return m.t+ih-(v/top)*ih};
+  var g='<svg width="'+w+'" height="'+H+'" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Chances em '+f.nome+' nos últimos 90 dias">';
+  for(var v=0;v<=top+1e-9;v+=step){
+    g+='<line x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#212A25"/>';
+    g+='<text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="end">'+(v<1e-9?'0%':pctTxt(v))+'</text>';
+  }
+  [0,30,60,89].forEach(function(i){
+    var d=new Date(GERADO_EM.getTime()-(89-i)*864e5), anc=i===0?'start':i===89?'end':'middle';
+    g+='<text x="'+X(i)+'" y="'+(H-8)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="'+anc+'">'+(i===89?'hoje':pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1))+'</text>';
+  });
+  var band='M'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x.hi).toFixed(1)}).join(' L')+' L'+s.slice().reverse().map(function(x,j){return X(n-1-j).toFixed(1)+','+Y(x.lo).toFixed(1)}).join(' L')+' Z';
+  g+='<path d="'+band+'" fill="rgba(209,162,80,.13)"/>';
+  function line(k,col,dash,wd){return '<polyline points="'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x[k]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+  g+=line('p1','#ACB1A3','1.5 3',1.5)+line('p7','#EDE7D8','5 4',1.5)+line('p30','#D1A250',null,2.25);
+  g+='<circle cx="'+X(n-1)+'" cy="'+Y(s[n-1].p30)+'" r="4.5" fill="#D1A250"/>';
+  return g+'</svg>';
+}
+
+function viewFrente(f){
+  var st=estadoAtual(f), h='<section class="view">';
+  h+='<a class="back" href="#painel">← Voltar para o resumo</a>';
+  h+='<div class="detail-head">'+flagsHTML(f,true)+'<h2>'+f.nome+'</h2>'+chip(st)+'</div>';
+  h+='<div class="grid2">';
+  h+='<div class="panel">';
+  if(st==='GUERRA'){
+    h+='<div class="headline"><span class="big">'+f.guerra.dias+'<small> dias</small></span><span class="cap">de conflito aberto.</span></div>';
+    h+='<div class="war"><div><span class="l">Chance de cessar-fogo em 30 dias</span><div class="v">'+pct(f.guerra.cessar30)+'%</div></div><div><span class="l">Margem</span><div class="num">'+pctTxt(f.guerra.ic[0])+' a '+pctTxt(f.guerra.ic[1])+'</div></div></div>';
+    h+='<p class="lead">Com a guerra em curso, o site para de mostrar a chance de começar e passa a acompanhar a duração e a chance de cessar-fogo. O gráfico abaixo mostra o período anterior.</p>';
+  }else{
+    h+='<div class="headline"><span class="big">'+pct(f.p30)+'<small>%</small></span><span class="cap">de chance de troca de ataques diretos nos próximos 30 dias.</span><span class="human">Ou seja, '+umEm(f.p30)+'. A margem de incerteza vai de '+pctTxt(f.ic30[0])+' a '+pctTxt(f.ic30[1])+'.</span></div>';
+    h+=escalaHTML(f);
+    h+='<div class="mini"><div><span class="l">Próximas 24 horas</span><span class="v">'+pct(f.p1)+'<small>%</small></span></div><div><span class="l">Próximos 7 dias</span><span class="v">'+pct(f.p7)+'<small>%</small></span></div></div>';
+  }
+  h+='</div>';
+  h+='<div class="panel"><h3>O que está acontecendo</h3><div class="map-wrap"><canvas id="map-reg" data-f="'+f.id+'" role="img" aria-label="Mapa da região: '+f.partes+'"></canvas></div>';
+  h+='<p class="story">Historicamente, a chance de '+f.curto+' trocarem ataques em um mês qualquer é de <b>'+pctTxt(f.prior30)+'</b>. Os sinais das últimas semanas '+(f.p30>f.prior30?'elevam':'reduzem')+' esse número para <b>'+pctTxt(f.p30)+'</b>.</p>';
+  h+='<div class="why"><h4>Principais mudanças nas últimas 24 horas</h4>'+fatoresHTML(st==='GUERRA'?f.guerra.fatores:f.fatores)+'</div></div>';
+  h+='</div>';
+
+  h+='<div class="panel"><h3>Como a chance mudou nos últimos 90 dias</h3><p class="lead">A linha cheia é a chance em 30 dias. A faixa clara mostra a margem de incerteza.</p><div class="chart" id="chart" data-f="'+f.id+'"></div>';
+  h+='<div class="legend"><span><i></i>30 dias</span><span><i class="l7"></i>7 dias</span><span><i class="l1"></i>24 horas</span><span><i class="band"></i>margem de incerteza</span></div></div>';
+
+  var maxAbs=Math.max.apply(null,f.contrib.map(function(c){return Math.abs(c[2])}))*1.1;
+  h+='<div class="grid2">';
+  h+='<div class="panel"><h3>O que empurra o número</h3><p class="lead">Partindo do histórico, cada sinal empurra a chance para cima ou para baixo.</p><div class="push">';
+  f.contrib.forEach(function(c){
+    var v=c[2], w=Math.abs(v)/maxAbs*50, fill=v>=0?'left:50%;width:'+w+'%':'right:50%;width:'+w+'%';
+    h+='<div class="prow"><span>'+esc(c[0])+'<small>'+esc(c[1])+'</small></span><span class="bar" role="img" aria-label="'+(v>=0?'aumenta':'reduz')+'"><span class="zero"></span><span class="fill'+(v<0?' neg':'')+'" style="'+fill+'"></span></span></div>';
+  });
+  h+='</div><div class="bar-lbl"><span></span><span><span>◂ reduz</span><span>aumenta ▸</span></span></div></div>';
+
+  var mx=Math.max(f.p30,f.mercados.polymarket||0,f.prior30)*1.2;
+  function tr(cls,v){return '<span class="vs-track"><span class="fill '+cls+'" style="width:'+(v/mx*100).toFixed(1)+'%"></span></span>'}
+  h+='<div class="panel"><h3>O que dizem os outros</h3><p class="lead">Comparação com quem aposta dinheiro nessa pergunta e com o histórico puro.</p><div class="vs">';
+  h+='<div class="vs-row"><span><b>Este modelo</b></span>'+tr('',f.p30)+'<span class="n">'+pctTxt(f.p30)+'</span></div>';
+  h+='<div class="vs-row"><span>Polymarket</span>'+tr('m2',f.mercados.polymarket)+'<span class="n">'+pctTxt(f.mercados.polymarket)+'</span></div>';
+  h+='<div class="vs-row"><span class="muted">Metaculus</span><span class="vs-track"></span><span class="n muted">sem dado</span></div>';
+  h+='<div class="vs-row"><span>Só o histórico</span>'+tr('m3',f.prior30)+'<span class="n">'+pctTxt(f.prior30)+'</span></div>';
+  h+='</div><p class="lead">Metaculus aparece fora do ar neste exemplo, para mostrar como o site lida com uma fonte que falha.</p></div>';
+  h+='</div>';
+
+  h+='<details class="tech"><summary>Detalhes técnicos</summary><div class="in"><div class="kv">';
+  h+='<span>Taxa de risco diária λ</span><span>'+num(f.lambda,5)+'</span>';
+  h+='<span>Fórmula dos horizontes</span><span>P(t) = 1 − e^(−λt)</span>';
+  h+='<span>Log-odds do prior</span><span>'+num(logit(f.prior30),2).replace('-','−')+'</span>';
+  f.contrib.forEach(function(c){h+='<span>'+esc(c[0])+'</span><span>'+signed(c[2],2)+'</span>'});
+  h+='<span>Log-odds final</span><span>'+num(f.L,2).replace('-','−')+'</span>';
+  h+='<span>Intervalo de 80% (30 dias)</span><span>'+pctTxt(f.ic30[0])+' a '+pctTxt(f.ic30[1])+'</span>';
+  h+='<span>Variação em 7 dias</span><span>'+signed(f.delta7*100,2)+' p.p.</span>';
+  h+='</div></div></details>';
+  return h+'</section>';
+}
+
+function historico(){
+  var rows=[];
+  for(var w=10;w>=1;w--){
+    LATEST.frentes.forEach(function(f){
+      var di=DIAS-1-7*w; if(di<0) return;
+      var emit=new Date(GERADO_EM.getTime()-(DIAS-1-di)*864e5);
+      rows.push({f:f,emit:emit,venc:new Date(emit.getTime()+7*864e5),p:f.serie[di].p7,base:pAt(lambdaFrom30(f.prior30),7),res:0});
+    });
+  }
+  return rows;
+}
+function viewHistorico(){
+  var rows=historico(), bm=0, bb=0;
+  rows.forEach(function(r){bm+=Math.pow(r.p-r.res,2);bb+=Math.pow(r.base-r.res,2)});
+  bm/=rows.length; bb/=rows.length;
+  var h='<section class="view"><div class="prose"><h2>Acertos e erros</h2><p class="intro">Cada previsão fica registrada. Quando o prazo vence, conferimos o que aconteceu. Assim dá para saber se o site merece confiança.</p></div>';
+  h+='<div class="kpis">';
+  h+='<div class="kpi"><div class="l">Nota do modelo</div><div class="v">'+num(bm,4)+'</div><div class="s">Brier score: 0 é perfeito</div></div>';
+  h+='<div class="kpi"><div class="l">Nota só com o histórico</div><div class="v">'+num(bb,4)+'</div><div class="s">referência para comparar</div></div>';
+  h+='<div class="kpi"><div class="l">Previsões conferidas</div><div class="v">'+rows.length+'</div><div class="s">3 frentes, 10 semanas</div></div>';
+  h+='<div class="kpi"><div class="l">Guerras ocorridas</div><div class="v">0</div><div class="s">no período</div></div>';
+  h+='</div>';
+  h+='<p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Quando nada acontece, qualquer previsão baixa tira nota boa. Por isso o site sempre mostra a nota do modelo ao lado da nota de quem só olha o histórico: o modelo só vale a pena se fizer melhor que isso.</p>';
+  h+='<div class="table-wrap"><table><thead><tr><th>Feita em</th><th>Prazo até</th><th>Frente</th><th class="n">Chance em 7 dias</th><th class="n">Só histórico</th><th>O que aconteceu</th><th class="n">Brier</th></tr></thead><tbody>';
+  rows.slice().reverse().forEach(function(r){
+    h+='<tr><td class="num">'+fmtDate(r.emit)+'</td><td class="num">'+fmtDate(r.venc)+'</td><td>'+r.f.nome+'</td><td class="n">'+pctTxt(r.p)+'</td><td class="n">'+pctTxt(r.base)+'</td><td>Não ocorreu</td><td class="n">'+num(Math.pow(r.p,2),4)+'</td></tr>';
+  });
+  return h+'</tbody></table></div></section>';
+}
+
+function viewMetodologia(){
+  return '<section class="view"><div class="prose">'+
+  '<h2>Como funciona</h2>'+
+  '<p class="intro">Em uma frase: partimos de quantas vezes cada par de países já trocou ataques no passado e ajustamos esse número com o que está acontecendo agora nas notícias e nos mercados.</p>'+
+  '<p>O objetivo é ser bem calibrado. Quando o site diz 30%, o evento deve acontecer em cerca de 30% dos casos. Guerras entre países são raras, então o modelo usa poucos sinais, todos testados contra o passado.</p>'+
+  '<h3>1. O que conta como guerra</h3>'+
+  '<p>A parte A ataca o território ou as forças da parte B, e a parte B responde atacando a parte A, tudo em até 7 dias, com confirmação de pelo menos 2 fontes independentes.</p>'+
+  '<div class="table-wrap deftable"><table><thead><tr><th>Frente</th><th>Conta</th><th>Não conta</th></tr></thead><tbody>'+
+  '<tr><td>Irã x Israel/EUA</td><td>Ataque do Irã a Israel ou a forças dos EUA, com resposta direta</td><td>Ataques só de grupos aliados (Hezbollah, Houthis, milícias)</td></tr>'+
+  '<tr><td>Rússia x OTAN</td><td>Ataque russo a um país da OTAN, com resposta militar</td><td>Drone que cai por erro sem resposta; sabotagem sem autor; a guerra na Ucrânia</td></tr>'+
+  '<tr><td>China x Taiwan</td><td>Ataque da China a Taiwan, com resposta taiwanesa</td><td>Exercícios, voos perto da ilha, bloqueio sem disparos</td></tr>'+
+  '</tbody></table></div>'+
+  '<h3>2. Ponto de partida: o histórico</h3>'+
+  '<p>Cada frente começa com a taxa-base, a frequência com que esse par trocou ataques no passado, segundo as bases UCDP e ACLED. Os cálculos usam log-odds, uma escala onde as evidências podem ser somadas.</p>'+
+  '<div class="formula">logit(p) = ln( p / (1 − p) )\nL = logit(histórico) + Σ peso × sinal</div>'+
+  '<h3>3. Os sinais de agora</h3>'+
+  '<p>O que importa é o quanto algo foge do normal. Contamos notícias de ameaças, movimentação militar e uso de força (base GDELT) e comparamos com a média dos últimos 90 dias. Tom das notícias e mercados (petróleo, ouro, ações de defesa, moedas) entram do mesmo jeito. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
+  '<h3>4. Mercados de previsão e ajuste final</h3>'+
+  '<p>O resultado é combinado com plataformas onde pessoas apostam nesses eventos (Polymarket, Metaculus), com peso conforme o histórico de acerto de cada uma. No fim, um ajuste de calibração corrige exageros que o modelo mostrou no passado.</p>'+
+  '<h3>5. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
+  '<p>A chance vira uma taxa de risco diária, λ. Os três horizontes saem dela, então a chance em 24 horas nunca passa a de 7 dias, que nunca passa a de 30 dias.</p>'+
+  '<div class="formula">λ = −ln(1 − P₃₀) / 30\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+
+  '<h3>6. Como sabemos se funciona</h3>'+
+  '<p>O modelo é testado de 2018 até hoje contra episódios reais e comparado com duas referências simples: só o histórico e só os mercados de previsão. Se não fizer melhor que elas, o site diz isso.</p>'+
+  '<h3>Limites de estado</h3>'+
+  '<p>Estável abaixo de 1% em 30 dias, tensão de 1% a 8%, alerta a partir de 8%. Estes limites são provisórios.</p>'+
+  '</div></section>';
+}
+
+function viewSobre(){
+  return '<section class="view"><div class="prose">'+
+  '<h2>Sobre</h2>'+
+  '<h3><span lang="he" dir="rtl" style="font-family:var(--font-he);color:var(--accent)">מצפה העולם</span> · Mitzpe HaOlam</h3>'+
+  '<p><em>Mitzpe</em> é o posto de observação, o mirante. Vem da raiz hebraica צ־פ־ה, “vigiar, olhar ao longe”, a mesma de <em>tsofeh</em>, o vigia de Ezequiel 3:17. <em>HaOlam</em> quer dizer “o mundo”. Juntos: Observatório do Mundo. Pronuncia-se mits-PÊ ha-o-LAM.</p>'+
+  '<h3>O que este site é, e o que não é</h3>'+
+  '<p>É um modelo estatístico experimental que estima chances a partir de dados públicos. Ele pode errar. Não é profecia, não é análise de inteligência e não é conselho de segurança. Em uma emergência, siga as orientações das autoridades.</p>'+
+  '<p>O site não coleta dados pessoais e não usa cookies de rastreamento.</p>'+
+  '<h3>Créditos de imagem</h3>'+
+  '<p>Mapa gerado a partir do <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, em domínio público, via o pacote world-atlas. As bandeiras são desenhos simplificados das bandeiras oficiais, que são de domínio público.</p>'+
+  '</div></section>';
+}
+
+/* ============ Roteamento ============ */
+function render(){
+  var id=(location.hash||'#painel').slice(1);
+  if(!VIEWS.some(function(v){return v.id===id})) id='painel';
+  document.getElementById('nav').innerHTML=VIEWS.map(function(v){return '<li><a href="#'+v.id+'"'+(v.id===id?' aria-current="page"':'')+'>'+v.nome+'</a></li>'}).join('');
+  var f=LATEST.frentes.find(function(x){return x.id===id});
+  app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='historico'?viewHistorico():id==='sobre'?viewSobre():viewPainel();
+  app.querySelectorAll('[data-sc]').forEach(function(b){b.addEventListener('click',function(){setCenario(b.dataset.sc)})});
+  drawChart(); drawMaps();
+}
+function drawMaps(){
+  var w=document.getElementById('map-world'); if(w) drawMap(w,MUNDO,null);
+  var r=document.getElementById('map-reg'); if(r){var f=LATEST.frentes.find(function(x){return x.id===r.dataset.f});drawMap(r,f.janela,f.id)}
+}
+function drawChart(){
+  var el=document.getElementById('chart'); if(!el) return;
+  var f=LATEST.frentes.find(function(x){return x.id===el.dataset.f});
+  el.innerHTML=lineChart(f,Math.max(280,el.clientWidth));
+}
+var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawChart();drawMaps()},120)});
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
+function setCenario(c){cenario=c;try{localStorage.setItem('mh-cenario',c)}catch(e){}render()}
+
+function tick(){var n=new Date();document.getElementById('clk-utc').textContent=fmtUTC(n);document.getElementById('clk-brt').textContent=fmtUTC(toBRT(n))}
+tick(); setInterval(tick,15000);
+render();
+})();
+</script>
+
+</body>
+</html>

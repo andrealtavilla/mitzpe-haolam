@@ -1,0 +1,14 @@
+# Segredos e ambiente
+.env
+.env.*
+*.pem
+*.key
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Sistema
+.DS_Store
+Thumbs.db
