@@ -1,0 +1,47 @@
+# Fase 2: roda a coleta sob demanda e grava o resultado no ramo coleta-teste,
+# sem mexer no site. Serve para conferir quais fontes funcionam.
+name: Coleta de teste
+
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Dias de histórico do GDELT"
+        default: "90"
+
+permissions:
+  contents: write   # necessário só para gravar no ramo coleta-teste
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Testes
+        run: python -m pytest -q
+      - name: Recuperar histórico já baixado
+        run: |
+          git fetch origin coleta-teste --depth=1 || true
+          mkdir -p dados
+          git show origin/coleta-teste:dados/gdelt_diario.json > dados/gdelt_diario.json 2>/dev/null || rm -f dados/gdelt_diario.json
+      - name: Coletar
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+        run: python -m pipeline.coletar --dias "${{ inputs.dias }}" | tee dados/log.txt
+      - name: Gravar no ramo coleta-teste
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r dados /tmp/dados
+          git checkout --orphan coleta-teste
+          git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/dados ./dados
+          git add dados
+          git commit -qm "Coleta de teste $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin coleta-teste
