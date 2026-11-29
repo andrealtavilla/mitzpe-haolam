@@ -144,3 +144,18 @@ def coletar_ultimas_24h():
     ts = datetime.strptime(url_export.rsplit("/", 1)[1][:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
     acc, ok = _coletar_janela(ts, 96)
     return finalizar(acc), ok, 96, ts.isoformat()
+
+
+URL_DIARIO_V1 = "http://data.gdeltproject.org/events/{d}.export.CSV.zip"
+
+
+def coletar_dia_v1(d: date):
+    """Métricas de um dia a partir do arquivo diário do GDELT 1.0.
+
+    Usado só no backtest (2018 em diante), porque baixar 96 arquivos de
+    15 minutos por dia para 9 anos seria pesado demais. A contagem de
+    eventos bate com a do 2.0 (conferido na Fase 2) e tudo é normalizado
+    pelo total global, então as duas séries são comparáveis.
+    """
+    r = baixar(URL_DIARIO_V1.format(d=d.strftime("%Y%m%d")), timeout=300)
+    return finalizar(agregar_linhas(_linhas_do_zip(r.content)))

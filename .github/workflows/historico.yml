@@ -1,0 +1,44 @@
+# Fase 3: baixa o histórico diário (GDELT desde 2018 e mercados) para o
+# backtest e grava no ramo dados-historico. Retomável: pode rodar de novo.
+name: Histórico para backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Data inicial (AAAA-MM-DD)"
+        default: "2018-01-01"
+
+permissions:
+  contents: write   # só para gravar no ramo dados-historico
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Recuperar o que já foi baixado
+        run: |
+          mkdir -p dados
+          git fetch origin dados-historico --depth=1 || true
+          git show origin/dados-historico:dados/historico_gdelt.json > dados/historico_gdelt.json 2>/dev/null || rm -f dados/historico_gdelt.json
+      - name: Baixar histórico
+        run: python -m pipeline.historico --desde "${{ inputs.desde }}" | tee dados/log_historico.txt
+      - name: Gravar no ramo dados-historico
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r dados /tmp/dados
+          git checkout --orphan dados-historico
+          git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/dados ./dados
+          git add dados
+          git commit -qm "Histórico $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin dados-historico
