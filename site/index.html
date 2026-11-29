@@ -27,7 +27,9 @@
   --st-estavel:#94A56B;
   --st-tensao:#D1A250;
   --st-alerta:#D97C42;
-  --st-guerra:#D0645A;
+  --st-atencao:#7FA0BC;
+  --st-maximo:#D0645A;
+  --st-guerra:#CFC8BA;
   --st-guerra-bg:#3A1B18;
   --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -87,13 +89,15 @@ section.view{display:flex;flex-direction:column;gap:28px}
 
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--st);color:var(--st);padding:4px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;white-space:nowrap}
 .chip .glyph{width:9px;height:9px;display:inline-block;background:var(--st)}
-.st-ESTAVEL{--st:var(--st-estavel)} .st-TENSAO{--st:var(--st-tensao)} .st-ALERTA{--st:var(--st-alerta)} .st-GUERRA{--st:var(--st-guerra)}
+.st-ESTAVEL{--st:var(--st-estavel)} .st-ATENCAO{--st:var(--st-atencao)} .st-TENSAO{--st:var(--st-tensao)} .st-ALERTA{--st:var(--st-alerta)} .st-MAXIMO{--st:var(--st-maximo)} .st-GUERRA{--st:var(--st-guerra)}
 /* forma diferente por estado: nunca só a cor */
 .st-ESTAVEL .glyph{border-radius:50%}
 .st-TENSAO .glyph{clip-path:polygon(50% 0,100% 100%,0 100%)}
 .st-ALERTA .glyph{transform:rotate(45deg) scale(.85)}
+.st-MAXIMO .glyph{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.st-ATENCAO .glyph{border-radius:1px}
 .st-GUERRA .glyph{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
-.chip.st-ALERTA .glyph,.st-ALERTA>.card-head .chip .glyph{animation:pulse 2.4s ease-in-out infinite}
+.chip.st-ALERTA .glyph,.chip.st-MAXIMO .glyph{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.chip .glyph{animation:none!important}}
 
@@ -113,13 +117,13 @@ section.view{display:flex;flex-direction:column;gap:28px}
 
 /* Escala de risco: 3 faixas com marcador */
 .scale{display:flex;flex-direction:column;gap:6px}
-.scale-bar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:8px}
+.scale-bar{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;height:8px}
 .scale-bar span{border-radius:2px;opacity:.35}
-.scale-bar .z1{background:var(--st-estavel)} .scale-bar .z2{background:var(--st-tensao)} .scale-bar .z3{background:var(--st-alerta)}
+.scale-bar .z1{background:var(--st-estavel)} .scale-bar .z2{background:var(--st-atencao)} .scale-bar .z3{background:var(--st-tensao)} .scale-bar .z4{background:var(--st-alerta)} .scale-bar .z5{background:var(--st-maximo)}
 .scale-bar span.on{opacity:1}
 .scale-bar .mk{position:absolute;top:50%;width:4px;height:20px;background:var(--fg);transform:translate(-50%,-50%);border-radius:1px;box-shadow:0 0 0 2px var(--surface)}
-.scale-lbl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:var(--fs-xs);color:var(--faint)}
-.scale-lbl span:nth-child(2){text-align:center} .scale-lbl span:nth-child(3){text-align:right}
+.scale-lbl{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;font-size:var(--fs-xs);color:var(--faint)}
+.scale-lbl span{text-align:center;white-space:nowrap} .scale-lbl span:first-child{text-align:left} .scale-lbl span:last-child{text-align:right}
 
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mini div{background:var(--surface-2);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;min-width:0}
@@ -199,7 +203,7 @@ section.view{display:flex;flex-direction:column;gap:28px}
 .bar-lbl span:last-child{display:flex;justify-content:space-between}
 
 .vs{display:flex;flex-direction:column;gap:12px}
-.vs-row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:var(--fs-sm)}
+.vs-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:var(--fs-sm)}
 .vs-track{position:relative;height:8px;background:var(--line-soft);border-radius:4px}
 .vs-track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
 .vs-track .fill.m2{background:var(--fg)} .vs-track .fill.m3{background:var(--faint)}
@@ -362,23 +366,23 @@ var LATEST={
   frentes:[
     {id:'ira-israel',nome:'Irã x Israel/EUA',curto:'Irã e Israel',partes:'Irã, Israel e EUA',seed:11,prior30:0.035,deriva:0.55,
      contrib:[
-       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.62],['Ameaças','eventos CAMEO 13x',0.41],['Movimentação militar','eventos CAMEO 15x',0.18],
-       ['Tom das notícias','GDELT GKG',0.12],['Mercados','petróleo, ouro, shekel, defesa',0.09],
-       ['Mercados de previsão','Polymarket',0.15],['Ajuste de calibração','corrige exageros históricos',-0.21]],
+       ['Ataques e uso de força','notícias de ataques',0.62],['Ameaças','notícias de ameaças',0.41],['Movimentação militar','notícias de tropas e exercícios',0.18],
+       ['Tom das notícias','imprensa mundial',0.12],['Mercados','petróleo, ouro, shekel, defesa',0.09],
+       ['Mercados de previsão','apostas sobre o evento',0.15],['Ajuste de calibração','corrige exageros históricos',-0.21]],
      mercados:{polymarket:0.15,metaculus:null},
      fatores:[
        ['up','Ameaças militares entre Irã e Israel estão 3,2 vezes acima do normal'],
        ['up','Registros de uso de força no maior nível dos últimos 90 dias'],
-       ['up','Apostadores do Polymarket subiram de 11% para 15% em 24 horas']],
+       ['up','Mercados de previsão subiram de 11% para 15% em 24 horas']],
      guerra:{dias:4,cessar30:0.58,ic:[0.41,0.73],fatores:[
        ['up','Troca de ataques diretos confirmada por 2 agências independentes'],
        ['down','Mediação de Omã e Catar anunciada nas últimas 24 horas'],
        ['up','Petróleo 9% acima da média de 30 dias']]}},
     {id:'russia-otan',nome:'Rússia x OTAN',curto:'Rússia e OTAN',partes:'Rússia e países da OTAN',seed:23,prior30:0.006,deriva:0.35,
      contrib:[
-       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.38],['Ameaças','eventos CAMEO 13x',0.35],['Movimentação militar','eventos CAMEO 15x',0.22],
-       ['Tom das notícias','GDELT GKG',0.08],['Mercados','rublo, defesa',0.05],
-       ['Mercados de previsão','Polymarket',0.18],['Ajuste de calibração','corrige exageros históricos',-0.15]],
+       ['Ataques e uso de força','notícias de ataques',0.38],['Ameaças','notícias de ameaças',0.35],['Movimentação militar','notícias de tropas e exercícios',0.22],
+       ['Tom das notícias','imprensa mundial',0.08],['Mercados','rublo, defesa',0.05],
+       ['Mercados de previsão','apostas sobre o evento',0.18],['Ajuste de calibração','corrige exageros históricos',-0.15]],
      mercados:{polymarket:0.03,metaculus:null},
      fatores:[
        ['up','Drones invadindo o espaço aéreo de países da OTAN, 2,1 vezes acima do normal'],
@@ -386,9 +390,9 @@ var LATEST={
        ['flat','Rublo estável: os mercados não mostram preocupação']]},
     {id:'china-taiwan',nome:'China x Taiwan',curto:'China e Taiwan',partes:'China e Taiwan',seed:37,prior30:0.004,deriva:0.15,
      contrib:[
-       ['Ataques e uso de força','eventos CAMEO 18x a 20x no GDELT',0.02],['Ameaças','eventos CAMEO 13x',0.14],['Movimentação militar','eventos CAMEO 15x',0.31],
-       ['Tom das notícias','GDELT GKG',0.04],['Mercados','dólar taiwanês, defesa',-0.03],
-       ['Mercados de previsão','Polymarket',0.05],['Ajuste de calibração','corrige exageros históricos',-0.12]],
+       ['Ataques e uso de força','notícias de ataques',0.02],['Ameaças','notícias de ameaças',0.14],['Movimentação militar','notícias de tropas e exercícios',0.31],
+       ['Tom das notícias','imprensa mundial',0.04],['Mercados','dólar taiwanês, defesa',-0.03],
+       ['Mercados de previsão','apostas sobre o evento',0.05],['Ajuste de calibração','corrige exageros históricos',-0.12]],
      mercados:{polymarket:0.008,metaculus:null},
      fatores:[
        ['up','Movimentação militar chinesa 1,8 vezes acima do normal, após exercícios'],
@@ -427,7 +431,7 @@ function flagsHTML(f,lg){return '<span class="flags'+(lg?' lg':'')+'"><span clas
 var DOTS={"S":1.5,"LON0":-180,"LAT0":82,"COLS":240,"rows":["57.2n2.15n3.26#.6#45.2r24.r56.","56.6n.2n.6n5.31#19.2n2.n2.4n43.r.4r53.","52.2n.n3.n2.8n2.34#24.3n.n51.3r51.","40.3n4.n7.3n2.8n6.32#58.2r21.4r28.r20.","42.7n.n2.2n.11n14.25#.#50.3r18.17r15.9r20.","37.6n6.n3.2n2.3n2.n20.23#50.2r18.16r.3r18.r25.","36.4n.9n3.3n4.2n.3n.3n13.21#51.2r9.2r4.r2.30r8.3r.2r21.","13.5u23.10n5.2n3.13n10.#.15#.#.2#29.5n16.2r7.3r.6r.50r14.","11.15u2n.12n3.8n2.2n2.n.n2.3n.2n.6n10.17#28.9n4r8.r7.3r2.3r.63r2.6r","3r7.16u18n.2n.4n.8n.3n3.2n2.5n7.14#32.10n7r2.r3.16r.70r",".6r2.2u2.13u38n6.5n.2n6.12#13.n19.11n3r2.2r.92r","4.r4.3u.13u39n3.8n9.#.6#12.6n17.6n2.4n3r.2r.92r.","6.2u4.14u34n12.5n9.7#32.8n2.6n98r.","9.17u32n10.4n15.5#31.9n2.6n85r2.9r4.","9.9u.3u2.3u30n11.7n48.9n3.2n2.84r5.2r3.r6.","14.4u10.3u27n10.5n3.2n46.2n.4n5.2n77r11.2r12.","14.2u.u11.3u26n11.10n37.3n7.n.3n3.n.3n74r12.4r11.","12.u18.2u29n7.11n37.2n6.2n7.4n2#71r13.4r12.","33.32n2.14n32.2#n2.2n6.n.n2.6n4#22r4#44r.r11.3r13.","34.31n2.16n31.2#.4n2.13n5#20r11#28r4c10r.r8.2r14.","35.46n.n35.3n.14n7#10r3#5r12#12r3#12r5c9r.r8.r15.","35.40n2.n3.2n37.15n11#5r26#3r12#3r3#r6c9r.r24.","38.21u18n4.3n33.12n2#4n12#4r26#2c18#10c2rc3r27.","37.26u10n2u2n2.n4.n34.5n3#n3#8n6#.7r2.20#6c19#9c3r3.r24.","37.28u5n.n3un.2n40.9n.4n#6n2.2r.7r2.20#7c15#13c2r3.#25.","37.28u4n4u3.n42.6n2.2n2.4#4n7.6r2.20#10c11#12c3r4.3#23.","37.28un7u41.8n6.2n3.6n9.2#2r3.19#14c3#15c#6.#.#24.","37.34u43.7n4.n4.2n.5n2.9n4#2.16#33c2#7.#26.","37.33u44.6n14.2n.12ni#i#3.13#30c5.#8.2#25.","39.31u44.5n9.2n4.n3.12n3i3.#2i11#29c.c3.2#7.#26.","39.30u51.7#15.n.6#11i10#29c4.2#5.3#26.","40.29u47.12#16.6#11i11#27c5.#3.3#29.","42.25u47.13#16.8#9i13#27c6.3#31.","42.3#3u#17u48.16#3.4#6.l8#9i11#29c5.2#32.","43.#.5#10u3.3u48.38#9i14#25c40.","44.9#3u9.u47.39#2.7i15#7c#17c39.","44.#.8#u10.2u44.32#.9#2.7i24#14c40.","45.#.8#11.u43.33#2.8#4.#3i25#14c40.","46.#.7#55.34#.10#.2#7.20#14c.t39.","49.6#9.3#3.#38.35#2.14#7.13#.5#3c2#6c3.t39.","50.5#5.2#6.#40.36#.13#8.11#3.6#c4#.c46.","16.u33.6#4.2#9.2#36.36#2.11#10.9#5.9#2.c46.","51.10#7.#2.2#2.#33.37#2.10#11.7#7.8#9.2#38.","54.7#48.37#2.8#13.6#8.9#8.2#38.","58.6#45.37#2.6#15.4#12.8#7.#39.","60.4#45.43#18.3#12.8#8.2#37.","62.2#8.#36.40#21.3#13.#.5#9.2#36.","63.#6.4#36.39#.4#17.2#12.#3.3#9.#38.","64.#2.#.3#.6#32.43#17.3#12.#3.#49.","66.#.13#31.41#20.#12.#14.#.#36.","68.14#31.8#2.30#20.#13.#9.#5.#36.","68.16#n29.2#8.28#32.#2.2#7.3#41.","68.16#n#41.24#34.#2.#6.3#42.","67.20#39.24#36.2#6.5#41.","67.19#40.23#37.2#5.5#42.","66.21#.#37.22#39.3#3.5#3.#5.2#31.","67.25#35.20#41.3#2.5#.#9.#.3#26.","66.29#33.18#42.3#10.#8.7#23.","66.31#31.18#44.#17.2#2.6#.2#19.","67.30#32.17#45.4#17.6#22.","67.30#32.17#51.2#.#2.2#9.2#2.#21.","68.28#33.18#55.#16.2#19.","69.26#34.18#61.#31.","69.25#34.19#60.4#3.2#24.","69.25#34.19#5.#50.2#.4#4.3#23.","71.23#34.19#3.3#49.10#2.3#23.","20.#52.21#34.17#4.4#48.16#21.#.","73.21#34.16#6.3#48.17#22.","73.20#36.14#6.3#46.21#12.#8.","73.19#38.14#5.3#44.24#20.","73.17#40.14#5.3#44.25#19.","73.15#42.12#8.#45.26#18.","73.15#42.12#54.26#18.","73.15#43.11#54.26#18.","72.15#44.10#56.25#18.","72.14#46.8#57.25#18.","72.13#47.7#58.6#6.12#19.","72.12#49.2#62.3#10.#.9#19.","72.10#129.#.7#20.","71.11#131.7#16.#3.","71.9#156.3#.","71.7#159.#2.","72.5#140.2#15.2#4.","70.7#140.#15.2#5.","70.6#156.2#6.","70.5#157.#7.","70.6#164.","70.5#165.","70.4#166.","71.3#166.","71.4#165.","240.","240."]};
 var GRADE=(function(){return DOTS.rows.map(function(r){return r.replace(/(\d+)(.)/g,function(m,n,c){return new Array(+n+1).join(c)})})})();
 var COR_PAIS={i:'ira-israel',l:'ira-israel',u:'ira-israel',r:'russia-otan',n:'russia-otan',c:'china-taiwan',t:'china-taiwan'};
-var COR_ESTADO={ESTAVEL:'#94A56B',TENSAO:'#D1A250',ALERTA:'#D97C42',GUERRA:'#D0645A'};
+var COR_ESTADO={ESTAVEL:'#94A56B',ATENCAO:'#7FA0BC',TENSAO:'#D1A250',ALERTA:'#D97C42',MAXIMO:'#D0645A',GUERRA:'#CFC8BA'};
 function drawMap(cv,jan,foco){
   var w=cv.parentNode.clientWidth; if(!w) return;
   var lon0=jan[0],lon1=jan[1],lat0=jan[2],lat1=jan[3];
@@ -464,19 +468,22 @@ function mapaMundoHTML(){
   });
   h+='</div><div class="map-legend">';
   LATEST.frentes.forEach(function(f){var st=estadoAtual(f);h+='<a class="st-'+st+'" href="#'+f.id+'"><span class="dotk"></span>'+f.nome+' <b>'+(st==='GUERRA'?'em guerra':pctTxt(f.p30))+'</b></a>'});
-  h+='</div><div class="map-cap"><span>Países em cor: lado principal de cada frente, na cor do seu estado. Em cinza claro: EUA e demais membros da OTAN. Chance em 30 dias.</span><span>Mapa: Natural Earth</span></div></div>';
+  h+='</div><div class="map-cap"><span>Países em cor: lado principal de cada frente, na cor do seu estado. Em cinza claro: EUA e demais membros da OTAN. Chance em 30 dias.</span></div></div>';
   return h;
 }
 
-/* Suposição: limites de estado pela probabilidade de 30 dias (a especificação não define). */
-var LIM={tensao:0.01,alerta:0.08};
-function estadoDe(p30){return p30>=LIM.alerta?'ALERTA':p30>=LIM.tensao?'TENSAO':'ESTAVEL'}
-var NOME_ESTADO={ESTAVEL:'ESTÁVEL',TENSAO:'TENSÃO',ALERTA:'ALERTA',GUERRA:'GUERRA ATIVA'};
-// posição na escala: cada faixa ocupa 1/3, alerta vai de 8% a 30%
+/* Estados pela probabilidade de 30 dias (aprovados por André em 29/11/2026).
+   GUERRA ATIVA não vem da probabilidade: só do evento confirmado por 2 fontes. */
+var FAIXAS=[['ESTAVEL',0],['ATENCAO',0.01],['TENSAO',0.05],['ALERTA',0.15],['MAXIMO',0.40]];
+function estadoDe(p30){var e='ESTAVEL';FAIXAS.forEach(function(f){if(p30>=f[1])e=f[0]});return e}
+var NOME_ESTADO={ESTAVEL:'ESTÁVEL',ATENCAO:'ATENÇÃO',TENSAO:'TENSÃO',ALERTA:'ALERTA',MAXIMO:'ALERTA MÁXIMO',GUERRA:'GUERRA ATIVA'};
+// posição na escala: cada faixa ocupa 1/5 da régua; a última vai de 40% a 100%
 function posEscala(p){
-  if(p<LIM.tensao) return (p/LIM.tensao)/3;
-  if(p<LIM.alerta) return 1/3+((p-LIM.tensao)/(LIM.alerta-LIM.tensao))/3;
-  return 2/3+Math.min(1,(p-LIM.alerta)/(0.30-LIM.alerta))/3;
+  for(var k=FAIXAS.length-1;k>=0;k--){
+    var ini=FAIXAS[k][1], fim=k+1<FAIXAS.length?FAIXAS[k+1][1]:1;
+    if(p>=ini) return (k+Math.min(1,(p-ini)/(fim-ini)))/FAIXAS.length;
+  }
+  return 0;
 }
 
 var DIAS=90, MEIA_IC=0.55;
@@ -521,8 +528,9 @@ function sparkSVG(vals){
 }
 
 function escalaHTML(f){
-  var z=f.estadoBase==='ESTAVEL'?1:f.estadoBase==='TENSAO'?2:3;
-  return '<div class="scale" aria-hidden="true"><div class="scale-bar"><span class="z1'+(z===1?' on':'')+'"></span><span class="z2'+(z===2?' on':'')+'"></span><span class="z3'+(z===3?' on':'')+'"></span><i class="mk" style="left:'+(posEscala(f.p30)*100).toFixed(1)+'%"></i></div><div class="scale-lbl"><span>Estável</span><span>Tensão</span><span>Alerta</span></div></div>';
+  var z=FAIXAS.findIndex(function(x){return x[0]===f.estadoBase})+1;
+  var zonas=FAIXAS.map(function(x,k){return '<span class="z'+(k+1)+(z===k+1?' on':'')+'"></span>'}).join('');
+  return '<div class="scale" aria-hidden="true"><div class="scale-bar">'+zonas+'<i class="mk" style="left:'+(posEscala(f.p30)*100).toFixed(1)+'%"></i></div><div class="scale-lbl"><span>Estável</span><span>Atenção</span><span>Tensão</span><span>Alerta</span><span>Máximo</span></div></div>';
 }
 function tendenciaTxt(f){
   var d=f.delta7*100, dir=d>0.05?'up':d<-0.05?'down':'flat';
@@ -553,12 +561,14 @@ function cardHTML(f){
 }
 
 function resumo(){
-  var c={ESTAVEL:0,TENSAO:0,ALERTA:0,GUERRA:0};
+  var c={ESTAVEL:0,ATENCAO:0,TENSAO:0,ALERTA:0,MAXIMO:0,GUERRA:0};
   LATEST.frentes.forEach(function(f){c[estadoAtual(f)]++});
   var ext=['nenhuma','uma','duas','três'], partes=[];
   if(c.GUERRA) partes.push(ext[c.GUERRA]+' em guerra ativa');
+  if(c.MAXIMO) partes.push(ext[c.MAXIMO]+' em alerta máximo');
   if(c.ALERTA) partes.push(ext[c.ALERTA]+' em alerta');
   if(c.TENSAO) partes.push(ext[c.TENSAO]+' em tensão');
+  if(c.ATENCAO) partes.push(ext[c.ATENCAO]+' em atenção');
   if(c.ESTAVEL) partes.push(ext[c.ESTAVEL]+(c.ESTAVEL>1?' estáveis':' estável'));
   var frase=partes.length>1?partes.slice(0,-1).join(', ')+' e '+partes[partes.length-1]:partes[0];
   frase=frase.charAt(0).toUpperCase()+frase.slice(1);
@@ -574,11 +584,9 @@ function viewPainel(){
   h+='<div class="hero"><span class="tag">Situação em '+fmtDate(toBRT(g))+', '+fmtUTC(toBRT(g))+' de Brasília</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p></div>';
   h+=mapaMundoHTML();
   h+='<div class="cards">'+LATEST.frentes.map(cardHTML).join('')+'</div>';
-  h+='<div class="howto"><div><h4>O que conta como guerra</h4><p>Os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>Notícias do mundo todo (GDELT), mercados financeiros e mercados de previsão, comparados com o histórico de cada região. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
+  h+='<div class="howto"><div><h4>O que conta como guerra</h4><p>Os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>Notícias do mundo todo, mercados financeiros e mercados de previsão, comparados com o histórico de cada região. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
   var at=LATEST.fontes.filter(function(x){return x.ativa}).length;
-  h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+LATEST.fontes.length+'</b></span><ul class="sources">';
-  LATEST.fontes.forEach(function(x){h+='<li class="'+(x.ativa?'':'off')+'">'+esc(x.nome)+(x.ativa?'':' · fora do ar')+'</li>'});
-  h+='</ul></div>';
+  h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+LATEST.fontes.length+'</b></span><ul class="sources"><li>Notícias globais</li><li>Mercados financeiros</li><li>Mercados de previsão</li></ul></div>';
   h+='<div class="scen"><span>Teste do protótipo:</span><div class="seg" role="group" aria-label="Cenário de teste"><button type="button" data-sc="base" aria-pressed="'+(cenario==='base')+'">Cenário normal</button><button type="button" data-sc="guerra" aria-pressed="'+(cenario==='guerra')+'">Simular guerra no Irã</button></div></div>';
   return h+'</section>';
 }
@@ -644,10 +652,10 @@ function viewFrente(f){
   function tr(cls,v){return '<span class="vs-track"><span class="fill '+cls+'" style="width:'+(v/mx*100).toFixed(1)+'%"></span></span>'}
   h+='<div class="panel"><h3>O que dizem os outros</h3><p class="lead">Comparação com quem aposta dinheiro nessa pergunta e com o histórico puro.</p><div class="vs">';
   h+='<div class="vs-row"><span><b>Este modelo</b></span>'+tr('',f.p30)+'<span class="n">'+pctTxt(f.p30)+'</span></div>';
-  h+='<div class="vs-row"><span>Polymarket</span>'+tr('m2',f.mercados.polymarket)+'<span class="n">'+pctTxt(f.mercados.polymarket)+'</span></div>';
-  h+='<div class="vs-row"><span class="muted">Metaculus</span><span class="vs-track"></span><span class="n muted">sem dado</span></div>';
+  h+='<div class="vs-row"><span>Mercado de previsão</span>'+tr('m2',f.mercados.polymarket)+'<span class="n">'+pctTxt(f.mercados.polymarket)+'</span></div>';
+  h+='<div class="vs-row"><span class="muted">Previsores</span><span class="vs-track"></span><span class="n muted">sem dado</span></div>';
   h+='<div class="vs-row"><span>Só o histórico</span>'+tr('m3',f.prior30)+'<span class="n">'+pctTxt(f.prior30)+'</span></div>';
-  h+='</div><p class="lead">Metaculus aparece fora do ar neste exemplo, para mostrar como o site lida com uma fonte que falha.</p></div>';
+  h+='</div><p class="lead">"Previsores" aparece sem dado neste exemplo, para mostrar como o site lida com uma fonte que falha.</p></div>';
   h+='</div>';
 
   h+='<details class="tech"><summary>Detalhes técnicos</summary><div class="in"><div class="kv">';
@@ -705,19 +713,28 @@ function viewMetodologia(){
   '<tr><td>China x Taiwan</td><td>Ataque da China a Taiwan, com resposta taiwanesa</td><td>Exercícios, voos perto da ilha, bloqueio sem disparos</td></tr>'+
   '</tbody></table></div>'+
   '<h3>2. Ponto de partida: o histórico</h3>'+
-  '<p>Cada frente começa com a taxa-base, a frequência com que esse par trocou ataques no passado, segundo as bases UCDP e ACLED. Os cálculos usam log-odds, uma escala onde as evidências podem ser somadas.</p>'+
+  '<p>Cada frente começa com a taxa-base, a frequência com que esse par trocou ataques no passado, segundo bases acadêmicas de conflitos. Os cálculos usam log-odds, uma escala onde as evidências podem ser somadas.</p>'+
   '<div class="formula">logit(p) = ln( p / (1 − p) )\nL = logit(histórico) + Σ peso × sinal</div>'+
   '<h3>3. Os sinais de agora</h3>'+
-  '<p>O que importa é o quanto algo foge do normal. Contamos notícias de ameaças, movimentação militar e uso de força (base GDELT) e comparamos com a média dos últimos 90 dias. Tom das notícias e mercados (petróleo, ouro, ações de defesa, moedas) entram do mesmo jeito. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
+  '<p>O que importa é o quanto algo foge do normal. Contamos notícias de ameaças, movimentação militar e uso de força em notícias do mundo todo e comparamos com a média dos últimos 90 dias. Tom das notícias e mercados (petróleo, ouro, ações de defesa, moedas) entram do mesmo jeito. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
   '<h3>4. Mercados de previsão e ajuste final</h3>'+
-  '<p>O resultado é combinado com plataformas onde pessoas apostam nesses eventos (Polymarket, Metaculus), com peso conforme o histórico de acerto de cada uma. No fim, um ajuste de calibração corrige exageros que o modelo mostrou no passado.</p>'+
+  '<p>O resultado é combinado com plataformas onde pessoas apostam ou fazem previsões sobre esses eventos, com peso conforme o histórico de acerto de cada uma. No fim, um ajuste de calibração corrige exageros que o modelo mostrou no passado.</p>'+
   '<h3>5. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
   '<p>A chance vira uma taxa de risco diária, λ. Os três horizontes saem dela, então a chance em 24 horas nunca passa a de 7 dias, que nunca passa a de 30 dias.</p>'+
   '<div class="formula">λ = −ln(1 − P₃₀) / 30\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+
   '<h3>6. Como sabemos se funciona</h3>'+
   '<p>O modelo é testado de 2018 até hoje contra episódios reais e comparado com duas referências simples: só o histórico e só os mercados de previsão. Se não fizer melhor que elas, o site diz isso.</p>'+
   '<h3>Limites de estado</h3>'+
-  '<p>Estável abaixo de 1% em 30 dias, tensão de 1% a 8%, alerta a partir de 8%. Estes limites são provisórios.</p>'+
+  '<p>O estado de cada frente sai da chance de troca de ataques nos próximos 30 dias:</p>'+
+  '<div class="table-wrap deftable"><table><thead><tr><th>Estado</th><th>Chance em 30 dias</th><th>O que significa</th></tr></thead><tbody>'+
+  '<tr><td>'+chip('ESTAVEL')+'</td><td class="num">abaixo de 1%</td><td>Nada fora do comum</td></tr>'+
+  '<tr><td>'+chip('ATENCAO')+'</td><td class="num">1% a 5%</td><td>Risco acima do zero, vale acompanhar</td></tr>'+
+  '<tr><td>'+chip('TENSAO')+'</td><td class="num">5% a 15%</td><td>Sinais claros de escalada</td></tr>'+
+  '<tr><td>'+chip('ALERTA')+'</td><td class="num">15% a 40%</td><td>Risco alto e concreto</td></tr>'+
+  '<tr><td>'+chip('MAXIMO')+'</td><td class="num">40% ou mais</td><td>Confronto direto é tão ou mais provável que não</td></tr>'+
+  '<tr><td>'+chip('GUERRA')+'</td><td>não depende da chance</td><td>Troca de ataques confirmada por 2 fontes independentes</td></tr>'+
+  '</tbody></table></div>'+
+  '<p>As faixas são mais estreitas embaixo porque guerras entre países são raras: a maior parte do tempo, a diferença que importa é entre 1% e 5%, não entre 60% e 80%.</p>'+
   '</div></section>';
 }
 
@@ -729,8 +746,8 @@ function viewSobre(){
   '<h3>O que este site é, e o que não é</h3>'+
   '<p>É um modelo estatístico experimental que estima chances a partir de dados públicos. Ele pode errar. Não é profecia, não é análise de inteligência e não é conselho de segurança. Em uma emergência, siga as orientações das autoridades.</p>'+
   '<p>O site não coleta dados pessoais e não usa cookies de rastreamento.</p>'+
-  '<h3>Créditos de imagem</h3>'+
-  '<p>Mapa gerado a partir do <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, em domínio público, via o pacote world-atlas. As bandeiras são desenhos simplificados das bandeiras oficiais, que são de domínio público.</p>'+
+  '<h3>Créditos</h3>'+
+  '<p>Dados de eventos: The GDELT Project. Mapa: Natural Earth (domínio público). Bandeiras desenhadas a partir das bandeiras oficiais.</p>'+
   '</div></section>';
 }
 
