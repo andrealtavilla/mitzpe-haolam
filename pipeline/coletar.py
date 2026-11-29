@@ -40,7 +40,7 @@ def atualizar_diario(caminho, dias, reg):
     alvo = [(hoje - timedelta(days=i)).isoformat() for i in range(1, dias + 1)]
     faltam = [d for d in alvo if d not in diario]
     erros = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         futs = {ex.submit(gdelt.coletar_dia, date.fromisoformat(d)): d for d in faltam}
         for fu in as_completed(futs):
             d = futs[fu]
@@ -67,7 +67,7 @@ def main():
     reg = Registro()
     inicio = datetime.now(timezone.utc)
 
-    diario, erros_diario = atualizar_diario(os.path.join(a.saida, "gdelt_diario.json"), a.dias, reg)
+    diario, erros_diario = atualizar_diario(os.path.join(a.saida, "gdelt_diario_v2.json"), a.dias, reg)
 
     ult24 = None
     try:

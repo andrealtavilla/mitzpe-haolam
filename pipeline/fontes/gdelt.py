@@ -1,11 +1,10 @@
-"""Coleta de eventos do GDELT e agregação diária por frente.
+"""Coleta de eventos do GDELT 2.0 e agregação diária por frente.
 
-Duas fontes de arquivos, ambas gratuitas e sem cadastro:
-- GDELT 1.0 diário (events/AAAAMMDD.export.CSV.zip): usado para montar o
-  histórico de 90 dias de uma vez.
-- GDELT 2.0 a cada 15 minutos (gdeltv2/...export.CSV.zip): usado para as
-  últimas 24 horas.
-As colunas 0 a 34 são iguais nos dois formatos.
+Arquivos de 15 em 15 minutos (gdeltv2/...export.CSV.zip), gratuitos e sem
+cadastro. O histórico de 90 dias e a janela das últimas 24 horas vêm da MESMA
+fonte, para que a comparação com o normal seja justa. (Na primeira versão o
+histórico vinha do GDELT 1.0 diário, que conta eventos de outro jeito e fazia
+as últimas 24h parecerem até 10× abaixo do normal.)
 """
 import csv
 import io
@@ -22,7 +21,6 @@ C_GOLDSTEIN = 30
 C_ARTIGOS = 33
 C_TOM = 34
 
-URL_DIARIO = "http://data.gdeltproject.org/events/{d}.export.CSV.zip"
 URL_ULTIMO = "http://data.gdeltproject.org/gdeltv2/lastupdate.txt"
 URL_15MIN = "http://data.gdeltproject.org/gdeltv2/{ts}.export.CSV.zip"
 
@@ -100,10 +98,34 @@ def _linhas_do_zip(conteudo):
             yield from csv.reader(texto, delimiter="\t")
 
 
+def _coletar_janela(fim, n_arquivos, acc=None):
+    """Agrega n arquivos de 15 min terminando em `fim` (inclusive)."""
+    acc = acc if acc is not None else {f: novo_agregado() for f in FRENTES}
+    ok = 0
+    for i in range(n_arquivos):
+        t = fim - timedelta(minutes=15 * i)
+        try:
+            r = baixar(URL_15MIN.format(ts=t.strftime("%Y%m%d%H%M%S")), tentativas=2, timeout=60)
+            agregar_linhas(_linhas_do_zip(r.content), acc)
+            ok += 1
+        except Exception:
+            continue  # o GDELT às vezes pula um intervalo
+    return acc, ok
+
+
 def coletar_dia(d: date):
-    """Métricas por frente de um dia inteiro (GDELT 1.0 diário)."""
-    r = baixar(URL_DIARIO.format(d=d.strftime("%Y%m%d")), timeout=180)
-    return finalizar(agregar_linhas(_linhas_do_zip(r.content)))
+    """Métricas por frente de um dia UTC inteiro (96 arquivos de 15 min).
+
+    Levanta erro se faltar mais de 10% dos arquivos, para o dia ser
+    tentado de novo na próxima execução em vez de entrar incompleto.
+    """
+    fim = datetime(d.year, d.month, d.day, 23, 45, tzinfo=timezone.utc)
+    acc, ok = _coletar_janela(fim, 96)
+    if ok < 86:
+        raise RuntimeError(f"só {ok} de 96 arquivos")
+    saida = finalizar(acc)
+    saida["_arquivos"] = ok
+    return saida
 
 
 def coletar_ultimas_24h():
@@ -115,14 +137,5 @@ def coletar_ultimas_24h():
     ultimo = baixar(URL_ULTIMO, timeout=30).text.split()
     url_export = next(x for x in ultimo if x.endswith(".export.CSV.zip"))
     ts = datetime.strptime(url_export.rsplit("/", 1)[1][:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-    acc = {f: novo_agregado() for f in FRENTES}
-    ok = 0
-    for i in range(96):
-        t = ts - timedelta(minutes=15 * i)
-        try:
-            r = baixar(URL_15MIN.format(ts=t.strftime("%Y%m%d%H%M%S")), tentativas=2, timeout=60)
-            agregar_linhas(_linhas_do_zip(r.content), acc)
-            ok += 1
-        except Exception:
-            continue
+    acc, ok = _coletar_janela(ts, 96)
     return finalizar(acc), ok, 96, ts.isoformat()

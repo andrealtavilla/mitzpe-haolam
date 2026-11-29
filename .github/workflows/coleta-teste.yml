@@ -29,7 +29,7 @@ jobs:
         run: |
           git fetch origin coleta-teste --depth=1 || true
           mkdir -p dados
-          git show origin/coleta-teste:dados/gdelt_diario.json > dados/gdelt_diario.json 2>/dev/null || rm -f dados/gdelt_diario.json
+          git show origin/coleta-teste:dados/gdelt_diario_v2.json > dados/gdelt_diario_v2.json 2>/dev/null || rm -f dados/gdelt_diario_v2.json
       - name: Coletar
         env:
           METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}

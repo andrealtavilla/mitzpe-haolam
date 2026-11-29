@@ -48,7 +48,7 @@ def features_gdelt(diario, ultimas_24h, frente, janela=90):
     dias = sorted(diario)[-janela:]
     saida = {}
     for m in METRICAS_GDELT:
-        base = [diario[d][frente][m] for d in dias if frente in diario[d]]
+        base = [diario[d][frente][m] for d in dias if isinstance(diario[d].get(frente), dict)]
         v = ultimas_24h[frente][m]
         z = zscore(v, base)
         r = razao(v, base) if m not in ("tom_medio", "goldstein_medio") else None
