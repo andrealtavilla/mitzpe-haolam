@@ -1,0 +1,18 @@
+{
+  "_criterio": "Seção 2 do PROJETO.md: ataque cinético direto de A contra B E de B contra A, dentro de 7 dias, confirmado por 2 fontes. 'inicio' é a data do primeiro ataque do par; 'fim' é o cessar-fogo ou o último ataque conhecido.",
+  "_revisao": "Lista montada em 29/11/2026. Episódios depois de julho de 2026 não foram verificados: André deve confirmar.",
+  "ira-israel": [
+    {"inicio": "2020-01-03", "fim": "2020-01-08", "resumo": "EUA matam Soleimani no Iraque (3/1); Irã ataca a base de Al Asad com tropas dos EUA (8/1)."},
+    {"inicio": "2024-04-13", "fim": "2024-04-19", "resumo": "Irã ataca Israel com drones e mísseis (13 e 14/4); Israel responde em Isfahan (19/4)."},
+    {"inicio": "2025-06-13", "fim": "2025-06-24", "resumo": "Guerra de 12 dias: Israel ataca o Irã, Irã responde no mesmo dia; EUA atacam (22/6), Irã ataca Al Udeid (23/6); cessar-fogo (24/6)."},
+    {"inicio": "2026-02-28", "fim": "2026-04-08", "resumo": "Guerra de 2026: ataques conjuntos de EUA e Israel e resposta iraniana no mesmo dia; cessar-fogo em 8/4."},
+    {"inicio": "2026-05-04", "fim": "2026-05-07", "resumo": "Choques navais EUA x Irã no Estreito de Ormuz (4 e 7/5), com ataques dos dois lados."},
+    {"inicio": "2026-06-07", "fim": "2026-06-09", "resumo": "Irã dispara mísseis contra Israel e Israel ataca o Irã horas depois. Data de fim não confirmada."}
+  ],
+  "russia-otan": [],
+  "china-taiwan": [],
+  "_nao_contam": [
+    {"frente": "ira-israel", "data": "2024-10-01", "motivo": "Irã atacou Israel em 1/10, mas a resposta israelense veio só em 26/10, fora da janela de 7 dias."},
+    {"frente": "russia-otan", "data": "2025-09-10", "motivo": "Polônia derrubou drones russos no próprio território; não houve ataque a território ou forças russas."}
+  ]
+}
