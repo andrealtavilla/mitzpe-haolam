@@ -50,9 +50,11 @@ def novo_agregado():
 def agregar_linhas(linhas, acumulado=None):
     """Soma as métricas por frente a partir das linhas do CSV (listas de campos)."""
     acc = acumulado if acumulado is not None else {f: novo_agregado() for f in FRENTES}
+    acc.setdefault("_total", 0)
     for c in linhas:
         if len(c) <= C_TOM:
             continue
+        acc["_total"] += 1  # todos os eventos do mundo, para normalizar
         f = frente_do_evento(c[C_A1_PAIS], c[C_A2_PAIS])
         if f is None:
             continue
@@ -76,8 +78,10 @@ def agregar_linhas(linhas, acumulado=None):
 
 def finalizar(acc):
     """Transforma somas em médias."""
-    saida = {}
+    saida = {"_total_eventos": acc.get("_total", 0)}
     for f, a in acc.items():
+        if f.startswith("_"):
+            continue
         n = a["eventos"]
         saida[f] = {
             "eventos": n,
@@ -101,6 +105,7 @@ def _linhas_do_zip(conteudo):
 def _coletar_janela(fim, n_arquivos, acc=None):
     """Agrega n arquivos de 15 min terminando em `fim` (inclusive)."""
     acc = acc if acc is not None else {f: novo_agregado() for f in FRENTES}
+    acc.setdefault("_total", 0)
     ok = 0
     for i in range(n_arquivos):
         t = fim - timedelta(minutes=15 * i)

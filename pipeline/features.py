@@ -43,17 +43,34 @@ def razao(valor, base):
     return valor / media if media > 0 else None
 
 
+CONTAGENS = ("ameacas_13", "postura_15", "forca_18_20", "eventos", "artigos")
+
+
+def _valor(janela, frente, m):
+    """Contagens viram taxa por 10 mil eventos do mundo inteiro na mesma janela.
+
+    Sem isso, todo fim de semana pareceria "calmo" (o volume total de notícias
+    cai) e qualquer mudança no tamanho do GDELT viraria sinal falso.
+    """
+    v = janela[frente][m]
+    if m in CONTAGENS:
+        total = janela.get("_total_eventos") or 0
+        return v / total * 10000 if total else None
+    return v
+
+
 def features_gdelt(diario, ultimas_24h, frente, janela=90):
     """Compara as últimas 24h de uma frente com os últimos `janela` dias."""
-    dias = sorted(diario)[-janela:]
+    dias = [d for d in sorted(diario)[-janela:] if isinstance(diario[d].get(frente), dict)]
     saida = {}
     for m in METRICAS_GDELT:
-        base = [diario[d][frente][m] for d in dias if isinstance(diario[d].get(frente), dict)]
-        v = ultimas_24h[frente][m]
+        base = [_valor(diario[d], frente, m) for d in dias]
+        v = _valor(ultimas_24h, frente, m)
         z = zscore(v, base)
         r = razao(v, base) if m not in ("tom_medio", "goldstein_medio") else None
         saida[m] = {
-            "valor_24h": v,
+            "bruto_24h": ultimas_24h[frente][m],
+            "valor_24h": round(v, 4) if v is not None else None,
             "media_base": round(statistics.fmean([b for b in base if b is not None]), 3) if base else None,
             "z": round(z, 2) if z is not None else None,
             "razao": round(r, 2) if r is not None else None,
@@ -92,9 +109,12 @@ def frases(feat, frente, n=3):
     for m, f in itens[:n]:
         rotulo = METRICAS_GDELT[m]
         if f["razao"] is not None:
-            direcao = "acima" if f["razao"] >= 1 else "abaixo"
-            vezes = f["razao"] if f["razao"] >= 1 else (1 / f["razao"] if f["razao"] > 0 else None)
-            txt = f"{rotulo} entre {nome}: {_num(vezes)}× {direcao} do normal de 90 dias" if vezes else f"{rotulo} entre {nome}: zero nas últimas 24 horas"
+            if f["razao"] >= 1:
+                txt = f"{rotulo} entre {nome}: {_num(f['razao'])}× acima do normal de 90 dias"
+            elif f["razao"] > 0:
+                txt = f"{rotulo} entre {nome}: {round((1 - f['razao']) * 100)}% abaixo do normal de 90 dias"
+            else:
+                txt = f"{rotulo} entre {nome}: nenhum registro nas últimas 24 horas"
         else:
             direcao = "acima" if f["z"] > 0 else "abaixo"
             txt = f"{rotulo} entre {nome}: {_num(abs(f['z']))} desvios {direcao} do normal"

@@ -67,7 +67,7 @@ def main():
     reg = Registro()
     inicio = datetime.now(timezone.utc)
 
-    diario, erros_diario = atualizar_diario(os.path.join(a.saida, "gdelt_diario_v2.json"), a.dias, reg)
+    diario, erros_diario = atualizar_diario(os.path.join(a.saida, "gdelt_diario_v3.json"), a.dias, reg)
 
     ult24 = None
     try:
