@@ -337,6 +337,9 @@ footer.foot{border-top:1px solid var(--line)}
 footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:var(--fs-xs);color:var(--faint)}
 
 /* ================= Redesign v3 ================= */
+/* proteção: a página nunca rola para os lados (as abas têm rolagem própria) */
+body{overflow-x:hidden}
+@supports (overflow-x:clip){body{overflow-x:visible}html{overflow-x:clip}}
 h1,h2,h3,h4{letter-spacing:-.01em}
 .topbar{border-bottom:1px solid var(--line-soft);background:rgba(5,10,20,.85)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:6px;flex-wrap:wrap}
@@ -355,7 +358,7 @@ nav.tabs a:hover{color:var(--fg)}
 nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:900px){
   header.top .wrap{grid-template-columns:1fr;padding-block:10px 0}
-  nav.tabs{justify-self:stretch;margin:6px -16px 0;position:relative;border-top:1px solid var(--line-soft)}
+  nav.tabs{justify-self:stretch;margin:6px -16px 0;max-width:none;position:relative;border-top:1px solid var(--line-soft)}
   nav.tabs::after{display:block;content:"";position:absolute;top:1px;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,24,0),rgba(6,12,24,.95));opacity:var(--fade,1);transition:opacity .2s}
   nav.tabs .scroller{padding-inline:6px}
 }
@@ -394,8 +397,8 @@ section.view{gap:24px;animation:aparece .35s ease-out both}
 .pill:hover{background:var(--accent);color:var(--on-accent)}
 .pill svg{width:18px;height:18px}
 @media (max-width:820px){
-  .hero-x{grid-template-columns:1fr;min-height:0}
-  .hero-x canvas#globo{right:-30%;top:-8%;transform:none;width:88%;opacity:0}
+  .hero-x{grid-template-columns:1fr;min-height:0;overflow:hidden;margin-inline:-16px;padding-inline:16px}
+  .hero-x canvas#globo{right:-30%;top:0;transform:none;width:88%;opacity:0}
   .hero-x canvas#globo.ok{opacity:.55}
   .hero-txt{padding-top:110px;gap:14px}
   .hero-txt p{font-size:1.0625rem}
