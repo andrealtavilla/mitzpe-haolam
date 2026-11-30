@@ -47,3 +47,17 @@ def prever(X, offset, b, w):
 def contribuicoes(x, w):
     """Quanto cada feature desloca o log-odds hoje."""
     return np.nan_to_num(x, nan=0.0) * w
+
+
+def covariancia(X, offset, b, w, l2):
+    """Covariância aproximada dos coeficientes (inversa da Hessiana penalizada, aproximação de Laplace).
+
+    Serve para a margem de incerteza: mostra o quanto o número mudaria
+    com outros pesos igualmente plausíveis dados os poucos eventos reais.
+    """
+    X = np.nan_to_num(X, nan=0.0)
+    A = np.hstack([np.ones((X.shape[0], 1)), X])
+    beta = np.concatenate([[b], w])
+    p = sig(offset + A @ beta)
+    H = (A * (p * (1 - p))[:, None]).T @ A + np.diag(np.full(len(beta), l2))
+    return np.linalg.inv(H)

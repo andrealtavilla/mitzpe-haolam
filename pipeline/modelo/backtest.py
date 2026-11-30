@@ -16,7 +16,7 @@ import numpy as np
 
 from ..config import FRENTES
 from .dados import GRUPOS, NOMES, _inicios_ucdp, carregar, ler_json, prior_30d
-from .logit import ajustar, logit, prever
+from .logit import covariancia, ajustar, logit, prever
 
 FAIXAS = [0, 0.01, 0.05, 0.15, 0.40, 1.0001]
 NOMES_FAIXA = ["< 1%", "1 a 5%", "5 a 15%", "15 a 40%", "40% ou mais"]
@@ -185,7 +185,8 @@ def main():
         yall = y7a if alvo == 7 else y30a
         b, w = ajustar(Xall, yall, oall, l2=l2)
         res["modelo_final"] = {"prior": pn, "alvo_dias": alvo, "prior_config": list(priors[pn]), "intercepto": float(b),
-                               "pesos": {NOMES[c]: float(v) for c, v in zip(cols, w)}, "l2": l2, "positivos": int(yall.sum())}
+                               "pesos": {NOMES[c]: float(v) for c, v in zip(cols, w)}, "l2": l2, "positivos": int(yall.sum()),
+                               "covariancia": covariancia(Xall, oall, b, w, l2).round(8).tolist()}
     else:
         res["modelo_final"] = {"prior": pn, "prior_config": list(priors[pn]), "intercepto": 0.0, "pesos": {}, "l2": None}
     with open(a.saida, "w", encoding="utf-8") as fh:
