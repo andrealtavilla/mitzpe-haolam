@@ -30,6 +30,17 @@ def _gravar(c, obj):
     os.replace(c + ".tmp", c)
 
 
+def _dia(d):
+    """Arquivo diário do GDELT 1.0; se faltar (houve lacunas em 2022, 2023 e 2025),
+    monta o dia com os 96 arquivos de 15 minutos do GDELT 2.0."""
+    try:
+        return gdelt.coletar_dia_v1(d)
+    except Exception:
+        r = gdelt.coletar_dia(d)
+        r.pop("_arquivos", None)
+        return r
+
+
 def historico_gdelt(caminho, desde, threads=16):
     hist = _ler(caminho)
     ontem = datetime.now(timezone.utc).date() - timedelta(days=1)
@@ -38,7 +49,7 @@ def historico_gdelt(caminho, desde, threads=16):
     print(f"GDELT: {len(hist)} dias já salvos, {len(faltam)} a baixar", flush=True)
     falhas = []
     with ThreadPoolExecutor(max_workers=threads) as ex:
-        futs = {ex.submit(gdelt.coletar_dia_v1, date.fromisoformat(d)): d for d in faltam}
+        futs = {ex.submit(_dia, date.fromisoformat(d)): d for d in faltam}
         for n, fu in enumerate(as_completed(futs), 1):
             d = futs[fu]
             try:
@@ -59,7 +70,7 @@ def historico_mercados(caminho):
     saida = {}
     for chave, cfg in MERCADOS.items():
         try:
-            j = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{cfg['yahoo']}?range=max&interval=1d", timeout=60).json()
+            j = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{cfg['yahoo']}?period1=1483228800&period2={int(datetime.now(timezone.utc).timestamp())}&interval=1d", timeout=60).json()
             res = j["chart"]["result"][0]
             fech = res["indicators"]["quote"][0]["close"]
             saida[chave] = {datetime.fromtimestamp(t, timezone.utc).date().isoformat(): round(v, 4)
