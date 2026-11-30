@@ -29,37 +29,46 @@
 /* Layout v2: leitura em camadas. Resumo em uma frase, depois um número grande por frente com explicação, e o detalhe técnico fica recolhido. Tema escuro único, por escolha. */
 :root{
   color-scheme: dark;
-  --bg:#0E1311;
-  --surface:#151C18;
-  --surface-2:#1B231F;
-  --line:#2B3630;
-  --line-soft:#212A25;
-  --grid:rgba(201,154,69,.03);
-  --fg:#EDE7D8;
-  --muted:#ACB1A3;
-  --faint:#7F877A;
-  --accent:#D1A250;
-  --accent-soft:rgba(209,162,80,.12);
-  --on-accent:#17130B;
-  --st-estavel:#94A56B;
-  --st-tensao:#D1A250;
-  --st-alerta:#D97C42;
-  --st-atencao:#7FA0BC;
-  --st-maximo:#D0645A;
-  --st-guerra:#CFC8BA;
-  --st-guerra-bg:#3A1B18;
+  /* Redesign v3: azul-marinho profundo, dourado institucional, escala de risco em 5 níveis + guerra ativa */
+  --bg:#050A14;
+  --bg-2:#08101F;
+  --surface:#0B1426;
+  --surface-2:#101C33;
+  --surface-3:#16243F;
+  --line:#1D2B48;
+  --line-soft:#152139;
+  --grid:rgba(120,150,210,.035);
+  --fg:#EEF2F8;
+  --muted:#A4AFC3;
+  --faint:#6E7B93;
+  --accent:#D9AE55;
+  --accent-2:#F0CB7A;
+  --accent-soft:rgba(217,174,85,.12);
+  --on-accent:#141006;
+  --info:#5B9BF5;
+  --st-estavel:#43C084;
+  --st-atencao:#F2C94C;
+  --st-tensao:#F2994A;
+  --st-alerta:#EB5757;
+  --st-maximo:#C8303F;
+  --st-guerra:#E8ECF4;
+  --st-guerra-bg:#3A1220;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
   --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --font-he:"IBM Plex Sans Hebrew","Arial Hebrew","Noto Sans Hebrew",sans-serif;
   --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.1875rem; --fs-xl:1.625rem; --fs-2xl:2.125rem; --fs-big:3.75rem;
-  --r:4px;
+  --r:12px;
+  --r-sm:8px;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{
-  background:var(--bg);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:40px 40px;
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(40,80,160,.18),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(217,174,85,.05),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  background-attachment:fixed,fixed,scroll,scroll;
   color:var(--fg);font-family:var(--font-sans);font-size:var(--fs-md);line-height:1.6;-webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -324,6 +333,160 @@ footer.foot{border-top:1px solid var(--line)}
 .author{font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .author b{color:var(--accent);font-weight:500}
 footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:var(--fs-xs);color:var(--faint)}
+
+/* ================= Redesign v3 ================= */
+h1,h2,h3,h4{letter-spacing:-.01em}
+.topbar{border-bottom:1px solid var(--line-soft);background:rgba(5,10,20,.85)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:6px;flex-wrap:wrap}
+.topbar-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.live{width:7px;height:7px;border-radius:50%;background:var(--st-estavel);box-shadow:0 0 0 3px rgba(67,192,132,.18);animation:pulse 2.4s ease-in-out infinite}
+.topbar .clock{font-size:11px}
+header.top{position:sticky;top:0;z-index:15;border-bottom:1px solid var(--line);background:rgba(6,12,24,.82);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
+header.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 28px;padding-block:12px}
+.brand h1{font-size:1.35rem;font-weight:600;letter-spacing:.01em}
+.brand .sub{color:var(--muted)}
+.selo{background:linear-gradient(180deg,rgba(217,174,85,.08),rgba(217,174,85,0))}
+nav.tabs{border:0;background:transparent;justify-self:center;min-width:0;max-width:100%}
+nav.tabs::after{display:none}
+nav.tabs a{padding:10px 14px;font-size:.9375rem;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.tabs a:hover{color:var(--fg)}
+nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:900px){
+  header.top .wrap{grid-template-columns:1fr;padding-block:10px 0}
+  nav.tabs{justify-self:stretch;margin:6px -16px 0;position:relative;border-top:1px solid var(--line-soft)}
+  nav.tabs::after{display:block;content:"";position:absolute;top:1px;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,24,0),rgba(6,12,24,.95));opacity:var(--fade,1);transition:opacity .2s}
+  nav.tabs .scroller{padding-inline:6px}
+}
+@media (max-width:640px){
+  .topbar-tag{display:none}
+  .topbar .wrap{padding-block:5px}
+  header.top .wrap{padding-block:8px 0}
+  .brand h1{font-size:1.1rem}
+}
+main{padding-block:24px 56px}
+section.view{gap:24px;animation:aparece .35s ease-out both}
+@keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.view,.live{animation:none!important}}
+
+/* cartões e painéis */
+.card,.panel,.map-panel,.kpi,.table-wrap,details.tech,.howto,.formula,.note{border-radius:var(--r)}
+.card,.panel,.map-panel{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);box-shadow:var(--shadow)}
+.card{border-top:1px solid var(--line);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--st)}
+.chip{background:color-mix(in srgb,var(--st) 12%,transparent)}
+.mini div{border-radius:var(--r-sm);border:1px solid var(--line-soft)}
+.btn{border-radius:999px}
+.btn:hover{background:var(--accent-soft)}
+
+/* abertura */
+.hero-x{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;min-height:400px;margin-top:-4px}
+.hero-x canvas#globo{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(620px,56%);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.hero-x canvas#globo.ok{opacity:1}
+.hero-txt{position:relative;display:flex;flex-direction:column;gap:16px;max-width:620px;padding-block:20px}
+.tag-ico{display:inline-flex;align-items:center;gap:10px;font-size:.9375rem;color:var(--muted);white-space:nowrap}
+.tag-ico svg{width:20px;height:20px;color:var(--muted)}
+.hero-txt h2{margin:0;font-size:clamp(2.25rem,5.2vw,4.1rem);font-weight:700;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hero-txt h2 .hl{color:var(--st)}
+.hero-txt p{margin:0;font-size:1.1875rem;color:#C9D1DF;max-width:46ch;line-height:1.55}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;font-size:.9375rem;transition:background .2s,color .2s}
+.pill:hover{background:var(--accent);color:var(--on-accent)}
+.pill svg{width:18px;height:18px}
+@media (max-width:820px){
+  .hero-x{grid-template-columns:1fr;min-height:0}
+  .hero-x canvas#globo{right:-30%;top:-8%;transform:none;width:88%;opacity:0}
+  .hero-x canvas#globo.ok{opacity:.55}
+  .hero-txt{padding-top:110px;gap:14px}
+  .hero-txt p{font-size:1.0625rem}
+}
+
+/* painel principal */
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;grid-template-areas:"map map top" "m1 m2 top" "pan pan pan"}
+.d-map{grid-area:map}.d-top{grid-area:top}.d-m1{grid-area:m1}.d-m2{grid-area:m2}.d-pan{grid-area:pan}
+@media (max-width:1060px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"top top" "map map" "m1 m2" "pan pan"}}
+@media (max-width:680px){.dash{grid-template-columns:1fr;grid-template-areas:"top" "m1" "m2" "map" "pan"}}
+@media (min-width:681px){.d-pan .pan{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center;gap:8px 24px}.d-pan .pan h3{margin-bottom:6px}.d-pan .pan a.more{margin:0}}
+@media (min-width:681px) and (max-width:1060px){.d-pan .pan{grid-template-columns:auto minmax(0,1fr)}.d-pan .pan a.more{grid-column:2}}
+.hot.down .lbl{left:50%;top:28px;transform:translateX(-50%)}
+.dash>div{min-width:0;display:flex}
+.dash>div>*{flex:1;min-width:0}
+
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 14px;padding:18px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.mcard:hover{border-color:color-mix(in srgb,var(--st) 55%,var(--line));transform:translateY(-2px)}
+.mcard .fl{display:flex;flex-direction:column;gap:4px}
+.mcard .fl .flag{width:30px;height:20px}
+.mcard h3{margin:0;font-size:1.0625rem;font-weight:600}
+.mcard .pc{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.mcard .pc b{font-family:var(--font-mono);font-size:2rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+.mcard .pc small{font-family:var(--font-mono);color:var(--muted);font-size:.8125rem}
+.mcard .desc{grid-column:1/-1;margin:0;color:var(--muted);font-size:.875rem}
+.mcard .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mcard .foot .go{color:var(--muted);font-size:1.1rem}
+.mcard:hover .foot .go{color:var(--accent)}
+.mcard .spark{grid-column:1/-1;height:36px}
+
+.pan{padding:20px;display:flex;flex-direction:column;gap:12px}
+.pan .ico{width:40px;height:40px;color:var(--info)}
+.pan h3{margin:0;font-size:1.0625rem;font-weight:600}
+.pan .txt{display:flex;flex-direction:column;gap:8px}
+.pan p{margin:0;color:var(--muted);font-size:.875rem}
+.pan .cnt{display:flex;flex-wrap:wrap;gap:6px}
+.pan a.more{margin-top:auto;color:var(--accent);font-weight:600;text-decoration:none;font-size:.9375rem}
+.pan a.more:hover{text-decoration:underline}
+
+/* mapa */
+.map-panel{padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
+.map-panel .map-wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+.map-head h3{margin:0;font-size:1.0625rem;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.map-head h3 svg{width:20px;height:20px;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8125rem;color:var(--muted)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:9px;height:9px;border-radius:50%;background:var(--st)}
+.map-panel .map-wrap{padding:10px 12px 4px;background:radial-gradient(ellipse at 50% 40%,rgba(40,70,130,.18),transparent 70%)}
+.map-panel .map-legend,.map-panel .map-cap{padding:0 18px 14px}
+.hot .ring{width:20px;height:20px;border:2px solid var(--st);background:color-mix(in srgb,var(--st) 30%,transparent);box-shadow:0 0 0 0 color-mix(in srgb,var(--st) 55%,transparent);animation:onda 2.6s ease-out infinite}
+@keyframes onda{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--st) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@media (prefers-reduced-motion:reduce){.hot .ring{animation:none}}
+.hot .lbl{background:rgba(8,15,30,.92);border-radius:999px;padding:4px 11px;backdrop-filter:blur(4px)}
+.map-panel.reg{box-shadow:none;background:transparent;border:0}
+
+/* escala em degradê */
+.scale-bar{gap:2px;height:8px}
+.scale-bar span{opacity:.28}
+.scale-bar span:first-child{border-radius:4px 0 0 4px}.scale-bar span:nth-child(5){border-radius:0 4px 4px 0}
+.scale-bar .mk{width:6px;height:18px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px var(--surface),0 0 12px rgba(255,255,255,.4)}
+
+/* gráfico */
+.chart{position:relative}
+.chart .tip{position:absolute;pointer-events:none;background:rgba(8,15,30,.95);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;font-size:.8125rem;min-width:150px;box-shadow:var(--shadow);opacity:0;transition:opacity .12s;z-index:2}
+.chart .tip.on{opacity:1}
+.chart .tip b{display:block;font-family:var(--font-mono);font-weight:500;margin-bottom:4px;color:var(--fg)}
+.chart .tip div{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.chart .tip div span:last-child{font-family:var(--font-mono);color:var(--fg)}
+.chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:traco 1.1s ease-out forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.chart .draw{animation:none;stroke-dashoffset:0}}
+
+/* rodapé */
+footer.foot{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(8,16,31,.6),rgba(5,10,20,1));margin-top:12px}
+.foot-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 32px;padding-block:28px 18px}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand b{display:block;font-size:1.125rem;font-weight:600;color:var(--fg)}
+.foot-brand span span{font-size:.875rem;color:var(--muted)}
+.selo.sm{width:50px;height:50px}.selo.sm .selo-in{font-size:13px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 0;justify-content:center}
+.foot-links a{color:var(--muted);text-decoration:none;padding:4px 14px;font-size:.9375rem}
+.foot-links a+a{border-left:1px solid var(--line)}
+.foot-links a:hover{color:var(--accent)}
+.foot-motto{margin:0;color:var(--muted);font-size:.875rem;text-align:right;max-width:30ch}
+footer.foot .foot-base{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:14px 28px;border-top:1px solid var(--line-soft);font-size:var(--fs-xs);color:var(--faint)}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;justify-items:start}.foot-links{justify-content:flex-start;margin-left:-14px}.foot-motto{text-align:left}}
+
+/* tabelas, kpis */
+th{background:var(--surface-3)}
+.kpi{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.note{border-left-color:var(--accent);background:var(--surface-2)}
+.alert-bar{background:var(--st-alerta);color:#fff}
 </style>
 </head>
 <body>
@@ -331,19 +494,27 @@ footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <div class="alert-bar" id="alerta" role="status" hidden><div class="wrap" id="alerta-txt"></div></div>
 
+<div class="topbar">
+  <div class="wrap">
+    <span class="topbar-tag"><span class="live" aria-hidden="true"></span>Monitoramento contínuo · atualização a cada 6 horas</span>
+    <div class="clock" id="relogios" aria-label="Horário atual">
+      <span class="c">UTC <strong data-tz="UTC">--:--</strong></span><span class="c">Brasília <strong data-tz="America/Sao_Paulo">--:--</strong></span><span class="c extra">Londres <strong data-tz="Europe/London">--:--</strong></span><span class="c extra">Nova York <strong data-tz="America/New_York">--:--</strong></span><span class="c extra">Tel Aviv <strong data-tz="Asia/Jerusalem">--:--</strong></span>
+      <button type="button" class="mais" id="relogios-mais" aria-expanded="false" aria-controls="relogios">+3 cidades</button>
+    </div>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#painel">
       <span class="selo" lang="he" dir="rtl"><span class="selo-in"><span>מצפה</span><i aria-hidden="true"></i><span>העולם</span></span></span>
       <span class="brand-txt">
-        <h1>MITZPE HAOLAM</h1>
+        <h1>Mitzpe HaOlam</h1>
         <span class="sub">Monitor de Risco de Guerra</span>
       </span>
     </a>
-    <div class="clock" id="relogios" aria-label="Horário atual">
-      <span class="c">UTC <strong data-tz="UTC">--:--</strong></span><span class="c">Brasília <strong data-tz="America/Sao_Paulo">--:--</strong></span><span class="c extra">Londres <strong data-tz="Europe/London">--:--</strong></span><span class="c extra">Nova York <strong data-tz="America/New_York">--:--</strong></span><span class="c extra">Tel Aviv <strong data-tz="Asia/Jerusalem">--:--</strong></span>
-      <button type="button" class="mais" id="relogios-mais" aria-expanded="false" aria-controls="relogios">+3 cidades</button>
-    </div>
+    <nav class="tabs" aria-label="Seções">
+      <div class="scroller"><ul id="nav"></ul></div>
+    </nav>
   </div>
 </header>
 <script>/* relógios: fusos reais, com horário de verão, preenchidos já no primeiro desenho */
@@ -351,9 +522,6 @@ window.mhRelogios=function(){var n=new Date();document.querySelectorAll('#relogi
 window.mhRelogios();
 document.getElementById('relogios-mais').addEventListener('click',function(){var a=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',a);this.textContent=a?'menos':'+3 cidades';document.getElementById('relogios').classList.toggle('aberto',a)});</script>
 
-<nav class="tabs" aria-label="Seções">
-  <div class="wrap scroller"><ul id="nav"></ul></div>
-</nav>
 
 <main class="wrap" id="app">
   <!-- Conteúdo básico para quem não roda JavaScript e para buscadores; o script substitui tudo isto. -->
@@ -375,8 +543,16 @@ document.getElementById('relogios-mais').addEventListener('click',function(){var
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span class="classif">Classificação: <b>Ostensivo</b> · Atualização automática a cada 6 horas</span>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="selo sm" lang="he" dir="rtl" aria-hidden="true"><span class="selo-in"><span>מצפה</span><i></i><span>העולם</span></span></span>
+      <span><b>Mitzpe HaOlam</b><span>Monitor de Risco de Guerra</span></span>
+    </div>
+    <nav class="foot-links" aria-label="Rodapé"><a href="#metodologia">Como funciona</a><a href="#historico">Acertos</a><a href="#sobre">Sobre</a></nav>
+    <p class="foot-motto">Informação estratégica para um mundo mais consciente.</p>
+  </div>
+  <div class="wrap foot-base">
+    <span class="classif">Classificação: <b>Ostensivo</b></span>
     <span>Modelo estatístico experimental. Não é previsão garantida nem conselho de segurança.</span>
     <span class="author">Criado por <b>André Altavilla</b></span>
   </div>
@@ -466,8 +642,13 @@ function flagsHTML(f,lg){return '<span class="flags'+(lg?' lg':'')+'"><span clas
 var DOTS={"S":1.5,"LON0":-180,"LAT0":82,"COLS":240,"rows":["57.2n2.15n3.26#.6#45.2r24.r56.","56.6n.2n.6n5.31#19.2n2.n2.4n43.r.4r53.","52.2n.n3.n2.8n2.34#24.3n.n51.3r51.","40.3n4.n7.3n2.8n6.32#58.2r21.4r28.r20.","42.7n.n2.2n.11n14.25#.#50.3r18.17r15.9r20.","37.6n6.n3.2n2.3n2.n20.23#50.2r18.16r.3r18.r25.","36.4n.9n3.3n4.2n.3n.3n13.21#51.2r9.2r4.r2.30r8.3r.2r21.","13.5u23.10n5.2n3.13n10.#.15#.#.2#29.5n16.2r7.3r.6r.50r14.","11.15u2n.12n3.8n2.2n2.n.n2.3n.2n.6n10.17#28.9n4r8.r7.3r2.3r.63r2.6r","3r7.16u18n.2n.4n.8n.3n3.2n2.5n7.14#32.10n7r2.r3.16r.70r",".6r2.2u2.13u38n6.5n.2n6.12#13.n19.11n3r2.2r.92r","4.r4.3u.13u39n3.8n9.#.6#12.6n17.6n2.4n3r.2r.92r.","6.2u4.14u34n12.5n9.7#32.8n2.6n98r.","9.17u32n10.4n15.5#31.9n2.6n85r2.9r4.","9.9u.3u2.3u30n11.7n48.9n3.2n2.84r5.2r3.r6.","14.4u10.3u27n10.5n3.2n46.2n.4n5.2n77r11.2r12.","14.2u.u11.3u26n11.10n37.3n7.n.3n3.n.3n74r12.4r11.","12.u18.2u29n7.11n37.2n6.2n7.4n2#71r13.4r12.","33.32n2.14n32.2#n2.2n6.n.n2.6n4#22r4#44r.r11.3r13.","34.31n2.16n31.2#.4n2.13n5#20r11#28r4c10r.r8.2r14.","35.46n.n35.3n.14n7#10r3#5r12#12r3#12r5c9r.r8.r15.","35.40n2.n3.2n37.15n11#5r26#3r12#3r3#r6c9r.r24.","38.21u18n4.3n33.12n2#4n12#4r26#2c18#10c2rc3r27.","37.26u10n2u2n2.n4.n34.5n3#n3#8n6#.7r2.20#6c19#9c3r3.r24.","37.28u5n.n3un.2n40.9n.4n#6n2.2r.7r2.20#7c15#13c2r3.#25.","37.28u4n4u3.n42.6n2.2n2.4#4n7.6r2.20#10c11#12c3r4.3#23.","37.28un7u41.8n6.2n3.6n9.2#2r3.19#14c3#15c#6.#.#24.","37.34u43.7n4.n4.2n.5n2.9n4#2.16#33c2#7.#26.","37.33u44.6n14.2n.12ni#i#3.13#30c5.#8.2#25.","39.31u44.5n9.2n4.n3.12n3i3.#2i11#29c.c3.2#7.#26.","39.30u51.7#15.n.6#11i10#29c4.2#5.3#26.","40.29u47.12#16.6#11i11#27c5.#3.3#29.","42.25u47.13#16.8#9i13#27c6.3#31.","42.3#3u#17u48.16#3.4#6.l8#9i11#29c5.2#32.","43.#.5#10u3.3u48.38#9i14#25c40.","44.9#3u9.u47.39#2.7i15#7c#17c39.","44.#.8#u10.2u44.32#.9#2.7i24#14c40.","45.#.8#11.u43.33#2.8#4.#3i25#14c40.","46.#.7#55.34#.10#.2#7.20#14c.t39.","49.6#9.3#3.#38.35#2.14#7.13#.5#3c2#6c3.t39.","50.5#5.2#6.#40.36#.13#8.11#3.6#c4#.c46.","16.u33.6#4.2#9.2#36.36#2.11#10.9#5.9#2.c46.","51.10#7.#2.2#2.#33.37#2.10#11.7#7.8#9.2#38.","54.7#48.37#2.8#13.6#8.9#8.2#38.","58.6#45.37#2.6#15.4#12.8#7.#39.","60.4#45.43#18.3#12.8#8.2#37.","62.2#8.#36.40#21.3#13.#.5#9.2#36.","63.#6.4#36.39#.4#17.2#12.#3.3#9.#38.","64.#2.#.3#.6#32.43#17.3#12.#3.#49.","66.#.13#31.41#20.#12.#14.#.#36.","68.14#31.8#2.30#20.#13.#9.#5.#36.","68.16#n29.2#8.28#32.#2.2#7.3#41.","68.16#n#41.24#34.#2.#6.3#42.","67.20#39.24#36.2#6.5#41.","67.19#40.23#37.2#5.5#42.","66.21#.#37.22#39.3#3.5#3.#5.2#31.","67.25#35.20#41.3#2.5#.#9.#.3#26.","66.29#33.18#42.3#10.#8.7#23.","66.31#31.18#44.#17.2#2.6#.2#19.","67.30#32.17#45.4#17.6#22.","67.30#32.17#51.2#.#2.2#9.2#2.#21.","68.28#33.18#55.#16.2#19.","69.26#34.18#61.#31.","69.25#34.19#60.4#3.2#24.","69.25#34.19#5.#50.2#.4#4.3#23.","71.23#34.19#3.3#49.10#2.3#23.","20.#52.21#34.17#4.4#48.16#21.#.","73.21#34.16#6.3#48.17#22.","73.20#36.14#6.3#46.21#12.#8.","73.19#38.14#5.3#44.24#20.","73.17#40.14#5.3#44.25#19.","73.15#42.12#8.#45.26#18.","73.15#42.12#54.26#18.","73.15#43.11#54.26#18.","72.15#44.10#56.25#18.","72.14#46.8#57.25#18.","72.13#47.7#58.6#6.12#19.","72.12#49.2#62.3#10.#.9#19.","72.10#129.#.7#20.","71.11#131.7#16.#3.","71.9#156.3#.","71.7#159.#2.","72.5#140.2#15.2#4.","70.7#140.#15.2#5.","70.6#156.2#6.","70.5#157.#7.","70.6#164.","70.5#165.","70.4#166.","71.3#166.","71.4#165.","240.","240."]};
 var GRADE=(function(){return DOTS.rows.map(function(r){return r.replace(/(\d+)(.)/g,function(m,n,c){return new Array(+n+1).join(c)})})})();
 var COR_PAIS={i:'ira-israel',l:'ira-israel',u:'ira-israel',r:'russia-otan',n:'russia-otan',c:'china-taiwan',t:'china-taiwan'};
-var COR_ESTADO={ESTAVEL:'#94A56B',ATENCAO:'#7FA0BC',TENSAO:'#D1A250',ALERTA:'#D97C42',MAXIMO:'#D0645A',GUERRA:'#CFC8BA'};
+var COR_ESTADO={ESTAVEL:'#43C084',ATENCAO:'#F2C94C',TENSAO:'#F2994A',ALERTA:'#EB5757',MAXIMO:'#C8303F',GUERRA:'#E8ECF4'};
+/* Países por frente, pelo código numérico ISO 3166. Os EUA ficam na frente Irã x Israel/EUA; os demais membros da OTAN na frente Rússia x OTAN. */
+var OTAN=['008','056','100','124','191','203','208','233','246','250','276','300','348','352','380','428','440','442','499','528','807','578','616','620','642','703','705','724','752','792','826'];
+var FRENTE_PAIS=(function(){var m={'364':'ira-israel','376':'ira-israel','840':'ira-israel','643':'russia-otan','156':'china-taiwan','158':'china-taiwan'};OTAN.forEach(function(k){m[k]='russia-otan'});return m})();
+var PAISES=null;
 function drawMap(cv,jan,foco){
+  if(PAISES) return drawPaises(cv,jan,foco);
   var w=cv.parentNode.clientWidth; if(!w) return;
   var lon0=jan[0],lon1=jan[1],lat0=jan[2],lat1=jan[3];
   var h=Math.round(w*(lat1-lat0)/(lon1-lon0));
@@ -485,20 +666,108 @@ function drawMap(cv,jan,foco){
       var x=(lon-lon0)/(lon1-lon0)*w, fid=COR_PAIS[ch];
       // EUA e OTAN participam de mais de uma frente: ficam em tom neutro claro, sem cor de estado
       if(fid&&(!foco||foco===fid)){ctx.fillStyle=cores[fid];ctx.globalAlpha=0.95}
-      else{ctx.fillStyle='#343F39';ctx.globalAlpha=1}
+      else{ctx.fillStyle='#22314F';ctx.globalAlpha=1}
       ctx.beginPath();ctx.arc(x,y,rad,0,6.2832);ctx.fill();
     }
   }
   ctx.globalAlpha=1;
 }
+function drawPaises(cv,jan,foco){
+  var w=cv.parentNode.clientWidth; if(!w) return;
+  var lon0=jan[0],lon1=jan[1],lat0=jan[2],lat1=jan[3];
+  var h=Math.round(w*(lat1-lat0)/(lon1-lon0)), dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr; cv.height=h*dpr; cv.style.height=h+'px';
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  var kx=w/(lon1-lon0), ky=h/(lat1-lat0);
+  // grade de meridianos e paralelos a cada 30 graus
+  ctx.strokeStyle='rgba(91,155,245,.07)'; ctx.lineWidth=1; ctx.beginPath();
+  for(var g=-180;g<=180;g+=30){var gx=(g-lon0)*kx; if(gx>0&&gx<w){ctx.moveTo(gx,0);ctx.lineTo(gx,h)}}
+  for(var t=-60;t<=90;t+=30){var gy=(lat1-t)*ky; if(gy>0&&gy<h){ctx.moveTo(0,gy);ctx.lineTo(w,gy)}}
+  ctx.stroke();
+  var cores={}; LATEST.frentes.forEach(function(f){cores[f.id]=COR_ESTADO[estadoAtual(f)]});
+  function caminho(an){
+    ctx.beginPath();
+    an.forEach(function(r){
+      var x=r[0],y=r[1],px=x;
+      ctx.moveTo((x/100-lon0)*kx,(lat1-y/100)*ky);
+      for(var i=2;i<r.length;i+=2){x+=r[i];y+=r[i+1];
+        var X=(x/100-lon0)*kx,Y=(lat1-y/100)*ky;
+        if(Math.abs(x-px)>18000) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+        px=x;}
+      ctx.closePath();
+    });
+  }
+  var lw=Math.max(.5,Math.min(1,w/900));
+  // primeiro os países neutros, depois os monitorados por cima
+  [false,true].forEach(function(passo){
+    Object.keys(PAISES).forEach(function(k){
+      var fid=FRENTE_PAIS[k], ativo=!!fid&&(!foco||foco===fid);
+      if(ativo!==passo) return;
+      caminho(PAISES[k]);
+      if(ativo){
+        var c=cores[fid];
+        ctx.fillStyle=c; ctx.globalAlpha=.78; ctx.fill('evenodd'); ctx.globalAlpha=1;
+        ctx.strokeStyle='rgba(5,10,20,.55)'; ctx.lineWidth=lw; ctx.stroke();
+      }else{
+        ctx.fillStyle=fid?'#1C2A47':'#152139'; ctx.fill('evenodd');
+        ctx.strokeStyle='#26344F'; ctx.lineWidth=lw; ctx.stroke();
+      }
+    });
+  });
+}
+/* Globo de pontos para a abertura: projeção ortográfica da mesma grade do mapa, sem imagem externa. */
+var globoAnim=null;
+function drawGlobo(){
+  var cv=document.getElementById('globo'); if(!cv||!LATEST) return;
+  if(globoAnim){cancelAnimationFrame(globoAnim);globoAnim=null}
+  var sz=cv.clientWidth; if(!sz) return;
+  var dpr=Math.min(2,window.devicePixelRatio||1); cv.width=sz*dpr; cv.height=sz*dpr;
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var cores={}; LATEST.frentes.forEach(function(f){cores[f.id]=COR_ESTADO[estadoAtual(f)]});
+  var pts=[], S=DOTS.S;
+  for(var r=0;r<GRADE.length;r++){var row=GRADE[r],lat=(DOTS.LAT0-(r+.5)*S)*Math.PI/180;
+    for(var c=0;c<row.length;c++){var ch=row[c]; if(ch==='.') continue;
+      pts.push([(DOTS.LON0+(c+.5)*S)*Math.PI/180,lat,COR_PAIS[ch]?cores[COR_PAIS[ch]]:null])}}
+  var R=sz*.42, cx=sz/2, cy=sz/2, lat0=22*Math.PI/180, sl=Math.sin(lat0), cl=Math.cos(lat0);
+  var parado=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lon0=48, t0=null;
+  function quadro(ts){
+    if(!document.body.contains(cv)){globoAnim=null;return}
+    if(t0===null) t0=ts;
+    var l0=(lon0-(parado?0:(ts-t0)/1000*2.2))*Math.PI/180;
+    ctx.clearRect(0,0,sz,sz);
+    var gl=ctx.createRadialGradient(cx,cy,R*.85,cx,cy,R*1.18);
+    gl.addColorStop(0,'rgba(91,155,245,.20)'); gl.addColorStop(1,'rgba(91,155,245,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(cx,cy,R*1.18,0,6.2832); ctx.fill();
+    var sf=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+    sf.addColorStop(0,'#13234A'); sf.addColorStop(1,'#070F22');
+    ctx.fillStyle=sf; ctx.beginPath(); ctx.arc(cx,cy,R,0,6.2832); ctx.fill();
+    ctx.strokeStyle='rgba(91,155,245,.35)'; ctx.lineWidth=1; ctx.stroke();
+    var rad=Math.max(.7,R/260);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], dl=p[0]-l0, cp=Math.cos(p[1]), sp=Math.sin(p[1]);
+      var z=sl*sp+cl*cp*Math.cos(dl); if(z<=0) continue;
+      var x=cx+R*cp*Math.sin(dl), y=cy-R*(cl*sp-sl*cp*Math.cos(dl));
+      ctx.globalAlpha=.25+.75*z;
+      ctx.fillStyle=p[2]||'#3E5C93';
+      ctx.fillRect(x-rad,y-rad,rad*2,rad*2);
+    }
+    ctx.globalAlpha=1;
+    cv.classList.add('ok');
+    if(!parado&&!document.hidden) globoAnim=requestAnimationFrame(quadro);
+    else globoAnim=null;
+  }
+  globoAnim=requestAnimationFrame(quadro);
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!globoAnim)drawGlobo()});
 function posMapa(jan,p){return {x:(p[0]-jan[0])/(jan[1]-jan[0])*100,y:(jan[3]-p[1])/(jan[3]-jan[2])*100}}
 var MUNDO=[-170,180,-56,80];
 function mapaMundoHTML(){
-  var h='<div class="map-panel"><div class="map-wrap"><canvas id="map-world" aria-hidden="true"></canvas>';
+  var h='<div class="map-panel"><div class="map-head"><h3>'+ICO.globo+'Mapa de risco global</h3><div class="leg">'+FAIXAS.map(function(x){return '<span class="st-'+x[0]+'"><i></i>'+NOME_ESTADO[x[0]].charAt(0)+NOME_ESTADO[x[0]].slice(1).toLowerCase()+'</span>'}).join('')+'</div></div><div class="map-wrap"><canvas id="map-world" aria-hidden="true"></canvas>';
   LATEST.frentes.forEach(function(f){
-    var st=estadoAtual(f), p=posMapa(MUNDO,f.ponto), left=f.id==='russia-otan';
+    var st=estadoAtual(f), p=posMapa(MUNDO,f.ponto), left=f.id==='russia-otan'?' left':f.id==='china-taiwan'?' down':'';
     var val=st==='GUERRA'?'em guerra':pctTxt(f.p30)+' · 30d';
-    h+='<a class="hot st-'+st+(left?' left':'')+'" href="#'+f.id+'" style="left:'+p.x.toFixed(2)+'%;top:'+p.y.toFixed(2)+'%" aria-label="'+f.nome+': '+NOME_ESTADO[st]+', '+val+'"><span class="ring"></span><span class="lbl">'+f.nome+'<b>'+val+'</b></span></a>';
+    h+='<a class="hot st-'+st+left+'" href="#'+f.id+'" style="left:'+p.x.toFixed(2)+'%;top:'+p.y.toFixed(2)+'%" aria-label="'+f.nome+': '+NOME_ESTADO[st]+', '+val+'"><span class="ring"></span><span class="lbl">'+f.nome+'<b>'+val+'</b></span></a>';
   });
   h+='</div><div class="map-legend">';
   LATEST.frentes.forEach(function(f){var st=estadoAtual(f);h+='<a class="st-'+st+'" href="#'+f.id+'"><span class="dotk"></span>'+f.nome+' <b class="num">'+(st==='GUERRA'?'em guerra':pctTxt(f.p30)+' · 30d')+'</b> <span class="muted">'+NOME_ESTADO[st]+'</span></a>'});
@@ -556,13 +825,14 @@ function chip(st){return '<span class="chip st-'+st+'"><span class="glyph" aria-
 function seta(t){return t==='up'?'▲':t==='down'?'▼':'●'}
 function setaTxt(t){return t==='up'?'aumenta o risco':t==='down'?'reduz o risco':'neutro'}
 
-function sparkSVG(vals){
+function sparkSVG(vals,cor){
+  cor=cor||'#D9AE55';
   if(vals.length<2) vals=[vals[0],vals[0]];
   var max=Math.max.apply(null,vals)*1.1, min=Math.min.apply(null,vals)*0.9, n=vals.length;
   if(max===min){max=max*1.1+1e-6;min=min*0.9}
   var y=function(v){return 48-(v-min)/(max-min)*44-2};
   var pts=vals.map(function(v,i){return (i/(n-1)*300).toFixed(1)+','+y(v).toFixed(1)});
-  return {svg:'<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 L'+pts.join(' L')+' L300,48 Z" fill="rgba(209,162,80,.10)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#D1A250" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>',
+  return {svg:'<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 L'+pts.join(' L')+' L300,48 Z" fill="'+cor+'" fill-opacity=".10"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="'+cor+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>',
           dotTop:(y(vals[n-1])/48*100).toFixed(1)};
 }
 
@@ -591,7 +861,7 @@ function cardHTML(f){
     h+=escalaHTML(f);
     h+='<div class="mini"><div><span class="l">Próximas 24 horas</span><span class="v">'+pct(f.p1)+'<small>%</small></span></div><div><span class="l">Próximos 7 dias</span><span class="v">'+pct(f.p7)+'<small>%</small></span></div></div>';
   }
-  var sp=sparkSVG(f.serie.slice(-30).map(function(x){return x.p30}));
+  var sp=sparkSVG(f.serie.slice(-30).map(function(x){return x.p30}),COR_ESTADO[st]);
   h+='<div class="trend">'+tendenciaTxt(f)+'<div class="spark">'+sp.svg+'<span class="dot" style="top:'+sp.dotTop+'%" aria-hidden="true"></span></div></div>';
   h+='<div class="why"><h4>Sinais que mais pesaram hoje</h4>'+fatoresHTML(f.fatores)+'</div>';
   h+='<div class="card-foot"><a class="btn" href="#'+f.id+'">Entender esta frente <span aria-hidden="true">→</span></a></div>';
@@ -608,22 +878,51 @@ function resumo(){
   if(c.TENSAO) partes.push(ext[c.TENSAO]+' em tensão');
   if(c.ATENCAO) partes.push(ext[c.ATENCAO]+' em atenção');
   if(c.ESTAVEL) partes.push(ext[c.ESTAVEL]+(c.ESTAVEL>1?' estáveis':' estável'));
+  var ordem=['GUERRA','MAXIMO','ALERTA','TENSAO','ATENCAO','ESTAVEL'].filter(function(k){return c[k]});
+  partes=partes.map(function(p,i){var k=p.indexOf(' ');return i===0?p.charAt(0).toUpperCase()+p.slice(1,k)+' <span class="hl st-'+ordem[i]+'">'+p.slice(k+1)+'</span>':p.slice(0,k)+' <span class="hl st-'+ordem[i]+'">'+p.slice(k+1)+'</span>'});
   var frase=partes.length>1?partes.slice(0,-1).join(', ')+' e '+partes[partes.length-1]:partes[0];
-  frase=frase.charAt(0).toUpperCase()+frase.slice(1);
   var maior=LATEST.frentes.slice().sort(function(a,b){return b.p30-a.p30})[0];
   var sub=c.GUERRA?'O conflito entre '+LATEST.frentes.find(function(f){return estadoAtual(f)==='GUERRA'}).curto+' está em curso. As outras frentes seguem sendo monitoradas.'
     :'A frente mais arriscada hoje é '+maior.curto+': '+pctTxt(maior.p30)+' de chance de troca de ataques diretos em 30 dias. Nenhuma troca de ataques em curso entre essas partes no momento.';
-  return {frase:frase+'.',sub:sub};
+  return {frase:frase+'.',sub:sub,maior:maior};
 }
 
+var ICO={
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  globo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>',
+  seta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  radar:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="10" opacity=".6"/><circle cx="20" cy="20" r="4" opacity=".6"/><path d="M20 20L31 9"/><circle cx="27" cy="15" r="1.8" fill="currentColor"/></svg>'
+};
+function deltaTxt(f){
+  if(typeof f.delta7!=='number') return '<span class="muted">sem comparação</span>';
+  var d=f.delta7*100, dir=d>0.05?'up':d<-0.05?'down':'flat';
+  if(dir==='flat') return '<span class="trend-txt">estável em 7 dias</span>';
+  return '<span class="trend-txt"><span class="'+dir+'" aria-hidden="true">'+seta(dir)+'</span> '+num(Math.abs(d),1)+' p.p. em 7 dias</span>';
+}
+function miniHTML(f){
+  var st=estadoAtual(f), sp=sparkSVG(f.serie.slice(-30).map(function(x){return x.p30}),COR_ESTADO[st]);
+  var val=st==='GUERRA'?f.guerra.dias+'<small> dia'+(f.guerra.dias>1?'s':'')+'</small>':pct(f.p30)+'<small>% · 30d</small>';
+  return '<a class="mcard card st-'+st+'" href="#'+f.id+'" aria-label="'+f.nome+': '+NOME_ESTADO[st]+'"><div class="fl">'+flagsHTML(f)+'</div><div><h3>'+f.nome+'</h3><div class="pc"><b>'+val.replace('<small>','</b><small>')+'</div></div>'+
+    '<p class="desc">'+(st==='GUERRA'?'Troca de ataques confirmada em curso.':'Chance de troca de ataques diretos nos próximos 30 dias. Em 24 horas: '+pctTxt(f.p1)+'.')+'</p>'+
+    '<div class="spark">'+sp.svg+'</div><div class="foot">'+chip(st)+deltaTxt(f)+'<span class="go" aria-hidden="true">→</span></div></a>';
+}
+function panoramaHTML(){
+  var c={}; LATEST.frentes.forEach(function(f){var k=estadoAtual(f);c[k]=(c[k]||0)+1});
+  var p=new Date(LATEST.proxima_coleta), bt=LATEST.backtest, at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length;
+  var h='<div class="pan card"><span class="ico">'+ICO.radar+'</span><div><h3>Panorama</h3><div class="cnt">'+Object.keys(c).map(function(k){return chip(k).replace('</span>'+NOME_ESTADO[k],'</span>'+c[k]+' · '+NOME_ESTADO[k])}).join('')+'</div></div><div class="txt">';
+  h+='<p>3 frentes monitoradas, recalculadas a cada 6 horas. Próxima atualização às <b>'+fmtUTC(toBRT(p))+'</b> (Brasília). Fontes funcionando: <b>'+at+' de '+(LATEST.fontes||[]).length+'</b>.</p>';
+  if(bt) h+='<p>No teste com o passado ('+bt.periodo[0].slice(0,4)+' a '+bt.periodo[1].slice(0,4)+'), o modelo errou <b>'+num((1-bt.logloss30/bt.logloss30_base)*100,0)+'% menos</b> que o histórico puro.</p>';
+  return h+'</div><a class="more" href="#historico">Ver acertos e erros →</a></div>';
+}
 function viewPainel(){
-  var r=resumo(), g=new Date(LATEST.gerado_em), p=new Date(LATEST.proxima_coleta);
+  var r=resumo(), g=new Date(LATEST.gerado_em), top=r.maior, outras=LATEST.frentes.filter(function(f){return f!==top});
   var h='<section class="view">';
-  h+='<div class="hero"><span class="tag" style="white-space:nowrap">Situação em '+fmtDate(toBRT(g))+' · '+fmtUTC(toBRT(g))+' BRT</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p></div>';
-  h+=mapaMundoHTML();
-  h+='<div class="cards">'+LATEST.frentes.map(cardHTML).join('')+'</div>';
+  h+='<div class="hero-x"><canvas id="globo" aria-hidden="true"></canvas><div class="hero-txt"><span class="tag-ico">'+ICO.cal+'Situação em '+fmtDate(toBRT(g))+' · '+fmtUTC(toBRT(g))+' BRT</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p><a class="pill" href="#'+top.id+'">Ver detalhes de '+top.curto+' '+ICO.seta+'</a></div></div>';
+  h+='<div class="dash"><div class="d-map">'+mapaMundoHTML()+'</div><div class="d-top">'+cardHTML(top)+'</div>';
+  outras.forEach(function(f,i){h+='<div class="d-mini d-m'+(i+1)+'">'+miniHTML(f)+'</div>'});
+  h+='<div class="d-pan">'+panoramaHTML()+'</div></div>';
   h+='<div class="howto"><div><h4>O que é medido</h4><p>Troca de ataques diretos: os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes. Nem toda troca de ataques vira guerra.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>O histórico de conflitos de cada par de países, ajustado pelo que as notícias do mundo todo mostram agora. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
-  var at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length;
+  var at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length, p=new Date(LATEST.proxima_coleta);
   h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+(LATEST.fontes||[]).length+'</b></span><ul class="sources"><li>Notícias globais</li><li>Mercados financeiros</li><li>Mercados de previsão</li></ul></div>';
   return h+'</section>';
 }
@@ -637,19 +936,23 @@ function lineChart(f,w){
   var X=function(i){return m.l+i/(n-1)*iw}, Y=function(v){return m.t+ih-(v/top)*ih};
   var g='<svg width="'+w+'" height="'+H+'" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Chances em '+f.nome+' nos últimos 90 dias">';
   for(var v=0;v<=top+1e-9;v+=step){
-    g+='<line x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#212A25"/>';
-    g+='<text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="end">'+(v<1e-9?'0%':pctTxt(v))+'</text>';
+    g+='<line x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1A2742"/>';
+    g+='<text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" fill="#6E7B93" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="end">'+(v<1e-9?'0%':pctTxt(v))+'</text>';
   }
   var marcas=n>=4?[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1]:[0,n-1];
   marcas.forEach(function(i){
     var d=s[i].d, anc=i===0?'start':i===n-1?'end':'middle';
-    g+='<text x="'+X(i)+'" y="'+(H-8)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="'+anc+'">'+(i===n-1?'hoje':d.slice(8,10)+'/'+d.slice(5,7))+'</text>';
+    g+='<text x="'+X(i)+'" y="'+(H-8)+'" fill="#6E7B93" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="'+anc+'">'+(i===n-1?'hoje':d.slice(8,10)+'/'+d.slice(5,7))+'</text>';
   });
   var band='M'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x.hi).toFixed(1)}).join(' L')+' L'+s.slice().reverse().map(function(x,j){return X(n-1-j).toFixed(1)+','+Y(x.lo).toFixed(1)}).join(' L')+' Z';
-  g+='<path d="'+band+'" fill="rgba(209,162,80,.13)"/>';
-  function line(k,col,dash,wd){return '<polyline points="'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x[k]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
-  g+=line('p1','#ACB1A3','1.5 3',1.5)+line('p7','#EDE7D8','5 4',1.5)+line('p30','#D1A250',null,2.25);
-  g+='<circle cx="'+X(n-1)+'" cy="'+Y(s[n-1].p30)+'" r="4.5" fill="#D1A250"/>';
+  g+='<defs><linearGradient id="gband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE55" stop-opacity=".22"/><stop offset="1" stop-color="#D9AE55" stop-opacity=".04"/></linearGradient></defs>';
+  g+='<path d="'+band+'" fill="url(#gband)"/>';
+  function line(k,col,dash,wd){return '<polyline points="'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x[k]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':' class="draw" pathLength="1"')+'/>'}
+  g+=line('p1','#7C8AA5','1.5 3',1.5)+line('p7','#C9D1DF','5 4',1.5)+line('p30','#D9AE55',null,2.25);
+  g+='<circle cx="'+X(n-1)+'" cy="'+Y(s[n-1].p30)+'" r="4.5" fill="#D9AE55" stroke="#050A14" stroke-width="2"/>';
+  g+='<g class="cur" style="display:none"><line y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#3A4C70" stroke-dasharray="3 3"/><circle r="5" fill="#D9AE55" stroke="#050A14" stroke-width="2"/></g>';
+  g+='<rect class="hit" x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/>';
+  lineChart.geo={X:X,Y:Y,n:n,s:s,l:m.l,iw:iw};
   return g+'</svg>';
 }
 
@@ -803,7 +1106,7 @@ function viewMetodologia(){
   '<h3>5. Margem de incerteza</h3>'+
   '<p>A margem mostra o quanto o número mudaria com outros pesos igualmente plausíveis, dados os poucos episódios reais (intervalo de 80%). Ela não inclui surpresas que os dados não mostram, então a incerteza real é maior.</p>'+
   '<h3>6. Como sabemos se funciona</h3>'+
-  '<p>O modelo foi testado de 2020 até hoje: para cada ano, treinado só com os anos anteriores. Ele errou cerca de 12% menos que o histórico puro. A vantagem aparece só na frente Irã x Israel/EUA, a única com episódios no período. Em Rússia x OTAN e China x Taiwan não houve troca de ataques desde 2018, então o modelo não pôde ser validado ali. Os detalhes estão em <a href="#historico">Acertos</a>.</p>'+
+  '<p>O modelo foi testado de 2020 até hoje: para cada ano, treinado só com os anos anteriores. Ele errou cerca de '+(LATEST.backtest?num((1-LATEST.backtest.logloss30/LATEST.backtest.logloss30_base)*100,0):'12')+'% menos que o histórico puro. A vantagem aparece só na frente Irã x Israel/EUA, a única com episódios no período. Em Rússia x OTAN e China x Taiwan não houve troca de ataques desde 2018, então o modelo não pôde ser validado ali. Os detalhes estão em <a href="#historico">Acertos</a>.</p>'+
   '<h3>7. Atualização automática</h3>'+
   '<p>A cada 6 horas o site coleta os dados, recalcula tudo e se publica sozinho. Os textos dos cartões são montados a partir dos números, sem redação manual. Se uma coleta falhar, o site mantém a última versão válida e avisa quando os dados passam de 12 horas.</p>'+
   '<h3>Limites de estado</h3>'+
@@ -842,7 +1145,7 @@ function render(){
   if(!LATEST){app.innerHTML='<section class="view"><div class="hero"><h2>'+(carregando?'Carregando os dados…':'Não foi possível carregar os dados agora.')+'</h2>'+(carregando?'':'<p>Tente de novo em alguns minutos. Se o problema continuar, a atualização automática já foi avisada.</p>')+'</div></section>';return}
   var f=LATEST.frentes.find(function(x){return x.id===id});
   app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='historico'?viewHistorico():id==='sobre'?viewSobre():viewPainel();
-  drawChart(); drawMaps();
+  drawChart(); drawMaps(); drawGlobo();
 }
 function drawMaps(){
   var w=document.getElementById('map-world'); if(w) drawMap(w,MUNDO,null);
@@ -851,9 +1154,25 @@ function drawMaps(){
 function drawChart(){
   var el=document.getElementById('chart'); if(!el) return;
   var f=LATEST.frentes.find(function(x){return x.id===el.dataset.f});
-  el.innerHTML=lineChart(f,Math.max(280,el.clientWidth));
+  el.innerHTML=lineChart(f,Math.max(280,el.clientWidth))+'<div class="tip" role="presentation"></div>';
+  var G=lineChart.geo, svg=el.querySelector('svg'), tip=el.querySelector('.tip'), cur=svg.querySelector('.cur');
+  function mover(ev){
+    var b=svg.getBoundingClientRect(), x=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left;
+    var i=Math.max(0,Math.min(G.n-1,Math.round((x-G.l)/G.iw*(G.n-1)))), p=G.s[i], cx=G.X(i);
+    cur.style.display=''; cur.querySelector('line').setAttribute('x1',cx); cur.querySelector('line').setAttribute('x2',cx);
+    cur.querySelector('circle').setAttribute('cx',cx); cur.querySelector('circle').setAttribute('cy',G.Y(p.p30));
+    tip.innerHTML='<b>'+p.d.split('-').reverse().join('/')+'</b><div><span>30 dias</span><span>'+pctTxt(p.p30)+'</span></div><div><span>7 dias</span><span>'+pctTxt(p.p7)+'</span></div><div><span>24 horas</span><span>'+pctTxt(p.p1)+'</span></div><div><span>Margem</span><span>'+pctTxt(p.lo)+' a '+pctTxt(p.hi)+'</span></div>';
+    tip.classList.add('on');
+    var tw=tip.offsetWidth, left=cx+14; if(left+tw>b.width) left=cx-tw-14;
+    tip.style.left=Math.max(0,left)+'px'; tip.style.top=Math.max(0,G.Y(p.p30)-40)+'px';
+  }
+  function sair(){tip.classList.remove('on');cur.style.display='none'}
+  svg.addEventListener('mousemove',mover); svg.addEventListener('mouseleave',sair);
+  svg.addEventListener('touchstart',mover,{passive:true}); svg.addEventListener('touchmove',mover,{passive:true}); svg.addEventListener('touchend',sair);
 }
-var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawChart();drawMaps()},120)});
+var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawChart();drawMaps();drawGlobo()},120)});
+// contornos dos países (Natural Earth, domínio público); se não carregar, o mapa de pontos continua valendo
+fetch('data/paises.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(p){PAISES=p;if(LATEST)drawMaps()}).catch(function(){});
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
 
 function tick(){window.mhRelogios()}
