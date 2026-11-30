@@ -97,6 +97,7 @@ def main():
         "mercados": feat_merc,
         "polymarket_candidatos": poly,
         "metaculus_candidatos": meta,
+        "metaculus_amostra": metaculus.AMOSTRA,
         "erros_gdelt_diario": erros_diario[:20],
     }
     _gravar(os.path.join(a.saida, "coleta.json"), saida)
