@@ -11,8 +11,8 @@ import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 
-from .config import MERCADOS
-from .fontes import gdelt
+from .config import FRENTES, MERCADOS
+from .fontes import fcdo, gdelt, ucdp
 from .util import baixar
 
 
@@ -77,6 +77,17 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
     historico_mercados(os.path.join(a.saida, "historico_mercados.json"))
+    try:
+        _gravar(os.path.join(a.saida, "historico_fcdo.json"), fcdo.coletar())
+        print("FCDO: ok", flush=True)
+    except Exception as e:
+        print(f"FCDO: FALHA {e}", flush=True)
+    try:
+        anos = {f: ucdp.anos_ativos(x, y) for f, (x, y) in FRENTES.items()}
+        _gravar(os.path.join(a.saida, "historico_ucdp.json"), anos)
+        print(f"UCDP: {anos}", flush=True)
+    except Exception as e:
+        print(f"UCDP: FALHA {e}", flush=True)
     historico_gdelt(os.path.join(a.saida, "historico_gdelt.json"), date.fromisoformat(a.desde))
 
 
