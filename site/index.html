@@ -359,8 +359,11 @@ nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--ac
 @media (max-width:900px){
   header.top .wrap{grid-template-columns:1fr;padding-block:10px 0}
   nav.tabs{justify-self:stretch;margin:6px -16px 0;max-width:none;position:relative;border-top:1px solid var(--line-soft)}
-  nav.tabs::after{display:block;content:"";position:absolute;top:1px;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,24,0),rgba(6,12,24,.95));opacity:var(--fade,1);transition:opacity .2s}
-  nav.tabs .scroller{padding-inline:6px}
+  /* sinais de que a barra desliza: item cortado na borda, degradê e seta à direita; degradê à esquerda depois de rolar */
+  nav.tabs::after{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box;content:"›";font-size:26px;line-height:1;color:var(--accent);position:absolute;top:1px;right:0;bottom:2px;width:52px;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,24,0),rgba(6,12,24,.55) 45%,rgba(6,12,24,.95) 80%);opacity:var(--fade,1);transition:opacity .25s}
+  nav.tabs::before{content:"";position:absolute;top:1px;left:0;bottom:2px;width:36px;pointer-events:none;z-index:1;background:linear-gradient(270deg,rgba(6,12,24,0),rgba(6,12,24,.95));opacity:var(--fadel,0);transition:opacity .25s}
+  nav.tabs .scroller{padding-inline:6px;scroll-behavior:smooth}
+  nav.tabs a{padding-inline:var(--tp,14px)}
 }
 @media (max-width:640px){
   .topbar-tag{display:none}
@@ -823,9 +826,37 @@ function avisoDesatualizado(origem){
   else el.hidden=true;
 }
 function estadoAtual(f){return f.estado}
-function fadeAbas(){var sc=document.querySelector('nav.tabs .scroller'),nav=document.querySelector('nav.tabs');if(!sc)return;var fim=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4;nav.style.setProperty('--fade',fim?0:1)}
+function fadeAbas(){var sc=document.querySelector('nav.tabs .scroller'),nav=document.querySelector('nav.tabs');if(!sc)return;var fim=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4;nav.style.setProperty('--fade',fim?0:1);nav.style.setProperty('--fadel',sc.scrollLeft>4?1:0)}
+/* Ajusta o espaçamento das abas para que a última aba visível fique cortada mais ou menos ao meio ("peek"). */
+function peekAbas(){
+  var nav=document.querySelector('nav.tabs'), sc=nav.querySelector('.scroller'), lis=sc.querySelectorAll('li');
+  nav.style.removeProperty('--tp');
+  if(!lis.length||getComputedStyle(nav,'::after').display==='none'||sc.scrollWidth<=sc.clientWidth+2) return;
+  var tents=[14,13,15,12,16,11,17,10,18,9,19,8,20], W=sc.getBoundingClientRect().right, ok=null;
+  for(var i=0;i<tents.length&&ok===null;i++){
+    nav.style.setProperty('--tp',tents[i]+'px');
+    for(var k=0;k<lis.length;k++){var b=lis[k].getBoundingClientRect(); if(b.right>W){var f=(W-b.left)/b.width; if(f>=.45&&f<=.7) ok=tents[i]; break}}
+  }
+  for(i=0;i<tents.length&&ok===null;i++){
+    nav.style.setProperty('--tp',tents[i]+'px');
+    for(k=0;k<lis.length;k++){b=lis[k].getBoundingClientRect(); if(b.right>W){f=(W-b.left)/b.width; if(f>=.3&&f<=.8) ok=tents[i]; break}}
+  }
+  nav.style.setProperty('--tp',(ok===null?14:ok)+'px');
+}
+function abaAtivaVisivel(){
+  var sc=document.querySelector('nav.tabs .scroller'), a=sc&&sc.querySelector('a[aria-current]'); if(!a||sc.scrollWidth<=sc.clientWidth) return;
+  var bs=sc.getBoundingClientRect(), ba=a.getBoundingClientRect();
+  if(ba.right>bs.right-56||ba.left<bs.left+36) sc.scrollLeft+=ba.left-bs.left-Math.max(36,(bs.width-ba.width)/2);
+}
+function dicaAbas(){
+  try{if(localStorage.getItem('mh-dica-abas'))return;localStorage.setItem('mh-dica-abas','1')}catch(e){return}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sc=document.querySelector('nav.tabs .scroller'); if(!sc||sc.scrollWidth<=sc.clientWidth||sc.scrollLeft>0) return;
+  setTimeout(function(){sc.scrollLeft=56;setTimeout(function(){sc.scrollLeft=0},650)},1200);
+}
 document.querySelector('nav.tabs .scroller').addEventListener('scroll',fadeAbas,{passive:true});
-window.addEventListener('resize',fadeAbas);
+window.addEventListener('resize',function(){peekAbas();fadeAbas()});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){peekAbas();abaAtivaVisivel();fadeAbas()});
 
 var VIEWS=[
   {id:'painel',nome:'Hoje'},
@@ -1131,7 +1162,7 @@ function render(){
   var id=(location.hash||'#painel').slice(1);
   if(!VIEWS.some(function(v){return v.id===id})) id='painel';
   document.getElementById('nav').innerHTML=VIEWS.map(function(v){return '<li><a href="#'+v.id+'"'+(v.id===id?' aria-current="page"':'')+'>'+(v.curto?'<span class="longo">'+v.nome+'</span><span class="curto">'+v.curto+'</span>':v.nome)+'</a></li>'}).join('');
-  fadeAbas();
+  peekAbas(); abaAtivaVisivel(); fadeAbas(); if(!render.feito){render.feito=1;dicaAbas()}
   if(!LATEST){app.innerHTML='<section class="view"><div class="hero"><h2>'+(carregando?'Carregando os dados…':'Não foi possível carregar os dados agora.')+'</h2>'+(carregando?'':'<p>Tente de novo em alguns minutos. Se o problema continuar, a atualização automática já foi avisada.</p>')+'</div></section>';return}
   var f=LATEST.frentes.find(function(x){return x.id===id});
   app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='desempenho'?viewDesempenho():id==='sobre'?viewSobre():viewPainel();
