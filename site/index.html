@@ -87,13 +87,25 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 .selo{flex:none;width:58px;height:58px;padding:3px;border:1px solid var(--accent);box-sizing:border-box;font-family:var(--font-he);font-weight:600;color:var(--accent)}
 .selo-in{height:100%;border:1px solid rgba(209,162,80,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;font-size:15px}
 .selo-in i{display:block;width:60%;border-top:1px solid var(--accent);margin:3px 0}
-.clock{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
-.clock strong{color:var(--fg);font-weight:500}
+.clock{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.04em;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.clock .c{white-space:nowrap}
+.clock .c+.c::before{content:"·";margin:0 8px;color:var(--faint)}
+.clock strong{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.clock .mais{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);color:var(--accent);font:inherit;font-size:11px;padding:2px 7px;margin-left:10px;cursor:pointer}
 @media (max-width:640px){
   header.top .wrap{padding-block:10px 8px;gap:6px 16px}
   .selo{width:46px;height:46px;padding:2px}.selo-in{font-size:12px}.selo-in i{margin:2px 0}
   .brand{gap:10px}.brand h1{font-size:1.05rem;letter-spacing:.16em}.brand .sub{font-size:var(--fs-xs)}
   .clock{width:100%}
+  .clock .extra{display:none}
+  .clock.aberto .extra{display:inline}
+  .clock .mais{display:inline-block}
+  .clock{letter-spacing:0;font-size:11px;row-gap:0}
+  .clock .c+.c::before{margin:0 5px}
+  .clock .mais{order:1}
+  .clock .extra{order:2}
+  .clock.aberto::after{content:"";order:1;flex-basis:100%}
+  .clock.aberto .c:nth-child(3)::before{content:"";margin:0}
 }
 .classif{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .classif b{color:var(--accent);font-weight:500}
@@ -328,10 +340,16 @@ footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24
         <span class="sub">Monitor de Risco de Guerra</span>
       </span>
     </a>
-    <div class="clock" aria-label="Horário atual">UTC <strong id="clk-utc">--:--</strong> · BSB <strong id="clk-brt">--:--</strong></div>
+    <div class="clock" id="relogios" aria-label="Horário atual">
+      <span class="c">UTC <strong data-tz="UTC">--:--</strong></span><span class="c">Brasília <strong data-tz="America/Sao_Paulo">--:--</strong></span><span class="c extra">Londres <strong data-tz="Europe/London">--:--</strong></span><span class="c extra">Nova York <strong data-tz="America/New_York">--:--</strong></span><span class="c extra">Tel Aviv <strong data-tz="Asia/Jerusalem">--:--</strong></span>
+      <button type="button" class="mais" id="relogios-mais" aria-expanded="false" aria-controls="relogios">+3 cidades</button>
+    </div>
   </div>
 </header>
-<script>/* relógios preenchidos já no primeiro desenho da página */(function(){var n=new Date(),p=function(x){return String(x).padStart(2,'0')},b=new Date(n.getTime()-108e5);document.getElementById('clk-utc').textContent=p(n.getUTCHours())+':'+p(n.getUTCMinutes());document.getElementById('clk-brt').textContent=p(b.getUTCHours())+':'+p(b.getUTCMinutes())})();</script>
+<script>/* relógios: fusos reais, com horário de verão, preenchidos já no primeiro desenho */
+window.mhRelogios=function(){var n=new Date();document.querySelectorAll('#relogios [data-tz]').forEach(function(el){try{el.textContent=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:el.dataset.tz}).format(n)}catch(e){}})};
+window.mhRelogios();
+document.getElementById('relogios-mais').addEventListener('click',function(){var a=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',a);this.textContent=a?'menos':'+3 cidades';document.getElementById('relogios').classList.toggle('aberto',a)});</script>
 
 <nav class="tabs" aria-label="Seções">
   <div class="wrap scroller"><ul id="nav"></ul></div>
@@ -822,7 +840,7 @@ function drawChart(){
 var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawChart();drawMaps()},120)});
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
 
-function tick(){var n=new Date();document.getElementById('clk-utc').textContent=fmtUTC(n);document.getElementById('clk-brt').textContent=fmtUTC(toBRT(n))}
+function tick(){window.mhRelogios()}
 tick(); setInterval(tick,15000);
 
 var carregando=true;
