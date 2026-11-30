@@ -550,7 +550,7 @@ document.getElementById('relogios-mais').addEventListener('click',function(){var
       <span class="selo sm" lang="he" dir="rtl" aria-hidden="true"><span class="selo-in"><span>מצפה</span><i></i><span>העולם</span></span></span>
       <span><b>Mitzpe HaOlam</b><span>Monitor de Risco de Guerra</span></span>
     </div>
-    <nav class="foot-links" aria-label="Rodapé"><a href="#metodologia">Como funciona</a><a href="#historico">Acertos</a><a href="#sobre">Sobre</a></nav>
+    <nav class="foot-links" aria-label="Rodapé"><a href="#metodologia">Como funciona</a><a href="#sobre">Sobre</a></nav>
     <p class="foot-motto">Informação estratégica para um mundo mais consciente.</p>
   </div>
   <div class="wrap foot-base">
@@ -600,7 +600,7 @@ function umEm(p){
    O site lê data/latest.json, gerado a cada 6 horas pelo pipeline.
    Se o arquivo vier inválido ou não carregar, usa a última versão válida
    guardada neste navegador. Nada aqui é inventado: sem dados, não há números. */
-var LATEST=null, HIST=null, GERADO_EM=null;
+var LATEST=null, GERADO_EM=null;
 var FRENTES_IDS=['ira-israel','russia-otan','china-taiwan'];
 function numOk(x){return typeof x==='number'&&isFinite(x)&&x>=0&&x<=1}
 function valido(d){
@@ -817,7 +817,6 @@ var VIEWS=[
   {id:'ira-israel',nome:'Irã x Israel',curto:'Irã'},
   {id:'russia-otan',nome:'Rússia x OTAN',curto:'Rússia'},
   {id:'china-taiwan',nome:'China x Taiwan',curto:'China'},
-  {id:'historico',nome:'Acertos'},
   {id:'metodologia',nome:'Como funciona'},
   {id:'sobre',nome:'Sobre'}
 ];
@@ -910,11 +909,10 @@ function miniHTML(f){
 }
 function panoramaHTML(){
   var c={}; LATEST.frentes.forEach(function(f){var k=estadoAtual(f);c[k]=(c[k]||0)+1});
-  var p=new Date(LATEST.proxima_coleta), bt=LATEST.backtest, at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length;
+  var p=new Date(LATEST.proxima_coleta), at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length;
   var h='<div class="pan card"><span class="ico">'+ICO.radar+'</span><div><h3>Panorama</h3><div class="cnt">'+Object.keys(c).map(function(k){return chip(k).replace('</span>'+NOME_ESTADO[k],'</span>'+c[k]+' · '+NOME_ESTADO[k])}).join('')+'</div></div><div class="txt">';
   h+='<p>3 frentes monitoradas, recalculadas a cada 6 horas. Próxima atualização às <b>'+fmtUTC(toBRT(p))+'</b> (Brasília). Fontes funcionando: <b>'+at+' de '+(LATEST.fontes||[]).length+'</b>.</p>';
-  if(bt) h+='<p>No teste com o passado ('+bt.periodo[0].slice(0,4)+' a '+bt.periodo[1].slice(0,4)+'), o modelo errou <b>'+num((1-bt.logloss30/bt.logloss30_base)*100,0)+'% menos</b> que o histórico puro.</p>';
-  return h+'</div><a class="more" href="#historico">Ver acertos e erros →</a></div>';
+  return h+'</div><a class="more" href="#metodologia">Como funciona →</a></div>';
 }
 function viewPainel(){
   var r=resumo(), g=new Date(LATEST.gerado_em), top=r.maior, outras=LATEST.frentes.filter(function(f){return f!==top});
@@ -1005,7 +1003,7 @@ function viewFrente(f){
   else{
     nota=esc(mk.texto)+', o que equivale a '+pctTxt(mk.prob)+' em 30 dias. O mercado conta ataque de um lado só; aqui exigimos ataque e resposta. ';
     var why={'ira-israel':'desde 2020, cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias','russia-otan':'nos usos de força entre OTAN e Rússia conhecidos (o avião abatido pela Turquia em 2015 e os drones abatidos sobre a Polônia em 2025), nenhum teve resposta militar','china-taiwan':'não há casos recentes para medir, então usamos metade'}[f.id];
-    if(comb) nota+='Por isso, antes de combinar, o número do mercado é reduzido a '+pctTxt(mk.ajustada)+': '+why+'. '+(mk.validado?'No teste com o passado, essa combinação errou menos que o modelo sozinho.':'Atenção: como esta frente não teve episódios desde 2018, essa combinação não pôde ser testada com o passado.');
+    if(comb) nota+='Por isso, antes de combinar, o número do mercado é reduzido a '+pctTxt(mk.ajustada)+': '+why+'. '+(mk.validado?'':'Atenção: como esta frente não teve episódios desde 2018, essa combinação não pôde ser testada com o passado.');
     else nota+='Ele aparece só como referência e não entra no cálculo.';
   }
   h+='</div><p class="lead">'+nota+'</p></div>';
@@ -1021,58 +1019,6 @@ function viewFrente(f){
   if(typeof f.delta7==='number') h+='<span>Variação em 7 dias</span><span>'+signed(f.delta7*100,2)+' p.p.</span>';
   Object.keys(f.sinais||{}).forEach(function(k){h+='<span>Sinal '+esc(k)+' (z)</span><span>'+signed(f.sinais[k],2)+'</span>'});
   h+='</div></div></details>';
-  return h+'</section>';
-}
-
-/* Conferência das previsões: só as feitas ao vivo, nunca as recalculadas depois. */
-function dataBR(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
-function historico(){
-  var vistos={}, rows=[], pend=0, prox=null, agora=Date.now(), ev=LATEST.eventos||{};
-  (HIST||[]).forEach(function(e){
-    if(e.retroativo||!e.frentes) return;
-    FRENTES_IDS.forEach(function(id){
-      var v=e.frentes[id], dia=e.em.slice(0,10), k=id+dia;
-      if(!v||vistos[k]) return; vistos[k]=1;           // uma previsão por frente por dia: a primeira
-      var emit=new Date(e.em), venc=new Date(emit.getTime()+7*864e5);
-      if(venc.getTime()>agora){pend++; if(!prox||venc<prox) prox=venc; return}
-      var vi=venc.toISOString().slice(0,10);
-      var ocorreu=(ev[id]||[]).some(function(x){return x.inicio>dia&&x.inicio<=vi});
-      var f=LATEST.frentes.find(function(x){return x.id===id});
-      rows.push({f:f,emit:emit,venc:venc,p:v.p7,base:pAt(lambdaFrom30(v.prior30),7),res:ocorreu?1:0});
-    });
-  });
-  return {rows:rows,pend:pend,prox:prox};
-}
-function viewHistorico(){
-  var H=historico(), rows=H.rows, bt=LATEST.backtest, h='<section class="view"><div class="prose"><h2>Acertos e erros</h2><p class="intro">Cada previsão fica registrada. Quando o prazo de 7 dias vence, conferimos o que aconteceu. Assim dá para saber se o site merece confiança.</p></div>';
-  if(rows.length){
-    var bm=0,bb=0,oc=0; rows.forEach(function(r){bm+=Math.pow(r.p-r.res,2);bb+=Math.pow(r.base-r.res,2);oc+=r.res}); bm/=rows.length; bb/=rows.length;
-    h+='<div class="kpis"><div class="kpi"><div class="l">Nota do modelo</div><div class="v">'+num(bm,4)+'</div><div class="s">Brier score: 0 é perfeito</div></div>';
-    h+='<div class="kpi"><div class="l">Nota só com o histórico</div><div class="v">'+num(bb,4)+'</div><div class="s">referência para comparar</div></div>';
-    h+='<div class="kpi"><div class="l">Previsões conferidas</div><div class="v">'+rows.length+'</div><div class="s">'+H.pend+' aguardando o prazo</div></div>';
-    h+='<div class="kpi"><div class="l">Trocas de ataques</div><div class="v">'+oc+'</div><div class="s">dentro dos prazos conferidos</div></div></div>';
-    h+='<p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Quando nada acontece, qualquer previsão baixa tira nota boa. Por isso a nota do modelo aparece sempre ao lado da nota de quem só olha o histórico: o modelo só vale a pena se fizer melhor que isso.</p>';
-    h+='<div class="table-wrap"><table><thead><tr><th>Feita em</th><th>Prazo até</th><th>Frente</th><th class="n">Chance em 7 dias</th><th class="n">Só histórico</th><th>O que aconteceu</th><th class="n">Brier</th></tr></thead><tbody>';
-    rows.slice(-90).reverse().forEach(function(r){
-      h+='<tr><td class="num">'+fmtDate(r.emit)+'</td><td class="num">'+fmtDate(r.venc)+'</td><td>'+r.f.nome+'</td><td class="n">'+pctTxt(r.p)+'</td><td class="n">'+pctTxt(r.base)+'</td><td>'+(r.res?'Ocorreu':'Não ocorreu')+'</td><td class="n">'+num(Math.pow(r.p-r.res,2),4)+'</td></tr>';
-    });
-    h+='</tbody></table></div>';
-  }else{
-    h+='<p class="note">As previsões ao vivo começaram em 30/11/2026. A primeira conferência acontece quando o primeiro prazo de 7 dias vencer'+(H.prox?', em '+fmtDate(toBRT(H.prox)):'')+'. Até lá, veja abaixo o teste com o passado.</p>';
-  }
-  if(bt){
-    var mel=(1-bt.logloss30/bt.logloss30_base)*100;
-    h+='<div class="prose"><h3>Teste com o passado ('+bt.periodo[0].slice(0,4)+' a '+bt.periodo[1].slice(0,4)+')</h3><p>Para cada ano, o modelo foi treinado só com os anos anteriores e testado no ano seguinte, como se estivesse rodando na época. Foram '+bt.dias.toLocaleString('pt-BR')+' dias de previsão nas 3 frentes.</p></div>';
-    h+='<div class="kpis"><div class="kpi"><div class="l">Nota do modelo (30 dias)</div><div class="v">'+num(bt.brier30,4)+'</div><div class="s">Brier score</div></div>';
-    h+='<div class="kpi"><div class="l">Só o histórico</div><div class="v">'+num(bt.brier30_base,4)+'</div><div class="s">Brier score</div></div>';
-    h+='<div class="kpi"><div class="l">Ganho na log loss</div><div class="v">'+num(mel,0)+'%</div><div class="s">quanto o modelo erra menos</div></div></div>';
-    h+='<div class="prose"><h3>Calibração: quando o modelo disse X, quanto aconteceu?</h3></div><div class="table-wrap"><table><thead><tr><th>Faixa</th><th class="n">Dias</th><th class="n">Chance média prevista</th><th class="n">Frequência real</th></tr></thead><tbody>';
-    bt.calibracao.forEach(function(c){h+='<tr><td>'+c.faixa+'</td><td class="n">'+c.dias.toLocaleString('pt-BR')+'</td><td class="n">'+(c.prevista==null?'sem dias':pctTxt(c.prevista))+'</td><td class="n">'+(c.observada==null?'sem dias':pctTxt(c.observada))+'</td></tr>'});
-    h+='</tbody></table></div><p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Na faixa de 5% a 15%, o modelo foi cauteloso demais: aconteceu mais do que ele dizia. Os dias de uma mesma crise são parecidos entre si, então há bem menos casos independentes do que o número de dias sugere.</p>';
-    h+='<div class="prose"><h3>Antes de cada troca de ataques entre Irã e Israel/EUA</h3></div><div class="table-wrap"><table><thead><tr><th>Início</th><th class="n">Modelo 7 dias antes</th><th class="n">Modelo 1 dia antes</th><th class="n">Só histórico</th></tr></thead><tbody>';
-    bt.antes.forEach(function(a){h+='<tr><td class="num">'+dataBR(a.inicio)+'</td><td class="n">'+(a.d7==null?'sem dado':pctTxt(a.d7))+'</td><td class="n">'+(a.d1==null?'sem dado':pctTxt(a.d1))+'</td><td class="n">'+(a.base==null?'sem dado':pctTxt(a.base))+'</td></tr>'});
-    h+='</tbody></table></div><p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Chance de troca de ataques em 30 dias. O modelo subiu antes das guerras de junho de 2025 e de fevereiro de 2026, mas não antecipou a crise de janeiro de 2020 nem os choques de maio e junho de 2026. A configuração final foi escolhida olhando o próprio período de teste, o que deixa esses números um pouco otimistas.</p>';
-  }
   return h+'</section>';
 }
 
@@ -1097,7 +1043,7 @@ function viewMetodologia(){
   '<p>Também testamos mercados financeiros (petróleo, ouro, ações de defesa, moedas) e avisos oficiais de viagem. Eles não melhoraram as previsões no teste, então hoje não entram no cálculo. Mercados de previsão aparecem só como comparação.</p>'+
   '<h3>Mercados de previsão</h3>'+
   '<p>Nas três frentes, o número final é a média, em log-odds, do modelo estatístico com o mercado de previsão mais parecido com a nossa pergunta, quando ele existe. Os mercados contam ataque de um lado só, então antes o número do mercado é reduzido à fração desses ataques que costuma virar troca de ataques:</p>'+
-  '<ul><li><b>Irã x Israel/EUA:</b> 3/4, porque desde 2020 cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias. No teste com o passado (2025 e 2026), a combinação errou cerca de 20% menos que o modelo sozinho.</li>'+
+  '<ul><li><b>Irã x Israel/EUA:</b> 3/4, porque desde 2020 cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias.</li>'+
   '<li><b>Rússia x OTAN:</b> cerca de 1/6. Nos usos de força conhecidos entre OTAN e Rússia (o avião abatido pela Turquia em 2015 e os drones abatidos sobre a Polônia em 2025), nenhum teve resposta militar.</li>'+
   '<li><b>China x Taiwan:</b> 1/2, por falta de casos recentes para medir.</li></ul>'+
   '<p><b>Em Rússia x OTAN e China x Taiwan, a combinação não tem validação histórica:</b> não houve troca de ataques desde 2018, então não há como saber se o mercado melhora ou piora o número. Mercados também costumam exagerar a chance de eventos raros.</p>'+
@@ -1108,7 +1054,7 @@ function viewMetodologia(){
   '<h3>5. Margem de incerteza</h3>'+
   '<p>A margem mostra o quanto o número mudaria com outros pesos igualmente plausíveis, dados os poucos episódios reais (intervalo de 80%). Ela não inclui surpresas que os dados não mostram, então a incerteza real é maior.</p>'+
   '<h3>6. Como sabemos se funciona</h3>'+
-  '<p>O modelo foi testado de 2020 até hoje: para cada ano, treinado só com os anos anteriores. Ele errou cerca de '+(LATEST.backtest?num((1-LATEST.backtest.logloss30/LATEST.backtest.logloss30_base)*100,0):'12')+'% menos que o histórico puro. A vantagem aparece só na frente Irã x Israel/EUA, a única com episódios no período. Em Rússia x OTAN e China x Taiwan não houve troca de ataques desde 2018, então o modelo não pôde ser validado ali. Os detalhes estão em <a href="#historico">Acertos</a>.</p>'+
+  '<p>O modelo foi testado de 2020 até hoje: para cada ano, treinado só com os anos anteriores. Em Rússia x OTAN e China x Taiwan não houve troca de ataques desde 2018, então o modelo não pôde ser validado ali.</p>'+
   '<h3>7. Atualização automática</h3>'+
   '<p>A cada 6 horas o site coleta os dados, recalcula tudo e se publica sozinho. Os textos dos cartões são montados a partir dos números, sem redação manual. Se uma coleta falhar, o site mantém a última versão válida e avisa quando os dados passam de 12 horas.</p>'+
   '<h3>Limites de estado</h3>'+
@@ -1146,7 +1092,7 @@ function render(){
   fadeAbas();
   if(!LATEST){app.innerHTML='<section class="view"><div class="hero"><h2>'+(carregando?'Carregando os dados…':'Não foi possível carregar os dados agora.')+'</h2>'+(carregando?'':'<p>Tente de novo em alguns minutos. Se o problema continuar, a atualização automática já foi avisada.</p>')+'</div></section>';return}
   var f=LATEST.frentes.find(function(x){return x.id===id});
-  app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='historico'?viewHistorico():id==='sobre'?viewSobre():viewPainel();
+  app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='sobre'?viewSobre():viewPainel();
   drawChart(); drawMaps(); drawGlobo();
 }
 function drawMaps(){
@@ -1189,7 +1135,6 @@ buscar('data/latest.json').then(function(d){
   var c=guardado(); carregando=false;
   if(c) iniciar(c,'cache'); else render();
 });
-buscar('data/history.json').then(function(h){if(Array.isArray(h)){HIST=h;if(LATEST&&location.hash==='#historico')render()}}).catch(function(){HIST=[]});
 // se a página ficar aberta, confere de novo a cada 30 minutos
 setInterval(function(){buscar('data/latest.json').then(function(d){if(valido(d)&&(!LATEST||d.gerado_em!==LATEST.gerado_em)){guardar(d);iniciar(d,'rede')}else avisoDesatualizado('rede')}).catch(function(){avisoDesatualizado('cache')})},18e5);
 })();
