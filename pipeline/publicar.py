@@ -172,9 +172,19 @@ TIPOS_MERCADO = {
     "russia-otan": [(r"^nato x russia military clash by", True, "um choque militar entre OTAN e Rússia")],
     "china-taiwan": [(r"^china x taiwan military clash", True, "um choque militar entre China e Taiwan")],
 }
-# Peso do mercado na combinação (log-odds). Só onde o teste com o passado mostrou ganho.
-PESO_MERCADO = {"ira-israel": 0.5}
-AJUSTE_DEFINICAO = 0.75   # ~3 de cada 4 ataques diretos ao Irã desde 2020 tiveram resposta em até 7 dias
+# Peso do mercado na combinação (log-odds), meio a meio nas 3 frentes (decisão do André, 30/11/2026).
+# Só a frente Irã tem validação histórica (2025 e 2026); nas outras não houve episódios para testar.
+PESO_MERCADO = {"ira-israel": 0.5, "russia-otan": 0.5, "china-taiwan": 0.5}
+# Fração dos ataques de um lado só que viram troca de ataques em até 7 dias (o que nós medimos):
+AJUSTE_DEFINICAO = {
+    # ~3 de cada 4 ataques diretos ao Irã desde 2020 tiveram resposta em até 7 dias
+    "ira-israel": 0.75,
+    # usos de força entre OTAN e Rússia sem resposta militar: Su-24 abatido pela Turquia (2015) e
+    # drones abatidos sobre a Polônia (2025). 0 em 2: estimativa de Jeffreys (0 + 0,5) / (2 + 1)
+    "russia-otan": 0.17,
+    # sem nenhum caso desde 1958 para estimar: usamos 1/2 (não informativo)
+    "china-taiwan": 0.5,
+}
 MESES = {m: k + 1 for k, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
                                           "august", "september", "october", "november", "december"])}
 
@@ -225,7 +235,9 @@ def mercado_comparavel(candidatos, frente, agora):
     if melhor:
         peso = PESO_MERCADO.get(frente, 0.0)
         melhor["peso"] = peso
-        melhor["ajustada"] = _arred(min(max(melhor["prob"] * AJUSTE_DEFINICAO, 1e-4), 0.9999), 4) if peso else None
+        melhor["ajuste"] = AJUSTE_DEFINICAO.get(frente, 0.5)
+        melhor["ajustada"] = _arred(min(max(melhor["prob"] * melhor["ajuste"], 1e-4), 0.9999), 4) if peso else None
+        melhor["validado"] = frente == "ira-israel"
     return melhor
 
 

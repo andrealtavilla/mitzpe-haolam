@@ -699,8 +699,9 @@ function viewFrente(f){
   if(!mk) nota='Nenhum mercado de previsão faz hoje uma pergunta parecida para esta frente.';
   else{
     nota=esc(mk.texto)+', o que equivale a '+pctTxt(mk.prob)+' em 30 dias. O mercado conta ataque de um lado só; aqui exigimos ataque e resposta. ';
-    nota+=comb?'Por isso, antes de combinar, o número do mercado é reduzido a '+pctTxt(mk.ajustada)+': desde 2020, cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias. No teste com o passado, essa combinação errou menos que o modelo sozinho.'
-      :'Como esta frente não teve episódios desde 2018, não há como testar se o mercado ajudaria. Por isso ele aparece só como referência e não entra no cálculo.';
+    var why={'ira-israel':'desde 2020, cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias','russia-otan':'nos usos de força entre OTAN e Rússia conhecidos (o avião abatido pela Turquia em 2015 e os drones abatidos sobre a Polônia em 2025), nenhum teve resposta militar','china-taiwan':'não há casos recentes para medir, então usamos metade'}[f.id];
+    if(comb) nota+='Por isso, antes de combinar, o número do mercado é reduzido a '+pctTxt(mk.ajustada)+': '+why+'. '+(mk.validado?'No teste com o passado, essa combinação errou menos que o modelo sozinho.':'Atenção: como esta frente não teve episódios desde 2018, essa combinação não pôde ser testada com o passado.');
+    else nota+='Ele aparece só como referência e não entra no cálculo.';
   }
   h+='</div><p class="lead">'+nota+'</p></div>';
   h+='</div>';
@@ -790,7 +791,12 @@ function viewMetodologia(){
   '<p>O que importa é o quanto algo foge do normal. Em notícias do mundo todo, contamos registros de uso de força, ameaças, movimentação militar e o volume de cobertura sobre as partes, e medimos o tom das notícias. Cada um vira uma medida de quanto está acima ou abaixo da média dos 90 dias anteriores. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
   '<p>Também testamos mercados financeiros (petróleo, ouro, ações de defesa, moedas) e avisos oficiais de viagem. Eles não melhoraram as previsões no teste, então hoje não entram no cálculo. Mercados de previsão aparecem só como comparação.</p>'+
   '<h3>Mercados de previsão</h3>'+
-  '<p>Na frente Irã x Israel/EUA, o número final é a média, em log-odds, do modelo estatístico com o mercado de previsão mais parecido com a nossa pergunta. O mercado conta ataque de um lado só, então antes ele é reduzido a 3/4 do valor, a proporção de ataques diretos ao Irã que tiveram resposta em até 7 dias desde 2020. No teste com o passado (2025 e 2026), a combinação errou cerca de 20% menos que o modelo sozinho. Nas outras frentes não houve episódios para testar, então o mercado aparece só como comparação.</p>'+
+  '<p>Nas três frentes, o número final é a média, em log-odds, do modelo estatístico com o mercado de previsão mais parecido com a nossa pergunta, quando ele existe. Os mercados contam ataque de um lado só, então antes o número do mercado é reduzido à fração desses ataques que costuma virar troca de ataques:</p>'+
+  '<ul><li><b>Irã x Israel/EUA:</b> 3/4, porque desde 2020 cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias. No teste com o passado (2025 e 2026), a combinação errou cerca de 20% menos que o modelo sozinho.</li>'+
+  '<li><b>Rússia x OTAN:</b> cerca de 1/6. Nos usos de força conhecidos entre OTAN e Rússia (o avião abatido pela Turquia em 2015 e os drones abatidos sobre a Polônia em 2025), nenhum teve resposta militar.</li>'+
+  '<li><b>China x Taiwan:</b> 1/2, por falta de casos recentes para medir.</li></ul>'+
+  '<p><b>Em Rússia x OTAN e China x Taiwan, a combinação não tem validação histórica:</b> não houve troca de ataques desde 2018, então não há como saber se o mercado melhora ou piora o número. Mercados também costumam exagerar a chance de eventos raros.</p>'+
+
   '<h3>4. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
   '<p>A chance vira uma taxa de risco diária, λ. Os três horizontes saem dela, então a chance em 24 horas nunca passa a de 7 dias, que nunca passa a de 30 dias.</p>'+
   '<div class="formula">λ = −ln(1 − P₃₀) / 30\\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+
