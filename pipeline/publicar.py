@@ -160,32 +160,88 @@ def resumo_dia(pv, i):
     }
 
 
-def mercado_referencia(candidatos, frente, agora):
-    """Mercado de previsão mais próximo da nossa pergunta, só para comparação (peso zero no modelo).
+# Mercados de previsão comparáveis por frente: (padrão da pergunta, "sim" = ataque?, descrição em português)
+# Todos contam ataque de um lado só; nossa definição exige ataque e resposta em até 7 dias.
+TIPOS_MERCADO = {
+    "ira-israel": [
+        (r"^israel x iran ceasefire continues through", False, "o cessar-fogo entre Israel e Irã acabar"),
+        (r"^us x iran ceasefire continues through", False, "o cessar-fogo entre EUA e Irã acabar"),
+        (r"^(us strikes iran|will us or israel strike iran|israel strikes iran) by", True, "Israel ou EUA atacarem o Irã"),
+        (r"^iran strike on israel by", True, "o Irã atacar Israel"),
+    ],
+    "russia-otan": [(r"^nato x russia military clash by", True, "um choque militar entre OTAN e Rússia")],
+    "china-taiwan": [(r"^china x taiwan military clash", True, "um choque militar entre China e Taiwan")],
+}
+# Peso do mercado na combinação (log-odds). Só onde o teste com o passado mostrou ganho.
+PESO_MERCADO = {"ira-israel": 0.5}
+AJUSTE_DEFINICAO = 0.75   # ~3 de cada 4 ataques diretos ao Irã desde 2020 tiveram resposta em até 7 dias
+MESES = {m: k + 1 for k, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
+                                          "august", "september", "october", "november", "december"])}
 
-    Hoje só existe um equivalente razoável: "o cessar-fogo Israel x Irã continua até a data X".
-    A chance de ele acabar até ~30 dias é comparável à nossa chance de troca de ataques em 30 dias.
-    """
-    if frente != "ira-israel":
+
+def _prazo(pergunta, encerra):
+    """Data-limite da pergunta (o texto é mais confiável que o campo de encerramento)."""
+    q = pergunta.lower()
+    m = re.search(r"(" + "|".join(MESES) + r") (\d{1,2})(?:,? (\d{4}))?", q)
+    try:
+        if m:
+            ano = int(m.group(3)) if m.group(3) else int((encerra or "")[:4])
+            return datetime(ano, MESES[m.group(1)], int(m.group(2)), 23, 59, tzinfo=timezone.utc)
+        if "before 2027" in q:
+            return datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc)
+        return datetime.fromisoformat(encerra.replace("Z", "+00:00")) if encerra else None
+    except (ValueError, TypeError):
         return None
+
+
+def mercado_comparavel(candidatos, frente, agora):
+    """Mercado mais próximo da nossa pergunta, convertido para 30 dias.
+
+    Entre os tipos da frente, fica o de maior chance (qualquer um dos lados atacar).
+    A conversão usa a mesma taxa constante do site: P30 = 1 - (1 - P)^(30/dias).
+    """
     melhor = None
     for m in (candidatos or {}).get(frente, []):
-        q = (m.get("pergunta") or "").lower()
-        if not (re.search(r"israel.*iran.*ceasefire.*continues", q) and m.get("prob_sim") is not None and m.get("encerra")):
+        q = (m.get("pergunta") or "").strip()
+        if m.get("prob_sim") is None:
             continue
-        try:
-            fim = datetime.fromisoformat(m["encerra"].replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        dias = (fim - agora).total_seconds() / 86400
-        if 14 <= dias <= 60 and (melhor is None or abs(dias - 30) < abs(melhor[0] - 30)):
-            melhor = (dias, fim, m)
-    if not melhor:
-        return None
-    dias, fim, m = melhor
-    p = 1 - float(m["prob_sim"])
-    return {"prob": _arred(p, 4), "ate": fim.date().isoformat(), "dias": round(dias),
-            "texto": f"Chance de o cessar-fogo entre Israel e Irã acabar até {fim.day:02d}/{fim.month:02d}"}
+        for padrao, sim_e_ataque, desc in TIPOS_MERCADO.get(frente, []):
+            if not re.search(padrao, q.lower()):
+                continue
+            fim = _prazo(q, m.get("encerra"))
+            if not fim:
+                break
+            dias = (fim - agora).total_seconds() / 86400
+            if not 10 <= dias <= 75:
+                break
+            p = float(m["prob_sim"]) if sim_e_ataque else 1 - float(m["prob_sim"])
+            p = min(max(p, 1e-4), 0.9999)
+            p30 = 1 - (1 - p) ** (30 / dias)
+            cand = {"prob": _arred(p30, 4), "prob_prazo": _arred(p, 4), "ate": fim.date().isoformat(), "dias": round(dias),
+                    "texto": f"Chance de {desc} até {fim.day:02d}/{fim.month:02d}: {str(round(p * 100, 1)).replace('.', ',')}%"}
+            if melhor is None or p30 > melhor["prob"]:
+                melhor = cand
+            break
+    if melhor:
+        peso = PESO_MERCADO.get(frente, 0.0)
+        melhor["peso"] = peso
+        melhor["ajustada"] = _arred(min(max(melhor["prob"] * AJUSTE_DEFINICAO, 1e-4), 0.9999), 4) if peso else None
+    return melhor
+
+
+def combinar(r, L, se, mercado):
+    """Média ponderada em log-odds entre o modelo e o mercado ajustado. Devolve (r, L) atualizados."""
+    if not mercado or not mercado.get("peso"):
+        return r, L
+    w = mercado["peso"]
+    Lm = float(logit(mercado["ajustada"]))
+    Lc = (1 - w) * L + w * Lm
+    p30 = float(sig(Lc))
+    lam = lambda_de(min(p30, 0.999999), 30)
+    novo = dict(r, p30=_arred(p30), p7=_arred(prob_em(lam, 7)), p1=_arred(prob_em(lam, 1)),
+                lo=_arred(sig(Lc - (1 - w) * Z80 * se)), hi=_arred(sig(Lc + (1 - w) * Z80 * se)),
+                p30_modelo=r["p30"])
+    return novo, Lc
 
 
 def proxima_coleta(agora):
@@ -247,6 +303,9 @@ def montar(coleta, diario, eventos, ucdp, modelo, historico, agora=None):
         if not t["valido"][i]:
             raise ValueError(f"sinais de {f} incompletos")
         r = resumo_dia(t, i)
+        mercado = mercado_comparavel(coleta.get("polymarket_candidatos"), f, agora)
+        L_modelo = float(t["L"][i])
+        r, L_final = combinar(r, L_modelo, float(t["se"][i]), mercado)
         x = t["X"][i]
         contrib_sinal = x * modelo["w"]
         grupos = {}
@@ -255,6 +314,8 @@ def montar(coleta, diario, eventos, ucdp, modelo, historico, agora=None):
             grupos[g] = grupos.get(g, 0.0) + float(c)
         contrib = [[g, GRUPOS_TXT[g], round(v, 4)] for g, v in grupos.items()]
         contrib.append(["Ajuste geral do modelo", "correção média aprendida no teste com o passado", round(float(modelo["b"]), 4)])
+        if L_final != L_modelo:
+            contrib.append(["Mercado de previsão", "combinação com o mercado, ajustado à nossa definição", round(L_final - L_modelo, 4)])
         ordem = np.argsort(-np.abs(contrib_sinal))[:3]
         fatores = [frase_sinal(modelo["nomes"][k], float(x[k]), float(contrib_sinal[k])) for k in ordem]
 
@@ -273,11 +334,11 @@ def montar(coleta, diario, eventos, ucdp, modelo, historico, agora=None):
         frentes.append({
             "id": f, **INFO[f], **r,
             "lambda": _arred(lambda_de(min(r["p30"], 0.999999), 30), 7),
-            "L": _arred(t["L"][i], 4), "estado": estado,
+            "L": _arred(L_final, 4), "estado": estado,
             "guerra": {"inicio": ev_ativo["inicio"], "dias": (agora.date() - date.fromisoformat(ev_ativo["inicio"])).days + 1} if ev_ativo else None,
             "contrib": contrib, "fatores": fatores,
             "sinais": {n: _arred(float(v), 3) for n, v in zip(modelo["nomes"], x)},
-            "mercado": mercado_referencia(coleta.get("polymarket_candidatos"), f, agora),
+            "mercado": mercado,
             "validado": any(True for _ in eventos.get(f, [])),
             "delta7": _arred(delta7), "serie": serie,
         })

@@ -669,13 +669,13 @@ function viewFrente(f){
   }
   h+='</div>';
   h+='<div class="panel"><h3>O que está acontecendo</h3><div class="map-wrap"><canvas id="map-reg" data-f="'+f.id+'" role="img" aria-label="Mapa da região: '+f.partes+'"></canvas></div>';
-  h+='<p class="story">Historicamente, a chance de '+f.curto+' trocarem ataques em um mês qualquer é de <b>'+pctTxt(f.prior30)+'</b>. Os sinais das últimas semanas '+(f.p30>f.prior30?'elevam':'reduzem')+' esse número para <b>'+pctTxt(f.p30)+'</b>.</p>';
+  h+='<p class="story">Historicamente, a chance de '+f.curto+' trocarem ataques em um mês qualquer é de <b>'+pctTxt(f.prior30)+'</b>. '+(typeof f.p30_modelo==='number'?'Os sinais das notícias levam esse número para <b>'+pctTxt(f.p30_modelo)+'</b>, e a combinação com o mercado de previsão leva o resultado final a <b>'+pctTxt(f.p30)+'</b>.':'Os sinais das últimas semanas '+(f.p30>f.prior30?'elevam':'reduzem')+' esse número para <b>'+pctTxt(f.p30)+'</b>.')+'</p>';
   h+='<div class="why"><h4>Sinais que mais pesaram hoje</h4>'+fatoresHTML(f.fatores)+'</div>';
   if(!f.validado) h+='<p class="note">Desde 2018 não houve troca de ataques diretos nesta frente. Por isso o modelo não pôde ser testado aqui: o número se apoia sobretudo no histórico desde 1946.</p>';
   h+='</div>';
   h+='</div>';
 
-  h+='<div class="panel"><h3>Como a chance mudou nos últimos 90 dias</h3><p class="lead">A linha cheia é a chance em 30 dias. A faixa clara mostra a margem de incerteza. Os dias antes de 30/11/2026 foram recalculados com o modelo atual.</p><div class="chart" id="chart" data-f="'+f.id+'"></div>';
+  h+='<div class="panel"><h3>Como a chance mudou nos últimos 90 dias</h3><p class="lead">A linha cheia é a chance em 30 dias. A faixa clara mostra a margem de incerteza. Os dias antes de 30/11/2026 foram recalculados com o modelo atual'+(typeof f.p30_modelo==='number'?', ainda sem a combinação com o mercado':'')+'.</p><div class="chart" id="chart" data-f="'+f.id+'"></div>';
   h+='<div class="legend"><span><i></i>30 dias</span><span><i class="l7"></i>7 dias</span><span><i class="l1"></i>24 horas</span><span><i class="band"></i>margem de incerteza</span></div></div>';
 
   var maxAbs=Math.max.apply(null,f.contrib.map(function(c){return Math.abs(c[2])}))*1.1;
@@ -687,14 +687,22 @@ function viewFrente(f){
   });
   h+='</div><div class="bar-lbl"><span></span><span><span>◂ reduz</span><span>aumenta ▸</span></span></div></div>';
 
-  var mk=f.mercado, mx=Math.max(f.p30,mk?mk.prob:0,f.prior30)*1.2;
+  var mk=f.mercado, comb=typeof f.p30_modelo==='number', mx=Math.max(f.p30,mk?mk.prob:0,f.prior30,comb?f.p30_modelo:0)*1.2;
   function tr(cls,v){return '<span class="vs-track"><span class="fill '+cls+'" style="width:'+(v/mx*100).toFixed(1)+'%"></span></span>'}
-  h+='<div class="panel"><h3>Comparação</h3><p class="lead">O número do modelo ao lado do histórico puro e, quando existe uma pergunta parecida, de um mercado de previsão.</p><div class="vs">';
-  h+='<div class="vs-row"><span><b>Este modelo</b></span>'+tr('',f.p30)+'<span class="n">'+pctTxt(f.p30)+'</span></div>';
+  h+='<div class="panel"><h3>Comparação</h3><p class="lead">'+(comb?'Nesta frente, o número final combina o modelo estatístico com o mercado de previsão, meio a meio.':'O número do modelo ao lado do histórico puro e, quando existe uma pergunta parecida, de um mercado de previsão.')+'</p><div class="vs">';
+  h+='<div class="vs-row"><span><b>'+(comb?'Resultado final':'Este modelo')+'</b></span>'+tr('',f.p30)+'<span class="n">'+pctTxt(f.p30)+'</span></div>';
+  if(comb) h+='<div class="vs-row"><span>Só o modelo estatístico</span>'+tr('m3',f.p30_modelo)+'<span class="n">'+pctTxt(f.p30_modelo)+'</span></div>';
   if(mk) h+='<div class="vs-row"><span>Mercado de previsão</span>'+tr('m2',mk.prob)+'<span class="n">'+pctTxt(mk.prob)+'</span></div>';
   else h+='<div class="vs-row"><span class="muted">Mercado de previsão</span><span class="vs-track"></span><span class="n muted">não há</span></div>';
   h+='<div class="vs-row"><span>Só o histórico</span>'+tr('m3',f.prior30)+'<span class="n">'+pctTxt(f.prior30)+'</span></div>';
-  h+='</div><p class="lead">'+(mk?esc(mk.texto)+', em '+mk.dias+' dias. A pergunta não é idêntica à nossa e não entra no cálculo: serve só de referência.':'Nenhum mercado de previsão faz hoje uma pergunta equivalente para esta frente.')+'</p></div>';
+  var nota;
+  if(!mk) nota='Nenhum mercado de previsão faz hoje uma pergunta parecida para esta frente.';
+  else{
+    nota=esc(mk.texto)+', o que equivale a '+pctTxt(mk.prob)+' em 30 dias. O mercado conta ataque de um lado só; aqui exigimos ataque e resposta. ';
+    nota+=comb?'Por isso, antes de combinar, o número do mercado é reduzido a '+pctTxt(mk.ajustada)+': desde 2020, cerca de 3 em cada 4 ataques diretos ao Irã tiveram resposta em até 7 dias. No teste com o passado, essa combinação errou menos que o modelo sozinho.'
+      :'Como esta frente não teve episódios desde 2018, não há como testar se o mercado ajudaria. Por isso ele aparece só como referência e não entra no cálculo.';
+  }
+  h+='</div><p class="lead">'+nota+'</p></div>';
   h+='</div>';
 
   h+='<details class="tech"><summary>Detalhes técnicos</summary><div class="in"><div class="kv">';
@@ -781,6 +789,8 @@ function viewMetodologia(){
   '<h3>3. Os sinais de agora</h3>'+
   '<p>O que importa é o quanto algo foge do normal. Em notícias do mundo todo, contamos registros de uso de força, ameaças, movimentação militar e o volume de cobertura sobre as partes, e medimos o tom das notícias. Cada um vira uma medida de quanto está acima ou abaixo da média dos 90 dias anteriores. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
   '<p>Também testamos mercados financeiros (petróleo, ouro, ações de defesa, moedas) e avisos oficiais de viagem. Eles não melhoraram as previsões no teste, então hoje não entram no cálculo. Mercados de previsão aparecem só como comparação.</p>'+
+  '<h3>Mercados de previsão</h3>'+
+  '<p>Na frente Irã x Israel/EUA, o número final é a média, em log-odds, do modelo estatístico com o mercado de previsão mais parecido com a nossa pergunta. O mercado conta ataque de um lado só, então antes ele é reduzido a 3/4 do valor, a proporção de ataques diretos ao Irã que tiveram resposta em até 7 dias desde 2020. No teste com o passado (2025 e 2026), a combinação errou cerca de 20% menos que o modelo sozinho. Nas outras frentes não houve episódios para testar, então o mercado aparece só como comparação.</p>'+
   '<h3>4. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
   '<p>A chance vira uma taxa de risco diária, λ. Os três horizontes saem dela, então a chance em 24 horas nunca passa a de 7 dias, que nunca passa a de 30 dias.</p>'+
   '<div class="formula">λ = −ln(1 − P₃₀) / 30\\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+

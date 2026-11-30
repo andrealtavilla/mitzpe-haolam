@@ -36,7 +36,13 @@ def test_montar_e_validar(cenario):
     publicar.validar(latest)
     assert latest["proxima_coleta"] == "2026-11-30T12:23:00+00:00"
     ira = latest["frentes"][0]
-    assert ira["mercado"]["ate"] == "2026-12-31" and abs(ira["mercado"]["prob"] - 0.2) < 1e-9
+    mk = ira["mercado"]
+    assert mk["ate"] == "2026-12-31" and abs(mk["prob_prazo"] - 0.2) < 1e-9
+    assert abs(mk["prob"] - (1 - 0.8 ** (30 / mk["dias"]))) < 0.01      # convertido para 30 dias
+    # combinação meio a meio em log-odds com o mercado ajustado pela definição
+    from pipeline.modelo.logit import logit as lg, sig as sg
+    esperado = sg(0.5 * lg(ira["p30_modelo"]) + 0.5 * lg(mk["ajustada"]))
+    assert abs(ira["p30"] - esperado) < 2e-3 and ira["p1"] <= ira["p7"] <= ira["p30"]
     assert latest["frentes"][1]["mercado"] is None
     assert all(len(f["fatores"]) == 3 for f in latest["frentes"])
     assert set(entrada["frentes"]) == set(FRENTES)
@@ -80,3 +86,17 @@ def test_validar_recusa_horizonte_incoerente(cenario):
     latest["frentes"][0]["p1"] = 0.9
     with pytest.raises(ValueError):
         publicar.validar(latest)
+
+
+def test_sem_mercado_fica_so_o_modelo(cenario):
+    coleta, diario, eventos, ucdp, agora = cenario
+    coleta["polymarket_candidatos"] = {}
+    latest, _ = publicar.montar(coleta, diario, eventos, ucdp, publicar.carregar_modelo(), [], agora)
+    assert all("p30_modelo" not in f for f in latest["frentes"])
+
+
+def test_prazo_pelo_texto():
+    from datetime import datetime, timezone
+    d = publicar._prazo("US strikes Iran by February 28, 2026?", "2026-01-31T00:00:00Z")
+    assert d.date().isoformat() == "2026-02-28"
+    assert publicar._prazo("Israel x Iran ceasefire continues through December 31?", "2026-12-31T20:29:00Z").month == 12

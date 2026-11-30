@@ -33,9 +33,10 @@ MERCADOS = {
 # O mapeamento final (quais perguntas batem com a definição de evento)
 # é feito à mão em pipeline/mapeamento_mercados.json.
 BUSCA_MERCADOS = {
-    "ira-israel": ["Iran Israel", "Iran strike", "Israel strike Iran", "US strike Iran"],
-    "russia-otan": ["Russia NATO", "Russia attack NATO", "Article 5"],
-    "china-taiwan": ["China Taiwan", "China invade Taiwan", "Taiwan blockade"],
+    "ira-israel": ["Iran Israel", "Iran strike", "Israel strike Iran", "US strike Iran",
+                   "Israel x Iran ceasefire", "US x Iran ceasefire"],
+    "russia-otan": ["Russia NATO", "Russia attack NATO", "Article 5", "NATO x Russia military clash"],
+    "china-taiwan": ["China Taiwan", "China invade Taiwan", "Taiwan blockade", "China x Taiwan military clash"],
 }
 
 USER_AGENT = "MitzpeHaOlam/0.2 (+https://github.com/andrealtavilla/mitzpe-haolam)"
