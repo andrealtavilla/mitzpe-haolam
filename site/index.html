@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mitzpe HaOlam</title>
-<meta name="description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<meta name="description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Atualizado sozinho a cada 6 horas por um modelo estatístico testado contra o passado.">
 <link rel="canonical" href="https://andrealtavilla.github.io/mitzpe-haolam/">
 <meta name="theme-color" content="#0E1311">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E1311'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23D1A250' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D1A250'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mitzpe HaOlam">
 <meta property="og:title" content="Mitzpe HaOlam · Monitor de Risco de Guerra">
-<meta property="og:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<meta property="og:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Atualizado sozinho a cada 6 horas por um modelo estatístico testado contra o passado.">
 <meta property="og:url" content="https://andrealtavilla.github.io/mitzpe-haolam/">
 <meta property="og:image" content="https://andrealtavilla.github.io/mitzpe-haolam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mitzpe HaOlam, Monitor de Risco de Guerra. Demonstração com dados fictícios.">
+<meta property="og:image:alt" content="Mitzpe HaOlam, Monitor de Risco de Guerra: chance de troca de ataques diretos em 3 frentes.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mitzpe HaOlam · Monitor de Risco de Guerra">
-<meta name="twitter:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<meta name="twitter:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Atualizado sozinho a cada 6 horas por um modelo estatístico testado contra o passado.">
 <meta name="twitter:image" content="https://andrealtavilla.github.io/mitzpe-haolam/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,10 +69,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tag{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .muted{color:var(--muted)}
 
-/* Faixa fixa de demonstração: remover quando os dados reais entrarem */
+/* Faixa de aviso: aparece só quando os dados passam de 12 horas */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--accent)}
-.demo-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--accent);color:var(--on-accent)}
-.demo-bar .wrap{padding-block:7px;text-align:center;font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.2em}
+.alert-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#D97C42;color:#140E08}
+.alert-bar[hidden]{display:none}
+.alert-bar .wrap{padding-block:7px;text-align:center;font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em}
+.note{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);padding:10px 14px;border-radius:var(--r);font-size:var(--fs-sm);color:var(--muted);max-width:70ch}
 
 /* Cabeçalho */
 header.top{border-bottom:1px solid var(--line)}
@@ -303,7 +305,7 @@ footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24
 <body>
 
 <a class="skip" href="#app">Pular para o conteúdo</a>
-<div class="demo-bar" role="status"><div class="wrap">DEMONSTRAÇÃO · DADOS FICTÍCIOS</div></div>
+<div class="alert-bar" id="alerta" role="status" hidden><div class="wrap" id="alerta-txt"></div></div>
 
 <header class="top">
   <div class="wrap">
@@ -330,22 +332,24 @@ footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24
   <!-- Conteúdo básico para quem não roda JavaScript e para buscadores; o script substitui tudo isto. -->
   <section class="view">
     <div class="hero">
-      <span class="tag">Demonstração com dados fictícios</span>
       <h2>Chance de troca de ataques militares diretos em 3 frentes</h2>
-      <p>Para cada frente, o Mitzpe HaOlam estima a chance de os dois lados trocarem ataques diretos nas próximas 24 horas, 7 dias e 30 dias. Os estados abaixo são de demonstração, não são estimativas reais.</p>
+      <p>Para cada frente, o Mitzpe HaOlam estima a chance de os dois lados trocarem ataques diretos nas próximas 24 horas, 7 dias e 30 dias. Os números são recalculados sozinhos a cada 6 horas.</p>
     </div>
+    <!--ESTATICO-INICIO-->
+    <span class="tag">Atualizado em 29/11/2026, 22:41 de Brasília</span>
     <ul class="cards" style="list-style:none;padding:0;margin:0">
-      <li class="card st-TENSAO"><h3>Irã x Israel/EUA</h3><span class="chip st-TENSAO"><span class="glyph" aria-hidden="true"></span>TENSÃO (DEMONSTRAÇÃO)</span></li>
-      <li class="card st-ATENCAO"><h3>Rússia x OTAN</h3><span class="chip st-ATENCAO"><span class="glyph" aria-hidden="true"></span>ATENÇÃO (DEMONSTRAÇÃO)</span></li>
-      <li class="card st-ESTAVEL"><h3>China x Taiwan</h3><span class="chip st-ESTAVEL"><span class="glyph" aria-hidden="true"></span>ESTÁVEL (DEMONSTRAÇÃO)</span></li>
+      <li class="card st-ATENCAO"><h3>Irã x Israel/EUA</h3><span class="chip st-ATENCAO"><span class="glyph" aria-hidden="true"></span>ATENÇÃO</span><p>5,0% de chance de troca de ataques diretos em 30 dias.</p></li>
+      <li class="card st-ESTAVEL"><h3>Rússia x OTAN</h3><span class="chip st-ESTAVEL"><span class="glyph" aria-hidden="true"></span>ESTÁVEL</span><p>0,3% de chance de troca de ataques diretos em 30 dias.</p></li>
+      <li class="card st-ESTAVEL"><h3>China x Taiwan</h3><span class="chip st-ESTAVEL"><span class="glyph" aria-hidden="true"></span>ESTÁVEL</span><p>0,8% de chance de troca de ataques diretos em 30 dias.</p></li>
     </ul>
+    <!--ESTATICO-FIM-->
     <noscript><p>Ative o JavaScript para ver probabilidades, gráficos e mapas.</p></noscript>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <span class="classif">Classificação: <b>Ostensivo</b> · Protótipo, fase 1</span>
+    <span class="classif">Classificação: <b>Ostensivo</b> · Atualização automática a cada 6 horas</span>
     <span>Modelo estatístico experimental. Não é previsão garantida nem conselho de segurança.</span>
     <span class="author">Criado por <b>André Altavilla</b></span>
   </div>
@@ -387,63 +391,31 @@ function umEm(p){
   return 'cerca de 1 chance em '+n.toLocaleString('pt-BR');
 }
 
-/* ============ latest.json de exemplo (FICTÍCIO) ============ */
-var GERADO_EM=new Date(Date.UTC(2026,10,29,18,0,0));
-var LATEST={
-  ficticio:true,
-  gerado_em:GERADO_EM.toISOString(),
-  proxima_coleta:new Date(GERADO_EM.getTime()+6*3600e3).toISOString(),
-  fontes:[
-    {nome:'GDELT Events 2.0',ativa:true},{nome:'GDELT GKG',ativa:true},
-    {nome:'Brent',ativa:true},{nome:'Ouro',ativa:true},{nome:'ITA',ativa:true},
-    {nome:'ILS',ativa:true},{nome:'RUB',ativa:true},{nome:'TWD',ativa:true},
-    {nome:'Polymarket',ativa:true},{nome:'Metaculus',ativa:false,motivo:'token não configurado'}
-  ],
-  frentes:[
-    {id:'ira-israel',nome:'Irã x Israel/EUA',curto:'Irã e Israel',partes:'Irã, Israel e EUA',seed:11,prior30:0.035,deriva:0.55,
-     contrib:[
-       ['Ataques e uso de força','notícias de ataques',0.62],['Ameaças','notícias de ameaças',0.41],['Movimentação militar','notícias de tropas e exercícios',0.18],
-       ['Tom das notícias','imprensa mundial',0.12],['Mercados','petróleo, ouro, shekel, defesa',0.09],
-       ['Mercados de previsão','apostas sobre o evento',0.15],['Ajuste de calibração','corrige exageros históricos',-0.21]],
-     mercados:{polymarket:0.15,metaculus:null},
-     fatores:[
-       ['up','Ameaças militares entre Irã e Israel estão 3,2 vezes acima do normal'],
-       ['up','Registros de uso de força no maior nível dos últimos 90 dias'],
-       ['up','Mercados de previsão subiram de 11% para 15% em 24 horas']],
-     guerra:{dias:4,cessar30:0.58,ic:[0.41,0.73],fatores:[
-       ['up','Troca de ataques diretos confirmada por 2 agências independentes'],
-       ['down','Mediação de Omã e Catar anunciada nas últimas 24 horas'],
-       ['up','Petróleo 9% acima da média de 30 dias']]}},
-    {id:'russia-otan',nome:'Rússia x OTAN',curto:'Rússia e OTAN',partes:'Rússia e países da OTAN',seed:23,prior30:0.006,deriva:0.35,
-     contrib:[
-       ['Ataques e uso de força','notícias de ataques',0.38],['Ameaças','notícias de ameaças',0.35],['Movimentação militar','notícias de tropas e exercícios',0.22],
-       ['Tom das notícias','imprensa mundial',0.08],['Mercados','rublo, defesa',0.05],
-       ['Mercados de previsão','apostas sobre o evento',0.18],['Ajuste de calibração','corrige exageros históricos',-0.15]],
-     mercados:{polymarket:0.03,metaculus:null},
-     fatores:[
-       ['up','Drones invadindo o espaço aéreo de países da OTAN, 2,1 vezes acima do normal'],
-       ['up','Notícias sobre Rússia e OTAN mais tensas que em 92% dos últimos 90 dias'],
-       ['flat','Rublo estável: os mercados não mostram preocupação']]},
-    {id:'china-taiwan',nome:'China x Taiwan',curto:'China e Taiwan',partes:'China e Taiwan',seed:37,prior30:0.004,deriva:0.15,
-     contrib:[
-       ['Ataques e uso de força','notícias de ataques',0.02],['Ameaças','notícias de ameaças',0.14],['Movimentação militar','notícias de tropas e exercícios',0.31],
-       ['Tom das notícias','imprensa mundial',0.04],['Mercados','dólar taiwanês, defesa',-0.03],
-       ['Mercados de previsão','apostas sobre o evento',0.05],['Ajuste de calibração','corrige exageros históricos',-0.12]],
-     mercados:{polymarket:0.008,metaculus:null},
-     fatores:[
-       ['up','Movimentação militar chinesa 1,8 vezes acima do normal, após exercícios'],
-       ['flat','Ameaças diretas dentro da faixa normal'],
-       ['down','Dólar taiwanês e bolsas sem sinal de estresse']]}
-  ]
-};
-
+/* ============ Dados ============
+   O site lê data/latest.json, gerado a cada 6 horas pelo pipeline.
+   Se o arquivo vier inválido ou não carregar, usa a última versão válida
+   guardada neste navegador. Nada aqui é inventado: sem dados, não há números. */
+var LATEST=null, HIST=null, GERADO_EM=null;
+var FRENTES_IDS=['ira-israel','russia-otan','china-taiwan'];
+function numOk(x){return typeof x==='number'&&isFinite(x)&&x>=0&&x<=1}
+function valido(d){
+  try{
+    if(!d||d.versao!==1||!d.gerado_em||isNaN(Date.parse(d.gerado_em))||!Array.isArray(d.frentes)||d.frentes.length!==3) return false;
+    return d.frentes.every(function(f){
+      return FRENTES_IDS.indexOf(f.id)>=0&&['p1','p7','p30','lo','hi','prior30'].every(function(k){return numOk(f[k])})
+        &&f.p1<=f.p7&&f.p7<=f.p30&&typeof f.estado==='string'&&Array.isArray(f.serie)&&Array.isArray(f.contrib)&&Array.isArray(f.fatores);
+    });
+  }catch(e){return false}
+}
+function guardar(d){try{localStorage.setItem('mh-latest',JSON.stringify(d))}catch(e){}}
+function guardado(){try{var d=JSON.parse(localStorage.getItem('mh-latest'));return valido(d)?d:null}catch(e){return null}}
+function buscar(url){return fetch(url+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 /* Lados, ponto no mapa e recorte regional de cada frente */
 var GEO={
   'ira-israel':{lados:[['ir'],['il','us']],ponto:[44,32],janela:[22,68,17,46]},
   'russia-otan':{lados:[['ru'],['nato']],ponto:[28,57],janela:[-14,62,34,72]},
   'china-taiwan':{lados:[['cn'],['tw']],ponto:[121,24],janela:[92,138,8,46]}
 };
-LATEST.frentes.forEach(function(f){var g=GEO[f.id];f.lados=g.lados;f.ponto=g.ponto;f.janela=g.janela});
 
 /* ============ Bandeiras em SVG (desenhos simplificados; bandeiras nacionais são domínio público) ============ */
 var NOME_PAIS={ir:'Irã',il:'Israel',us:'Estados Unidos',ru:'Rússia',nato:'OTAN',cn:'China',tw:'Taiwan'};
@@ -522,23 +494,23 @@ function posEscala(p){
   return 0;
 }
 
-var DIAS=90, MEIA_IC=0.55;
-LATEST.frentes.forEach(function(f){
-  var L=logit(f.prior30)+f.contrib.reduce(function(s,c){return s+c[2]},0);
-  f.L=L; f.p30=sig(L); f.lambda=lambdaFrom30(f.p30);
-  f.p7=pAt(f.lambda,7); f.p1=pAt(f.lambda,1);
-  f.ic30=[sig(L-MEIA_IC),sig(L+MEIA_IC)];
-  f.estadoBase=estadoDe(f.p30);
-  var r=mulberry32(f.seed), cur=L, alvo=L-f.deriva, s=new Array(DIAS);
-  s[DIAS-1]=L;
-  for(var i=DIAS-2;i>=0;i--){cur=cur+(alvo-cur)*0.05+gauss(r)*0.09;s[i]=cur}
-  f.serie=s.map(function(l){var p=sig(l),lam=lambdaFrom30(p);return{p30:p,p7:pAt(lam,7),p1:pAt(lam,1),lo:sig(l-MEIA_IC),hi:sig(l+MEIA_IC)}});
-  f.delta7=f.p30-f.serie[DIAS-8].p30;
-});
-
-var cenario='base';
-try{cenario=localStorage.getItem('mh-cenario')||'base'}catch(e){}
-function estadoAtual(f){return (cenario==='guerra'&&f.guerra)?'GUERRA':f.estadoBase}
+function preparar(d){
+  LATEST=d; GERADO_EM=new Date(d.gerado_em);
+  LATEST.frentes.forEach(function(f){
+    var g=GEO[f.id];f.lados=g.lados;f.ponto=g.ponto;f.janela=g.janela;
+    f.ic30=[f.lo,f.hi]; f.estadoBase=f.estado==='GUERRA'?estadoDe(f.p30):f.estado;
+    if(typeof f.lambda!=='number') f.lambda=lambdaFrom30(f.p30);
+    if(typeof f.L!=='number') f.L=logit(f.p30);
+    if(!f.serie.length) f.serie=[{d:d.gerado_em.slice(0,10),p30:f.p30,p7:f.p7,p1:f.p1,lo:f.lo,hi:f.hi}];
+  });
+}
+function idadeHoras(){return GERADO_EM?(Date.now()-GERADO_EM.getTime())/36e5:0}
+function avisoDesatualizado(origem){
+  var el=document.getElementById('alerta'), t=document.getElementById('alerta-txt'), h=idadeHoras();
+  if(h>12){el.hidden=false;t.textContent='DADOS DESATUALIZADOS · última atualização há '+Math.floor(h)+' horas'+(origem==='cache'?' (cópia guardada neste aparelho)':'');}
+  else el.hidden=true;
+}
+function estadoAtual(f){return f.estado}
 
 var VIEWS=[
   {id:'painel',nome:'Hoje'},
@@ -556,7 +528,9 @@ function seta(t){return t==='up'?'▲':t==='down'?'▼':'●'}
 function setaTxt(t){return t==='up'?'aumenta o risco':t==='down'?'reduz o risco':'neutro'}
 
 function sparkSVG(vals){
+  if(vals.length<2) vals=[vals[0],vals[0]];
   var max=Math.max.apply(null,vals)*1.1, min=Math.min.apply(null,vals)*0.9, n=vals.length;
+  if(max===min){max=max*1.1+1e-6;min=min*0.9}
   var y=function(v){return 48-(v-min)/(max-min)*44-2};
   var pts=vals.map(function(v,i){return (i/(n-1)*300).toFixed(1)+','+y(v).toFixed(1)});
   return {svg:'<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 L'+pts.join(' L')+' L300,48 Z" fill="rgba(209,162,80,.10)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#D1A250" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>',
@@ -569,6 +543,7 @@ function escalaHTML(f){
   return '<div class="scale" aria-hidden="true"><div class="scale-bar">'+zonas+'<i class="mk" style="left:'+(posEscala(f.p30)*100).toFixed(1)+'%"></i></div><div class="scale-lbl"><span>Estável</span><span>Atenção</span><span>Tensão</span><span>Alerta</span><span>Máximo</span></div></div>';
 }
 function tendenciaTxt(f){
+  if(typeof f.delta7!=='number') return '<span class="trend-txt">Sem comparação com a semana passada</span>';
   var d=f.delta7*100, dir=d>0.05?'up':d<-0.05?'down':'flat';
   if(dir==='flat') return '<span class="trend-txt"><b>Estável</b> na última semana</span>';
   return '<span class="trend-txt"><span class="'+dir+'" aria-hidden="true">'+seta(dir)+'</span> <b>'+(dir==='up'?'Subiu ':'Caiu ')+num(Math.abs(d),1)+' ponto'+(Math.abs(d)>=1.95?'s':'')+'</b> na última semana</span>';
@@ -581,9 +556,7 @@ function cardHTML(f){
   var st=estadoAtual(f), h='<article class="card st-'+st+'" aria-labelledby="t-'+f.id+'">';
   h+='<div class="card-head"><div style="display:flex;flex-direction:column;gap:8px">'+flagsHTML(f)+'<div><h3 id="t-'+f.id+'">'+f.nome+'</h3><div class="parties">'+f.partes+'</div></div></div>'+chip(st)+'</div>';
   if(st==='GUERRA'){
-    var g=f.guerra;
-    h+='<div class="headline"><span class="big">'+g.dias+'<small> dias</small></span><span class="cap">de conflito aberto entre '+f.curto+'.</span></div>';
-    h+='<div class="war"><div><span class="l">Chance de cessar-fogo em 30 dias</span><div class="v">'+pct(g.cessar30)+'%</div></div><div><span class="l">Margem</span><div class="num" style="font-size:var(--fs-md)">'+pctTxt(g.ic[0])+' a '+pctTxt(g.ic[1])+'</div></div></div>';
+    h+='<div class="headline"><span class="big">'+f.guerra.dias+'<small> dia'+(f.guerra.dias>1?'s':'')+'</small></span><span class="cap">de troca de ataques confirmada entre '+f.curto+'.</span><span class="human">A chance de cessar-fogo ainda não é calculada.</span></div>';
   }else{
     h+='<div class="headline"><span class="big">'+pct(f.p30)+'<small>%</small></span><span class="cap">de chance de troca de ataques diretos nos próximos 30 dias.</span><span class="human">Ou seja, '+umEm(f.p30)+'.</span></div>';
     h+=escalaHTML(f);
@@ -591,7 +564,7 @@ function cardHTML(f){
   }
   var sp=sparkSVG(f.serie.slice(-30).map(function(x){return x.p30}));
   h+='<div class="trend">'+tendenciaTxt(f)+'<div class="spark">'+sp.svg+'<span class="dot" style="top:'+sp.dotTop+'%" aria-hidden="true"></span></div></div>';
-  h+='<div class="why"><h4>Por que este número</h4>'+fatoresHTML(st==='GUERRA'?f.guerra.fatores:f.fatores)+'</div>';
+  h+='<div class="why"><h4>Sinais que mais pesaram hoje</h4>'+fatoresHTML(f.fatores)+'</div>';
   h+='<div class="card-foot"><a class="btn" href="#'+f.id+'">Entender esta frente <span aria-hidden="true">→</span></a></div>';
   return h+'</article>';
 }
@@ -610,7 +583,7 @@ function resumo(){
   frase=frase.charAt(0).toUpperCase()+frase.slice(1);
   var maior=LATEST.frentes.slice().sort(function(a,b){return b.p30-a.p30})[0];
   var sub=c.GUERRA?'O conflito entre '+LATEST.frentes.find(function(f){return estadoAtual(f)==='GUERRA'}).curto+' está em curso. As outras frentes seguem sendo monitoradas.'
-    :'A frente mais arriscada hoje é '+maior.curto+': '+pctTxt(maior.p30)+' de chance de troca de ataques diretos em 30 dias. Nenhuma guerra aberta entre essas partes no momento.';
+    :'A frente mais arriscada hoje é '+maior.curto+': '+pctTxt(maior.p30)+' de chance de troca de ataques diretos em 30 dias. Nenhuma troca de ataques em curso entre essas partes no momento.';
   return {frase:frase+'.',sub:sub};
 }
 
@@ -620,18 +593,17 @@ function viewPainel(){
   h+='<div class="hero"><span class="tag">Situação em '+fmtDate(toBRT(g))+', '+fmtUTC(toBRT(g))+' de Brasília</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p></div>';
   h+=mapaMundoHTML();
   h+='<div class="cards">'+LATEST.frentes.map(cardHTML).join('')+'</div>';
-  h+='<div class="howto"><div><h4>O que conta como guerra</h4><p>Os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>Notícias do mundo todo, mercados financeiros e mercados de previsão, comparados com o histórico de cada região. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
-  var at=LATEST.fontes.filter(function(x){return x.ativa}).length;
-  h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+LATEST.fontes.length+'</b></span><ul class="sources"><li>Notícias globais</li><li>Mercados financeiros</li><li>Mercados de previsão</li></ul></div>';
-  h+='<div class="scen"><span>Teste do protótipo:</span><div class="seg" role="group" aria-label="Cenário de teste"><button type="button" data-sc="base" aria-pressed="'+(cenario==='base')+'">Cenário normal</button><button type="button" data-sc="guerra" aria-pressed="'+(cenario==='guerra')+'">Simular guerra no Irã</button></div></div>';
+  h+='<div class="howto"><div><h4>O que é medido</h4><p>Troca de ataques diretos: os dois lados atacam o território ou as forças um do outro em até 7 dias, com confirmação de 2 fontes independentes. Nem toda troca de ataques vira guerra.</p></div><div><h4>Como ler o número</h4><p>É uma chance, não uma certeza. Se o site diz 10%, algo assim deve acontecer em cerca de 1 a cada 10 situações parecidas.</p></div><div><h4>De onde vem</h4><p>O histórico de conflitos de cada par de países, ajustado pelo que as notícias do mundo todo mostram agora. <a href="#metodologia">Veja como funciona</a>.</p></div></div>';
+  var at=(LATEST.fontes||[]).filter(function(x){return x.ativa}).length;
+  h+='<div class="status"><span>Atualizado em <b>'+fmtDate(toBRT(g))+' às '+fmtUTC(toBRT(g))+'</b> (Brasília) · '+fmtUTC(g)+' UTC</span><span>Próxima atualização: <b>'+fmtUTC(toBRT(p))+'</b> (a cada 6 horas)</span><span>Fontes funcionando: <b>'+at+' de '+(LATEST.fontes||[]).length+'</b></span><ul class="sources"><li>Notícias globais</li><li>Mercados financeiros</li><li>Mercados de previsão</li></ul></div>';
   return h+'</section>';
 }
 
 function lineChart(f,w){
-  var H=w<520?220:280, m={l:44,r:12,t:12,b:28}, iw=w-m.l-m.r, ih=H-m.t-m.b, s=f.serie, n=s.length;
+  var H=w<520?220:280, m={l:44,r:12,t:12,b:28}, iw=w-m.l-m.r, ih=H-m.t-m.b, s=f.serie.length>1?f.serie:[f.serie[0],f.serie[0]], n=s.length;
   var maxV=Math.max.apply(null,s.map(function(x){return x.hi}));
-  var steps=[0.001,0.002,0.005,0.01,0.02,0.025,0.05,0.1];
-  var step=steps.find(function(st){return maxV/st<=5})||0.1;
+  var steps=[0.001,0.002,0.005,0.01,0.02,0.025,0.05,0.1,0.2,0.25];
+  var step=steps.find(function(st){return maxV/st<=5})||0.25;
   var top=Math.ceil(maxV/step)*step;
   var X=function(i){return m.l+i/(n-1)*iw}, Y=function(v){return m.t+ih-(v/top)*ih};
   var g='<svg width="'+w+'" height="'+H+'" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Chances em '+f.nome+' nos últimos 90 dias">';
@@ -639,9 +611,10 @@ function lineChart(f,w){
     g+='<line x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#212A25"/>';
     g+='<text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="end">'+(v<1e-9?'0%':pctTxt(v))+'</text>';
   }
-  [0,30,60,89].forEach(function(i){
-    var d=new Date(GERADO_EM.getTime()-(89-i)*864e5), anc=i===0?'start':i===89?'end':'middle';
-    g+='<text x="'+X(i)+'" y="'+(H-8)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="'+anc+'">'+(i===89?'hoje':pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1))+'</text>';
+  var marcas=n>=4?[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1]:[0,n-1];
+  marcas.forEach(function(i){
+    var d=s[i].d, anc=i===0?'start':i===n-1?'end':'middle';
+    g+='<text x="'+X(i)+'" y="'+(H-8)+'" fill="#7F877A" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="'+anc+'">'+(i===n-1?'hoje':d.slice(8,10)+'/'+d.slice(5,7))+'</text>';
   });
   var band='M'+s.map(function(x,i){return X(i).toFixed(1)+','+Y(x.hi).toFixed(1)}).join(' L')+' L'+s.slice().reverse().map(function(x,j){return X(n-1-j).toFixed(1)+','+Y(x.lo).toFixed(1)}).join(' L')+' Z';
   g+='<path d="'+band+'" fill="rgba(209,162,80,.13)"/>';
@@ -658,9 +631,8 @@ function viewFrente(f){
   h+='<div class="grid2">';
   h+='<div class="panel">';
   if(st==='GUERRA'){
-    h+='<div class="headline"><span class="big">'+f.guerra.dias+'<small> dias</small></span><span class="cap">de conflito aberto.</span></div>';
-    h+='<div class="war"><div><span class="l">Chance de cessar-fogo em 30 dias</span><div class="v">'+pct(f.guerra.cessar30)+'%</div></div><div><span class="l">Margem</span><div class="num">'+pctTxt(f.guerra.ic[0])+' a '+pctTxt(f.guerra.ic[1])+'</div></div></div>';
-    h+='<p class="lead">Com a guerra em curso, o site para de mostrar a chance de começar e passa a acompanhar a duração e a chance de cessar-fogo. O gráfico abaixo mostra o período anterior.</p>';
+    h+='<div class="headline"><span class="big">'+f.guerra.dias+'<small> dia'+(f.guerra.dias>1?'s':'')+'</small></span><span class="cap">de troca de ataques confirmada, desde '+f.guerra.inicio.split('-').reverse().join('/')+'.</span></div>';
+    h+='<p class="lead">Com a troca de ataques em curso, a chance de ela começar deixa de fazer sentido. A chance de cessar-fogo ainda não é calculada pelo modelo. O gráfico abaixo mostra o período anterior.</p>';
   }else{
     h+='<div class="headline"><span class="big">'+pct(f.p30)+'<small>%</small></span><span class="cap">de chance de troca de ataques diretos nos próximos 30 dias.</span><span class="human">Ou seja, '+umEm(f.p30)+'. A margem de incerteza vai de '+pctTxt(f.ic30[0])+' a '+pctTxt(f.ic30[1])+'.</span></div>';
     h+=escalaHTML(f);
@@ -669,10 +641,12 @@ function viewFrente(f){
   h+='</div>';
   h+='<div class="panel"><h3>O que está acontecendo</h3><div class="map-wrap"><canvas id="map-reg" data-f="'+f.id+'" role="img" aria-label="Mapa da região: '+f.partes+'"></canvas></div>';
   h+='<p class="story">Historicamente, a chance de '+f.curto+' trocarem ataques em um mês qualquer é de <b>'+pctTxt(f.prior30)+'</b>. Os sinais das últimas semanas '+(f.p30>f.prior30?'elevam':'reduzem')+' esse número para <b>'+pctTxt(f.p30)+'</b>.</p>';
-  h+='<div class="why"><h4>Principais mudanças nas últimas 24 horas</h4>'+fatoresHTML(st==='GUERRA'?f.guerra.fatores:f.fatores)+'</div></div>';
+  h+='<div class="why"><h4>Sinais que mais pesaram hoje</h4>'+fatoresHTML(f.fatores)+'</div>';
+  if(!f.validado) h+='<p class="note">Desde 2018 não houve troca de ataques diretos nesta frente. Por isso o modelo não pôde ser testado aqui: o número se apoia sobretudo no histórico desde 1946.</p>';
+  h+='</div>';
   h+='</div>';
 
-  h+='<div class="panel"><h3>Como a chance mudou nos últimos 90 dias</h3><p class="lead">A linha cheia é a chance em 30 dias. A faixa clara mostra a margem de incerteza.</p><div class="chart" id="chart" data-f="'+f.id+'"></div>';
+  h+='<div class="panel"><h3>Como a chance mudou nos últimos 90 dias</h3><p class="lead">A linha cheia é a chance em 30 dias. A faixa clara mostra a margem de incerteza. Os dias antes de 30/11/2026 foram recalculados com o modelo atual.</p><div class="chart" id="chart" data-f="'+f.id+'"></div>';
   h+='<div class="legend"><span><i></i>30 dias</span><span><i class="l7"></i>7 dias</span><span><i class="l1"></i>24 horas</span><span><i class="band"></i>margem de incerteza</span></div></div>';
 
   var maxAbs=Math.max.apply(null,f.contrib.map(function(c){return Math.abs(c[2])}))*1.1;
@@ -684,14 +658,14 @@ function viewFrente(f){
   });
   h+='</div><div class="bar-lbl"><span></span><span><span>◂ reduz</span><span>aumenta ▸</span></span></div></div>';
 
-  var mx=Math.max(f.p30,f.mercados.polymarket||0,f.prior30)*1.2;
+  var mk=f.mercado, mx=Math.max(f.p30,mk?mk.prob:0,f.prior30)*1.2;
   function tr(cls,v){return '<span class="vs-track"><span class="fill '+cls+'" style="width:'+(v/mx*100).toFixed(1)+'%"></span></span>'}
-  h+='<div class="panel"><h3>O que dizem os outros</h3><p class="lead">Comparação com quem aposta dinheiro nessa pergunta e com o histórico puro.</p><div class="vs">';
+  h+='<div class="panel"><h3>Comparação</h3><p class="lead">O número do modelo ao lado do histórico puro e, quando existe uma pergunta parecida, de um mercado de previsão.</p><div class="vs">';
   h+='<div class="vs-row"><span><b>Este modelo</b></span>'+tr('',f.p30)+'<span class="n">'+pctTxt(f.p30)+'</span></div>';
-  h+='<div class="vs-row"><span>Mercado de previsão</span>'+tr('m2',f.mercados.polymarket)+'<span class="n">'+pctTxt(f.mercados.polymarket)+'</span></div>';
-  h+='<div class="vs-row"><span class="muted">Previsores</span><span class="vs-track"></span><span class="n muted">sem dado</span></div>';
+  if(mk) h+='<div class="vs-row"><span>Mercado de previsão</span>'+tr('m2',mk.prob)+'<span class="n">'+pctTxt(mk.prob)+'</span></div>';
+  else h+='<div class="vs-row"><span class="muted">Mercado de previsão</span><span class="vs-track"></span><span class="n muted">não há</span></div>';
   h+='<div class="vs-row"><span>Só o histórico</span>'+tr('m3',f.prior30)+'<span class="n">'+pctTxt(f.prior30)+'</span></div>';
-  h+='</div><p class="lead">"Previsores" aparece sem dado neste exemplo, para mostrar como o site lida com uma fonte que falha.</p></div>';
+  h+='</div><p class="lead">'+(mk?esc(mk.texto)+', em '+mk.dias+' dias. A pergunta não é idêntica à nossa e não entra no cálculo: serve só de referência.':'Nenhum mercado de previsão faz hoje uma pergunta equivalente para esta frente.')+'</p></div>';
   h+='</div>';
 
   h+='<details class="tech"><summary>Detalhes técnicos</summary><div class="in"><div class="kv">';
@@ -701,65 +675,92 @@ function viewFrente(f){
   f.contrib.forEach(function(c){h+='<span>'+esc(c[0])+'</span><span>'+signed(c[2],2)+'</span>'});
   h+='<span>Log-odds final</span><span>'+num(f.L,2).replace('-','−')+'</span>';
   h+='<span>Intervalo de 80% (30 dias)</span><span>'+pctTxt(f.ic30[0])+' a '+pctTxt(f.ic30[1])+'</span>';
-  h+='<span>Variação em 7 dias</span><span>'+signed(f.delta7*100,2)+' p.p.</span>';
+  if(typeof f.delta7==='number') h+='<span>Variação em 7 dias</span><span>'+signed(f.delta7*100,2)+' p.p.</span>';
+  Object.keys(f.sinais||{}).forEach(function(k){h+='<span>Sinal '+esc(k)+' (z)</span><span>'+signed(f.sinais[k],2)+'</span>'});
   h+='</div></div></details>';
   return h+'</section>';
 }
 
+/* Conferência das previsões: só as feitas ao vivo, nunca as recalculadas depois. */
+function dataBR(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
 function historico(){
-  var rows=[];
-  for(var w=10;w>=1;w--){
-    LATEST.frentes.forEach(function(f){
-      var di=DIAS-1-7*w; if(di<0) return;
-      var emit=new Date(GERADO_EM.getTime()-(DIAS-1-di)*864e5);
-      rows.push({f:f,emit:emit,venc:new Date(emit.getTime()+7*864e5),p:f.serie[di].p7,base:pAt(lambdaFrom30(f.prior30),7),res:0});
+  var vistos={}, rows=[], pend=0, prox=null, agora=Date.now(), ev=LATEST.eventos||{};
+  (HIST||[]).forEach(function(e){
+    if(e.retroativo||!e.frentes) return;
+    FRENTES_IDS.forEach(function(id){
+      var v=e.frentes[id], dia=e.em.slice(0,10), k=id+dia;
+      if(!v||vistos[k]) return; vistos[k]=1;           // uma previsão por frente por dia: a primeira
+      var emit=new Date(e.em), venc=new Date(emit.getTime()+7*864e5);
+      if(venc.getTime()>agora){pend++; if(!prox||venc<prox) prox=venc; return}
+      var vi=venc.toISOString().slice(0,10);
+      var ocorreu=(ev[id]||[]).some(function(x){return x.inicio>dia&&x.inicio<=vi});
+      var f=LATEST.frentes.find(function(x){return x.id===id});
+      rows.push({f:f,emit:emit,venc:venc,p:v.p7,base:pAt(lambdaFrom30(v.prior30),7),res:ocorreu?1:0});
     });
-  }
-  return rows;
+  });
+  return {rows:rows,pend:pend,prox:prox};
 }
 function viewHistorico(){
-  var rows=historico(), bm=0, bb=0;
-  rows.forEach(function(r){bm+=Math.pow(r.p-r.res,2);bb+=Math.pow(r.base-r.res,2)});
-  bm/=rows.length; bb/=rows.length;
-  var h='<section class="view"><div class="prose"><h2>Acertos e erros</h2><p class="intro">Cada previsão fica registrada. Quando o prazo vence, conferimos o que aconteceu. Assim dá para saber se o site merece confiança.</p></div>';
-  h+='<div class="kpis">';
-  h+='<div class="kpi"><div class="l">Nota do modelo</div><div class="v">'+num(bm,4)+'</div><div class="s">Brier score: 0 é perfeito</div></div>';
-  h+='<div class="kpi"><div class="l">Nota só com o histórico</div><div class="v">'+num(bb,4)+'</div><div class="s">referência para comparar</div></div>';
-  h+='<div class="kpi"><div class="l">Previsões conferidas</div><div class="v">'+rows.length+'</div><div class="s">3 frentes, 10 semanas</div></div>';
-  h+='<div class="kpi"><div class="l">Guerras ocorridas</div><div class="v">0</div><div class="s">no período</div></div>';
-  h+='</div>';
-  h+='<p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Quando nada acontece, qualquer previsão baixa tira nota boa. Por isso o site sempre mostra a nota do modelo ao lado da nota de quem só olha o histórico: o modelo só vale a pena se fizer melhor que isso.</p>';
-  h+='<div class="table-wrap"><table><thead><tr><th>Feita em</th><th>Prazo até</th><th>Frente</th><th class="n">Chance em 7 dias</th><th class="n">Só histórico</th><th>O que aconteceu</th><th class="n">Brier</th></tr></thead><tbody>';
-  rows.slice().reverse().forEach(function(r){
-    h+='<tr><td class="num">'+fmtDate(r.emit)+'</td><td class="num">'+fmtDate(r.venc)+'</td><td>'+r.f.nome+'</td><td class="n">'+pctTxt(r.p)+'</td><td class="n">'+pctTxt(r.base)+'</td><td>Não ocorreu</td><td class="n">'+num(Math.pow(r.p,2),4)+'</td></tr>';
-  });
-  return h+'</tbody></table></div></section>';
+  var H=historico(), rows=H.rows, bt=LATEST.backtest, h='<section class="view"><div class="prose"><h2>Acertos e erros</h2><p class="intro">Cada previsão fica registrada. Quando o prazo de 7 dias vence, conferimos o que aconteceu. Assim dá para saber se o site merece confiança.</p></div>';
+  if(rows.length){
+    var bm=0,bb=0,oc=0; rows.forEach(function(r){bm+=Math.pow(r.p-r.res,2);bb+=Math.pow(r.base-r.res,2);oc+=r.res}); bm/=rows.length; bb/=rows.length;
+    h+='<div class="kpis"><div class="kpi"><div class="l">Nota do modelo</div><div class="v">'+num(bm,4)+'</div><div class="s">Brier score: 0 é perfeito</div></div>';
+    h+='<div class="kpi"><div class="l">Nota só com o histórico</div><div class="v">'+num(bb,4)+'</div><div class="s">referência para comparar</div></div>';
+    h+='<div class="kpi"><div class="l">Previsões conferidas</div><div class="v">'+rows.length+'</div><div class="s">'+H.pend+' aguardando o prazo</div></div>';
+    h+='<div class="kpi"><div class="l">Trocas de ataques</div><div class="v">'+oc+'</div><div class="s">dentro dos prazos conferidos</div></div></div>';
+    h+='<p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Quando nada acontece, qualquer previsão baixa tira nota boa. Por isso a nota do modelo aparece sempre ao lado da nota de quem só olha o histórico: o modelo só vale a pena se fizer melhor que isso.</p>';
+    h+='<div class="table-wrap"><table><thead><tr><th>Feita em</th><th>Prazo até</th><th>Frente</th><th class="n">Chance em 7 dias</th><th class="n">Só histórico</th><th>O que aconteceu</th><th class="n">Brier</th></tr></thead><tbody>';
+    rows.slice(-90).reverse().forEach(function(r){
+      h+='<tr><td class="num">'+fmtDate(r.emit)+'</td><td class="num">'+fmtDate(r.venc)+'</td><td>'+r.f.nome+'</td><td class="n">'+pctTxt(r.p)+'</td><td class="n">'+pctTxt(r.base)+'</td><td>'+(r.res?'Ocorreu':'Não ocorreu')+'</td><td class="n">'+num(Math.pow(r.p-r.res,2),4)+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }else{
+    h+='<p class="note">As previsões ao vivo começaram em 30/11/2026. A primeira conferência acontece quando o primeiro prazo de 7 dias vencer'+(H.prox?', em '+fmtDate(toBRT(H.prox)):'')+'. Até lá, veja abaixo o teste com o passado.</p>';
+  }
+  if(bt){
+    var mel=(1-bt.logloss30/bt.logloss30_base)*100;
+    h+='<div class="prose"><h3>Teste com o passado ('+bt.periodo[0].slice(0,4)+' a '+bt.periodo[1].slice(0,4)+')</h3><p>Para cada ano, o modelo foi treinado só com os anos anteriores e testado no ano seguinte, como se estivesse rodando na época. Foram '+bt.dias.toLocaleString('pt-BR')+' dias de previsão nas 3 frentes.</p></div>';
+    h+='<div class="kpis"><div class="kpi"><div class="l">Nota do modelo (30 dias)</div><div class="v">'+num(bt.brier30,4)+'</div><div class="s">Brier score</div></div>';
+    h+='<div class="kpi"><div class="l">Só o histórico</div><div class="v">'+num(bt.brier30_base,4)+'</div><div class="s">Brier score</div></div>';
+    h+='<div class="kpi"><div class="l">Ganho na log loss</div><div class="v">'+num(mel,0)+'%</div><div class="s">quanto o modelo erra menos</div></div></div>';
+    h+='<div class="prose"><h3>Calibração: quando o modelo disse X, quanto aconteceu?</h3></div><div class="table-wrap"><table><thead><tr><th>Faixa</th><th class="n">Dias</th><th class="n">Chance média prevista</th><th class="n">Frequência real</th></tr></thead><tbody>';
+    bt.calibracao.forEach(function(c){h+='<tr><td>'+c.faixa+'</td><td class="n">'+c.dias.toLocaleString('pt-BR')+'</td><td class="n">'+(c.prevista==null?'sem dias':pctTxt(c.prevista))+'</td><td class="n">'+(c.observada==null?'sem dias':pctTxt(c.observada))+'</td></tr>'});
+    h+='</tbody></table></div><p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Na faixa de 5% a 15%, o modelo foi cauteloso demais: aconteceu mais do que ele dizia. Os dias de uma mesma crise são parecidos entre si, então há bem menos casos independentes do que o número de dias sugere.</p>';
+    h+='<div class="prose"><h3>Antes de cada troca de ataques entre Irã e Israel/EUA</h3></div><div class="table-wrap"><table><thead><tr><th>Início</th><th class="n">Modelo 7 dias antes</th><th class="n">Modelo 1 dia antes</th><th class="n">Só histórico</th></tr></thead><tbody>';
+    bt.antes.forEach(function(a){h+='<tr><td class="num">'+dataBR(a.inicio)+'</td><td class="n">'+(a.d7==null?'sem dado':pctTxt(a.d7))+'</td><td class="n">'+(a.d1==null?'sem dado':pctTxt(a.d1))+'</td><td class="n">'+(a.base==null?'sem dado':pctTxt(a.base))+'</td></tr>'});
+    h+='</tbody></table></div><p class="muted" style="margin:0;max-width:70ch;font-size:var(--fs-sm)">Chance de troca de ataques em 30 dias. O modelo subiu antes das guerras de junho de 2025 e de fevereiro de 2026, mas não antecipou a crise de janeiro de 2020 nem os choques de maio e junho de 2026. A configuração final foi escolhida olhando o próprio período de teste, o que deixa esses números um pouco otimistas.</p>';
+  }
+  return h+'</section>';
 }
 
 function viewMetodologia(){
   return '<section class="view"><div class="prose">'+
   '<h2>Como funciona</h2>'+
-  '<p class="intro">Em uma frase: partimos de quantas vezes cada par de países já trocou ataques no passado e ajustamos esse número com o que está acontecendo agora nas notícias e nos mercados.</p>'+
-  '<p>O objetivo é ser bem calibrado. Quando o site diz 30%, o evento deve acontecer em cerca de 30% dos casos. Guerras entre países são raras, então o modelo usa poucos sinais, todos testados contra o passado.</p>'+
-  '<h3>1. O que conta como guerra</h3>'+
-  '<p>A parte A ataca o território ou as forças da parte B, e a parte B responde atacando a parte A, tudo em até 7 dias, com confirmação de pelo menos 2 fontes independentes.</p>'+
+  '<p class="intro">Em uma frase: partimos de quantas vezes cada par de países já trocou ataques no passado e ajustamos esse número com o que as notícias do mundo todo mostram agora.</p>'+
+  '<p>O objetivo é ser bem calibrado. Quando o site diz 30%, o evento deve acontecer em cerca de 30% dos casos. Trocas de ataques entre países são raras, então o modelo usa poucos sinais, todos testados contra o passado.</p>'+
+  '<h3>1. O que é medido: troca de ataques, não guerra</h3>'+
+  '<p>O site mede a chance de uma <b>troca de ataques diretos</b>: a parte A ataca o território ou as forças da parte B, e a parte B responde atacando a parte A, tudo em até 7 dias, com confirmação de pelo menos 2 fontes independentes.</p>'+
+  '<p>Nem toda troca de ataques vira guerra. Desde 2020 houve 6 trocas de ataques diretos entre Irã e Israel/EUA, mas só duas viraram guerra de fato: a guerra de 12 dias, em junho de 2025, e a guerra de fevereiro a abril de 2026. As outras foram episódios curtos, como os ataques de abril de 2024 e os choques navais de maio de 2026.</p>'+
   '<div class="table-wrap deftable"><table><thead><tr><th>Frente</th><th>Conta</th><th>Não conta</th></tr></thead><tbody>'+
   '<tr><td>Irã x Israel/EUA</td><td>Ataque do Irã a Israel ou a forças dos EUA, com resposta direta</td><td>Ataques só de grupos aliados (Hezbollah, Houthis, milícias)</td></tr>'+
   '<tr><td>Rússia x OTAN</td><td>Ataque russo a um país da OTAN, com resposta militar</td><td>Drone que cai por erro sem resposta; sabotagem sem autor; a guerra na Ucrânia</td></tr>'+
   '<tr><td>China x Taiwan</td><td>Ataque da China a Taiwan, com resposta taiwanesa</td><td>Exercícios, voos perto da ilha, bloqueio sem disparos</td></tr>'+
   '</tbody></table></div>'+
   '<h3>2. Ponto de partida: o histórico</h3>'+
-  '<p>Cada frente começa com a taxa-base, a frequência com que esse par trocou ataques no passado, segundo bases acadêmicas de conflitos. Os cálculos usam log-odds, uma escala onde as evidências podem ser somadas.</p>'+
-  '<div class="formula">logit(p) = ln( p / (1 − p) )\nL = logit(histórico) + Σ peso × sinal</div>'+
+  '<p>Cada frente começa com a taxa-base: com que frequência esse par de países entrou em conflito armado desde 1946, segundo bases acadêmicas de conflitos, somada às trocas de ataques que registramos desde 2018. Episódios antigos pesam menos que os recentes: a cada 5 anos, o peso de um episódio cai pela metade.</p>'+
+  '<div class="formula">logit(p) = ln( p / (1 − p) )\\nL = logit(histórico) + ajuste + Σ peso × sinal</div>'+
   '<h3>3. Os sinais de agora</h3>'+
-  '<p>O que importa é o quanto algo foge do normal. Contamos notícias de ameaças, movimentação militar e uso de força em notícias do mundo todo e comparamos com a média dos últimos 90 dias. Tom das notícias e mercados (petróleo, ouro, ações de defesa, moedas) entram do mesmo jeito. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
-  '<h3>4. Mercados de previsão e ajuste final</h3>'+
-  '<p>O resultado é combinado com plataformas onde pessoas apostam ou fazem previsões sobre esses eventos, com peso conforme o histórico de acerto de cada uma. No fim, um ajuste de calibração corrige exageros que o modelo mostrou no passado.</p>'+
-  '<h3>5. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
+  '<p>O que importa é o quanto algo foge do normal. Em notícias do mundo todo, contamos registros de uso de força, ameaças, movimentação militar e o volume de cobertura sobre as partes, e medimos o tom das notícias. Cada um vira uma medida de quanto está acima ou abaixo da média dos 90 dias anteriores. O peso de cada sinal vem do teste com dados passados, não de opinião.</p>'+
+  '<p>Também testamos mercados financeiros (petróleo, ouro, ações de defesa, moedas) e avisos oficiais de viagem. Eles não melhoraram as previsões no teste, então hoje não entram no cálculo. Mercados de previsão aparecem só como comparação.</p>'+
+  '<h3>4. Por que 24 horas, 7 dias e 30 dias nunca se contradizem</h3>'+
   '<p>A chance vira uma taxa de risco diária, λ. Os três horizontes saem dela, então a chance em 24 horas nunca passa a de 7 dias, que nunca passa a de 30 dias.</p>'+
-  '<div class="formula">λ = −ln(1 − P₃₀) / 30\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+
+  '<div class="formula">λ = −ln(1 − P₃₀) / 30\\nP(t) = 1 − e^(−λ·t),   t = 1, 7 ou 30 dias</div>'+
+  '<h3>5. Margem de incerteza</h3>'+
+  '<p>A margem mostra o quanto o número mudaria com outros pesos igualmente plausíveis, dados os poucos episódios reais (intervalo de 80%). Ela não inclui surpresas que os dados não mostram, então a incerteza real é maior.</p>'+
   '<h3>6. Como sabemos se funciona</h3>'+
-  '<p>O modelo é testado de 2018 até hoje contra episódios reais e comparado com duas referências simples: só o histórico e só os mercados de previsão. Se não fizer melhor que elas, o site diz isso.</p>'+
+  '<p>O modelo foi testado de 2020 até hoje: para cada ano, treinado só com os anos anteriores. Ele errou cerca de 12% menos que o histórico puro. A vantagem aparece só na frente Irã x Israel/EUA, a única com episódios no período. Em Rússia x OTAN e China x Taiwan não houve troca de ataques desde 2018, então o modelo não pôde ser validado ali. Os detalhes estão em <a href="#historico">Acertos</a>.</p>'+
+  '<h3>7. Atualização automática</h3>'+
+  '<p>A cada 6 horas o site coleta os dados, recalcula tudo e se publica sozinho. Os textos dos cartões são montados a partir dos números, sem redação manual. Se uma coleta falhar, o site mantém a última versão válida e avisa quando os dados passam de 12 horas.</p>'+
   '<h3>Limites de estado</h3>'+
   '<p>O estado de cada frente sai da chance de troca de ataques nos próximos 30 dias:</p>'+
   '<div class="table-wrap deftable"><table><thead><tr><th>Estado</th><th>Chance em 30 dias</th><th>O que significa</th></tr></thead><tbody>'+
@@ -767,10 +768,10 @@ function viewMetodologia(){
   '<tr><td>'+chip('ATENCAO')+'</td><td class="num">1% a 5%</td><td>Risco acima do zero, vale acompanhar</td></tr>'+
   '<tr><td>'+chip('TENSAO')+'</td><td class="num">5% a 15%</td><td>Sinais claros de escalada</td></tr>'+
   '<tr><td>'+chip('ALERTA')+'</td><td class="num">15% a 40%</td><td>Risco alto e concreto</td></tr>'+
-  '<tr><td>'+chip('MAXIMO')+'</td><td class="num">40% ou mais</td><td>Confronto direto é tão ou mais provável que não</td></tr>'+
-  '<tr><td>'+chip('GUERRA')+'</td><td>não depende da chance</td><td>Troca de ataques confirmada por 2 fontes independentes</td></tr>'+
+  '<tr><td>'+chip('MAXIMO')+'</td><td class="num">40% ou mais</td><td>Troca de ataques é tão ou mais provável que não</td></tr>'+
+  '<tr><td>'+chip('GUERRA')+'</td><td>não depende da chance</td><td>Troca de ataques em curso, confirmada por 2 fontes independentes</td></tr>'+
   '</tbody></table></div>'+
-  '<p>As faixas são mais estreitas embaixo porque guerras entre países são raras: a maior parte do tempo, a diferença que importa é entre 1% e 5%, não entre 60% e 80%.</p>'+
+  '<p>As faixas são mais estreitas embaixo porque esses eventos são raros: a maior parte do tempo, a diferença que importa é entre 1% e 5%, não entre 60% e 80%.</p>'+
   '</div></section>';
 }
 
@@ -792,9 +793,9 @@ function render(){
   var id=(location.hash||'#painel').slice(1);
   if(!VIEWS.some(function(v){return v.id===id})) id='painel';
   document.getElementById('nav').innerHTML=VIEWS.map(function(v){return '<li><a href="#'+v.id+'"'+(v.id===id?' aria-current="page"':'')+'>'+v.nome+'</a></li>'}).join('');
+  if(!LATEST){app.innerHTML='<section class="view"><div class="hero"><h2>'+(carregando?'Carregando os dados…':'Não foi possível carregar os dados agora.')+'</h2>'+(carregando?'':'<p>Tente de novo em alguns minutos. Se o problema continuar, a atualização automática já foi avisada.</p>')+'</div></section>';return}
   var f=LATEST.frentes.find(function(x){return x.id===id});
   app.innerHTML=f?viewFrente(f):id==='metodologia'?viewMetodologia():id==='historico'?viewHistorico():id==='sobre'?viewSobre():viewPainel();
-  app.querySelectorAll('[data-sc]').forEach(function(b){b.addEventListener('click',function(){setCenario(b.dataset.sc)})});
   drawChart(); drawMaps();
 }
 function drawMaps(){
@@ -808,11 +809,22 @@ function drawChart(){
 }
 var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawChart();drawMaps()},120)});
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
-function setCenario(c){cenario=c;try{localStorage.setItem('mh-cenario',c)}catch(e){}render()}
 
 function tick(){var n=new Date();document.getElementById('clk-utc').textContent=fmtUTC(n);document.getElementById('clk-brt').textContent=fmtUTC(toBRT(n))}
 tick(); setInterval(tick,15000);
-render();
+
+var carregando=true;
+function iniciar(d,origem){preparar(d);carregando=false;avisoDesatualizado(origem);render()}
+buscar('data/latest.json').then(function(d){
+  if(!valido(d)) throw new Error('inválido');
+  guardar(d); iniciar(d,'rede');
+}).catch(function(){
+  var c=guardado(); carregando=false;
+  if(c) iniciar(c,'cache'); else render();
+});
+buscar('data/history.json').then(function(h){if(Array.isArray(h)){HIST=h;if(LATEST&&location.hash==='#historico')render()}}).catch(function(){HIST=[]});
+// se a página ficar aberta, confere de novo a cada 30 minutos
+setInterval(function(){buscar('data/latest.json').then(function(d){if(valido(d)&&(!LATEST||d.gerado_em!==LATEST.gerado_em)){guardar(d);iniciar(d,'rede')}else avisoDesatualizado('rede')}).catch(function(){avisoDesatualizado('cache')})},18e5);
 })();
 </script>
 
