@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .config import FRENTES, JANELA_BASE
 from .features import features_gdelt, features_mercado, frases
-from .fontes import gdelt, mercados, metaculus, polymarket
+from .fontes import espaco_aereo, fcdo, gdelt, mercados, polymarket
 from .util import Registro
 
 
@@ -86,7 +86,8 @@ def main():
     feat_merc = {k: features_mercado(v) for k, v in series.items()}
 
     poly = polymarket.buscar_candidatos(reg)
-    meta = metaculus.buscar_candidatos(reg)
+    aereo = espaco_aereo.coletar(reg)
+    avisos = fcdo.coletar(reg)
 
     saida = {
         "gerado_em": inicio.isoformat(timespec="seconds"),
@@ -96,11 +97,15 @@ def main():
         "features": feat,
         "mercados": feat_merc,
         "polymarket_candidatos": poly,
-        "metaculus_candidatos": meta,
-        "metaculus_amostra": metaculus.AMOSTRA,
+        "espaco_aereo": aereo,
+        "avisos_reino_unido": avisos,
         "erros_gdelt_diario": erros_diario[:20],
     }
     _gravar(os.path.join(a.saida, "coleta.json"), saida)
+    # histórico próprio do espaço aéreo: uma linha por coleta
+    hist_aereo = _ler(os.path.join(a.saida, "historico_espaco_aereo.json"), [])
+    hist_aereo.append({"em": saida["gerado_em"], **aereo})
+    _gravar(os.path.join(a.saida, "historico_espaco_aereo.json"), hist_aereo[-4000:])
     _gravar(os.path.join(a.saida, "mercados_series.json"), series)
 
     print(f"Coleta concluída em {saida['duracao_s']} s")
