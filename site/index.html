@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mitzpe HaOlam</title>
-<meta name="description" content="Monitor de Risco de Guerra. Protótipo com dados fictícios.">
+<meta name="description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<link rel="canonical" href="https://andrealtavilla.github.io/mitzpe-haolam/">
+<meta name="theme-color" content="#0E1311">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E1311'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23D1A250' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D1A250'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mitzpe HaOlam">
+<meta property="og:title" content="Mitzpe HaOlam · Monitor de Risco de Guerra">
+<meta property="og:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<meta property="og:url" content="https://andrealtavilla.github.io/mitzpe-haolam/">
+<meta property="og:image" content="https://andrealtavilla.github.io/mitzpe-haolam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mitzpe HaOlam, Monitor de Risco de Guerra. Demonstração com dados fictícios.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mitzpe HaOlam · Monitor de Risco de Guerra">
+<meta name="twitter:description" content="Chance de troca de ataques militares diretos em 3 frentes (Irã x Israel/EUA, Rússia x OTAN, China x Taiwan) em 24 horas, 7 e 30 dias. Versão de demonstração com dados fictícios.">
+<meta name="twitter:image" content="https://andrealtavilla.github.io/mitzpe-haolam/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -303,12 +320,28 @@ footer.foot .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:8px 24
     </div>
   </div>
 </header>
+<script>/* relógios preenchidos já no primeiro desenho da página */(function(){var n=new Date(),p=function(x){return String(x).padStart(2,'0')},b=new Date(n.getTime()-108e5);document.getElementById('clk-utc').textContent=p(n.getUTCHours())+':'+p(n.getUTCMinutes());document.getElementById('clk-brt').textContent=p(b.getUTCHours())+':'+p(b.getUTCMinutes())})();</script>
 
 <nav class="tabs" aria-label="Seções">
   <div class="wrap scroller"><ul id="nav"></ul></div>
 </nav>
 
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app">
+  <!-- Conteúdo básico para quem não roda JavaScript e para buscadores; o script substitui tudo isto. -->
+  <section class="view">
+    <div class="hero">
+      <span class="tag">Demonstração com dados fictícios</span>
+      <h2>Chance de troca de ataques militares diretos em 3 frentes</h2>
+      <p>Para cada frente, o Mitzpe HaOlam estima a chance de os dois lados trocarem ataques diretos nas próximas 24 horas, 7 dias e 30 dias. Os estados abaixo são de demonstração, não são estimativas reais.</p>
+    </div>
+    <ul class="cards" style="list-style:none;padding:0;margin:0">
+      <li class="card st-TENSAO"><h3>Irã x Israel/EUA</h3><span class="chip st-TENSAO"><span class="glyph" aria-hidden="true"></span>TENSÃO (DEMONSTRAÇÃO)</span></li>
+      <li class="card st-ATENCAO"><h3>Rússia x OTAN</h3><span class="chip st-ATENCAO"><span class="glyph" aria-hidden="true"></span>ATENÇÃO (DEMONSTRAÇÃO)</span></li>
+      <li class="card st-ESTAVEL"><h3>China x Taiwan</h3><span class="chip st-ESTAVEL"><span class="glyph" aria-hidden="true"></span>ESTÁVEL (DEMONSTRAÇÃO)</span></li>
+    </ul>
+    <noscript><p>Ative o JavaScript para ver probabilidades, gráficos e mapas.</p></noscript>
+  </section>
+</main>
 
 <footer class="foot">
   <div class="wrap">
