@@ -18,7 +18,7 @@ def buscar_candidatos(registro):
         for frente, termos in BUSCA_MERCADOS.items():
             vistos = {}
             for termo in termos:
-                j = baixar(URL, params={"search": termo, "statuses": "open", "limit": 20},
+                j = baixar(URL, params={"search": termo, "statuses": "open", "limit": 20, "with_cp": "true"},
                            headers={"Authorization": f"Token {token}"}, timeout=30).json()
                 for p in j.get("results") or []:
                     q = p.get("question") or {}
