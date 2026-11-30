@@ -1,0 +1,12 @@
+Coleta concluída em 20.8 s
+  OK  gdelt:diario: 91 dias no histórico; 0 baixados agora; 0 falhas
+  OK  gdelt:24h: 96 de 96 arquivos de 15 min; último 2026-11-30T00:45:00+00:00
+  OK  mercado:brent: Yahoo BZ=F, 128 dias
+  OK  mercado:ouro: Yahoo GC=F, 128 dias
+  OK  mercado:ita: Yahoo ITA, 128 dias
+  OK  mercado:usd_ils: Yahoo ILS=X, 131 dias
+  OK  mercado:usd_rub: Yahoo RUB=X, 131 dias
+  OK  mercado:usd_twd: Yahoo TWD=X, 131 dias
+  OK  polymarket: 45 mercados candidatos
+  OK  espaco_aereo: contagem atual gravada (sem peso no modelo)
+  OK  fcdo: 1026 dias com mudanças

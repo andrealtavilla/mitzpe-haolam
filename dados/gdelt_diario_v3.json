@@ -1,0 +1,2823 @@
+{
+ "2026-08-31": {
+  "_total_eventos": 98204,
+  "ira-israel": {
+   "eventos": 845,
+   "ameacas_13": 65,
+   "postura_15": 1,
+   "forca_18_20": 249,
+   "artigos": 3237,
+   "goldstein_medio": -2.545,
+   "tom_medio": -4.705
+  },
+  "russia-otan": {
+   "eventos": 523,
+   "ameacas_13": 18,
+   "postura_15": 4,
+   "forca_18_20": 16,
+   "artigos": 1463,
+   "goldstein_medio": 0.894,
+   "tom_medio": -3.501
+  },
+  "china-taiwan": {
+   "eventos": 66,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 333,
+   "goldstein_medio": -1.945,
+   "tom_medio": -2.272
+  },
+  "_arquivos": 96
+ },
+ "2026-09-01": {
+  "_total_eventos": 116766,
+  "ira-israel": {
+   "eventos": 1061,
+   "ameacas_13": 96,
+   "postura_15": 1,
+   "forca_18_20": 215,
+   "artigos": 3546,
+   "goldstein_medio": -1.468,
+   "tom_medio": -3.854
+  },
+  "russia-otan": {
+   "eventos": 968,
+   "ameacas_13": 49,
+   "postura_15": 5,
+   "forca_18_20": 46,
+   "artigos": 3824,
+   "goldstein_medio": -0.397,
+   "tom_medio": -3.696
+  },
+  "china-taiwan": {
+   "eventos": 184,
+   "ameacas_13": 20,
+   "postura_15": 6,
+   "forca_18_20": 13,
+   "artigos": 855,
+   "goldstein_medio": -0.949,
+   "tom_medio": -1.231
+  },
+  "_arquivos": 96
+ },
+ "2026-09-02": {
+  "_total_eventos": 120105,
+  "ira-israel": {
+   "eventos": 1067,
+   "ameacas_13": 111,
+   "postura_15": 5,
+   "forca_18_20": 297,
+   "artigos": 3686,
+   "goldstein_medio": -2.289,
+   "tom_medio": -4.782
+  },
+  "russia-otan": {
+   "eventos": 1418,
+   "ameacas_13": 95,
+   "postura_15": 2,
+   "forca_18_20": 72,
+   "artigos": 4653,
+   "goldstein_medio": -0.695,
+   "tom_medio": -3.914
+  },
+  "china-taiwan": {
+   "eventos": 84,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 3,
+   "artigos": 377,
+   "goldstein_medio": 0.515,
+   "tom_medio": -1.481
+  },
+  "_arquivos": 96
+ },
+ "2026-09-03": {
+  "_total_eventos": 117020,
+  "ira-israel": {
+   "eventos": 1007,
+   "ameacas_13": 104,
+   "postura_15": 0,
+   "forca_18_20": 210,
+   "artigos": 3644,
+   "goldstein_medio": -1.778,
+   "tom_medio": -4.913
+  },
+  "russia-otan": {
+   "eventos": 1134,
+   "ameacas_13": 85,
+   "postura_15": 3,
+   "forca_18_20": 66,
+   "artigos": 3694,
+   "goldstein_medio": -0.671,
+   "tom_medio": -4.1
+  },
+  "china-taiwan": {
+   "eventos": 169,
+   "ameacas_13": 7,
+   "postura_15": 5,
+   "forca_18_20": 6,
+   "artigos": 699,
+   "goldstein_medio": -0.364,
+   "tom_medio": -1.895
+  },
+  "_arquivos": 96
+ },
+ "2026-09-04": {
+  "_total_eventos": 107037,
+  "ira-israel": {
+   "eventos": 640,
+   "ameacas_13": 74,
+   "postura_15": 3,
+   "forca_18_20": 130,
+   "artigos": 2617,
+   "goldstein_medio": -1.699,
+   "tom_medio": -4.666
+  },
+  "russia-otan": {
+   "eventos": 760,
+   "ameacas_13": 31,
+   "postura_15": 1,
+   "forca_18_20": 55,
+   "artigos": 2727,
+   "goldstein_medio": -0.284,
+   "tom_medio": -3.621
+  },
+  "china-taiwan": {
+   "eventos": 140,
+   "ameacas_13": 9,
+   "postura_15": 3,
+   "forca_18_20": 4,
+   "artigos": 517,
+   "goldstein_medio": -1.103,
+   "tom_medio": -2.32
+  },
+  "_arquivos": 96
+ },
+ "2026-09-05": {
+  "_total_eventos": 66878,
+  "ira-israel": {
+   "eventos": 595,
+   "ameacas_13": 58,
+   "postura_15": 0,
+   "forca_18_20": 138,
+   "artigos": 2193,
+   "goldstein_medio": -1.477,
+   "tom_medio": -5.12
+  },
+  "russia-otan": {
+   "eventos": 618,
+   "ameacas_13": 22,
+   "postura_15": 0,
+   "forca_18_20": 12,
+   "artigos": 1897,
+   "goldstein_medio": 0.516,
+   "tom_medio": -3.045
+  },
+  "china-taiwan": {
+   "eventos": 18,
+   "ameacas_13": 2,
+   "postura_15": 2,
+   "forca_18_20": 0,
+   "artigos": 133,
+   "goldstein_medio": -2.644,
+   "tom_medio": -2.528
+  },
+  "_arquivos": 96
+ },
+ "2026-09-06": {
+  "_total_eventos": 60454,
+  "ira-israel": {
+   "eventos": 560,
+   "ameacas_13": 64,
+   "postura_15": 2,
+   "forca_18_20": 129,
+   "artigos": 2224,
+   "goldstein_medio": -1.939,
+   "tom_medio": -5.765
+  },
+  "russia-otan": {
+   "eventos": 830,
+   "ameacas_13": 28,
+   "postura_15": 0,
+   "forca_18_20": 30,
+   "artigos": 2272,
+   "goldstein_medio": 1.033,
+   "tom_medio": -2.259
+  },
+  "china-taiwan": {
+   "eventos": 20,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 76,
+   "goldstein_medio": 0.22,
+   "tom_medio": -0.797
+  },
+  "_arquivos": 96
+ },
+ "2026-09-07": {
+  "_total_eventos": 86043,
+  "ira-israel": {
+   "eventos": 620,
+   "ameacas_13": 76,
+   "postura_15": 5,
+   "forca_18_20": 155,
+   "artigos": 2220,
+   "goldstein_medio": -2.403,
+   "tom_medio": -4.904
+  },
+  "russia-otan": {
+   "eventos": 725,
+   "ameacas_13": 37,
+   "postura_15": 0,
+   "forca_18_20": 31,
+   "artigos": 2590,
+   "goldstein_medio": 0.378,
+   "tom_medio": -2.429
+  },
+  "china-taiwan": {
+   "eventos": 29,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 88,
+   "goldstein_medio": 1.607,
+   "tom_medio": -0.989
+  },
+  "_arquivos": 96
+ },
+ "2026-09-08": {
+  "_total_eventos": 114917,
+  "ira-israel": {
+   "eventos": 619,
+   "ameacas_13": 75,
+   "postura_15": 1,
+   "forca_18_20": 143,
+   "artigos": 2507,
+   "goldstein_medio": -2.121,
+   "tom_medio": -4.705
+  },
+  "russia-otan": {
+   "eventos": 767,
+   "ameacas_13": 32,
+   "postura_15": 9,
+   "forca_18_20": 38,
+   "artigos": 2542,
+   "goldstein_medio": 0.259,
+   "tom_medio": -2.292
+  },
+  "china-taiwan": {
+   "eventos": 81,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 4,
+   "artigos": 295,
+   "goldstein_medio": 0.989,
+   "tom_medio": -1.651
+  },
+  "_arquivos": 96
+ },
+ "2026-09-09": {
+  "_total_eventos": 119065,
+  "ira-israel": {
+   "eventos": 783,
+   "ameacas_13": 70,
+   "postura_15": 1,
+   "forca_18_20": 238,
+   "artigos": 2986,
+   "goldstein_medio": -2.953,
+   "tom_medio": -4.924
+  },
+  "russia-otan": {
+   "eventos": 591,
+   "ameacas_13": 23,
+   "postura_15": 2,
+   "forca_18_20": 34,
+   "artigos": 1696,
+   "goldstein_medio": -0.099,
+   "tom_medio": -2.739
+  },
+  "china-taiwan": {
+   "eventos": 77,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 302,
+   "goldstein_medio": 0.09,
+   "tom_medio": -1.571
+  },
+  "_arquivos": 96
+ },
+ "2026-09-10": {
+  "_total_eventos": 117648,
+  "ira-israel": {
+   "eventos": 742,
+   "ameacas_13": 93,
+   "postura_15": 6,
+   "forca_18_20": 144,
+   "artigos": 2505,
+   "goldstein_medio": -1.84,
+   "tom_medio": -4.293
+  },
+  "russia-otan": {
+   "eventos": 603,
+   "ameacas_13": 23,
+   "postura_15": 1,
+   "forca_18_20": 33,
+   "artigos": 1934,
+   "goldstein_medio": -0.35,
+   "tom_medio": -3.319
+  },
+  "china-taiwan": {
+   "eventos": 27,
+   "ameacas_13": 0,
+   "postura_15": 4,
+   "forca_18_20": 3,
+   "artigos": 129,
+   "goldstein_medio": -2.0,
+   "tom_medio": -3.291
+  },
+  "_arquivos": 96
+ },
+ "2026-09-11": {
+  "_total_eventos": 115753,
+  "ira-israel": {
+   "eventos": 652,
+   "ameacas_13": 39,
+   "postura_15": 1,
+   "forca_18_20": 103,
+   "artigos": 2175,
+   "goldstein_medio": -1.414,
+   "tom_medio": -3.656
+  },
+  "russia-otan": {
+   "eventos": 613,
+   "ameacas_13": 27,
+   "postura_15": 5,
+   "forca_18_20": 34,
+   "artigos": 1842,
+   "goldstein_medio": 0.043,
+   "tom_medio": -3.53
+  },
+  "china-taiwan": {
+   "eventos": 53,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 257,
+   "goldstein_medio": -0.289,
+   "tom_medio": -2.537
+  },
+  "_arquivos": 96
+ },
+ "2026-09-12": {
+  "_total_eventos": 76275,
+  "ira-israel": {
+   "eventos": 565,
+   "ameacas_13": 7,
+   "postura_15": 1,
+   "forca_18_20": 88,
+   "artigos": 1718,
+   "goldstein_medio": -0.396,
+   "tom_medio": -3.2
+  },
+  "russia-otan": {
+   "eventos": 440,
+   "ameacas_13": 9,
+   "postura_15": 2,
+   "forca_18_20": 32,
+   "artigos": 1331,
+   "goldstein_medio": 0.518,
+   "tom_medio": -3.166
+  },
+  "china-taiwan": {
+   "eventos": 53,
+   "ameacas_13": 3,
+   "postura_15": 3,
+   "forca_18_20": 0,
+   "artigos": 140,
+   "goldstein_medio": -0.413,
+   "tom_medio": -2.258
+  },
+  "_arquivos": 96
+ },
+ "2026-09-13": {
+  "_total_eventos": 60559,
+  "ira-israel": {
+   "eventos": 371,
+   "ameacas_13": 19,
+   "postura_15": 0,
+   "forca_18_20": 60,
+   "artigos": 1231,
+   "goldstein_medio": -1.193,
+   "tom_medio": -3.684
+  },
+  "russia-otan": {
+   "eventos": 372,
+   "ameacas_13": 23,
+   "postura_15": 4,
+   "forca_18_20": 32,
+   "artigos": 1182,
+   "goldstein_medio": -0.548,
+   "tom_medio": -3.76
+  },
+  "china-taiwan": {
+   "eventos": 43,
+   "ameacas_13": 1,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 160,
+   "goldstein_medio": -1.214,
+   "tom_medio": -1.782
+  },
+  "_arquivos": 96
+ },
+ "2026-09-14": {
+  "_total_eventos": 101000,
+  "ira-israel": {
+   "eventos": 478,
+   "ameacas_13": 13,
+   "postura_15": 3,
+   "forca_18_20": 76,
+   "artigos": 1548,
+   "goldstein_medio": -0.603,
+   "tom_medio": -3.689
+  },
+  "russia-otan": {
+   "eventos": 568,
+   "ameacas_13": 44,
+   "postura_15": 10,
+   "forca_18_20": 43,
+   "artigos": 1745,
+   "goldstein_medio": -0.971,
+   "tom_medio": -3.746
+  },
+  "china-taiwan": {
+   "eventos": 55,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 276,
+   "goldstein_medio": 1.053,
+   "tom_medio": -0.877
+  },
+  "_arquivos": 96
+ },
+ "2026-09-15": {
+  "_total_eventos": 113520,
+  "ira-israel": {
+   "eventos": 560,
+   "ameacas_13": 16,
+   "postura_15": 1,
+   "forca_18_20": 97,
+   "artigos": 2025,
+   "goldstein_medio": -1.23,
+   "tom_medio": -4.165
+  },
+  "russia-otan": {
+   "eventos": 655,
+   "ameacas_13": 52,
+   "postura_15": 4,
+   "forca_18_20": 56,
+   "artigos": 2229,
+   "goldstein_medio": -1.03,
+   "tom_medio": -3.365
+  },
+  "china-taiwan": {
+   "eventos": 71,
+   "ameacas_13": 4,
+   "postura_15": 2,
+   "forca_18_20": 0,
+   "artigos": 238,
+   "goldstein_medio": 0.114,
+   "tom_medio": -0.121
+  },
+  "_arquivos": 96
+ },
+ "2026-09-16": {
+  "_total_eventos": 116857,
+  "ira-israel": {
+   "eventos": 554,
+   "ameacas_13": 23,
+   "postura_15": 0,
+   "forca_18_20": 113,
+   "artigos": 1973,
+   "goldstein_medio": -1.347,
+   "tom_medio": -4.307
+  },
+  "russia-otan": {
+   "eventos": 651,
+   "ameacas_13": 36,
+   "postura_15": 2,
+   "forca_18_20": 82,
+   "artigos": 2089,
+   "goldstein_medio": -1.039,
+   "tom_medio": -3.724
+  },
+  "china-taiwan": {
+   "eventos": 59,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 224,
+   "goldstein_medio": 0.383,
+   "tom_medio": -3.045
+  },
+  "_arquivos": 96
+ },
+ "2026-09-17": {
+  "_total_eventos": 116212,
+  "ira-israel": {
+   "eventos": 627,
+   "ameacas_13": 19,
+   "postura_15": 0,
+   "forca_18_20": 83,
+   "artigos": 2356,
+   "goldstein_medio": -0.142,
+   "tom_medio": -3.686
+  },
+  "russia-otan": {
+   "eventos": 682,
+   "ameacas_13": 45,
+   "postura_15": 5,
+   "forca_18_20": 68,
+   "artigos": 2419,
+   "goldstein_medio": -0.659,
+   "tom_medio": -3.328
+  },
+  "china-taiwan": {
+   "eventos": 80,
+   "ameacas_13": 0,
+   "postura_15": 2,
+   "forca_18_20": 0,
+   "artigos": 264,
+   "goldstein_medio": 0.861,
+   "tom_medio": -1.743
+  },
+  "_arquivos": 96
+ },
+ "2026-09-18": {
+  "_total_eventos": 110569,
+  "ira-israel": {
+   "eventos": 557,
+   "ameacas_13": 12,
+   "postura_15": 0,
+   "forca_18_20": 58,
+   "artigos": 1876,
+   "goldstein_medio": 0.859,
+   "tom_medio": -3.252
+  },
+  "russia-otan": {
+   "eventos": 811,
+   "ameacas_13": 68,
+   "postura_15": 7,
+   "forca_18_20": 61,
+   "artigos": 3055,
+   "goldstein_medio": -1.226,
+   "tom_medio": -3.314
+  },
+  "china-taiwan": {
+   "eventos": 44,
+   "ameacas_13": 2,
+   "postura_15": 0,
+   "forca_18_20": 1,
+   "artigos": 152,
+   "goldstein_medio": 1.434,
+   "tom_medio": -1.774
+  },
+  "_arquivos": 96
+ },
+ "2026-09-19": {
+  "_total_eventos": 70137,
+  "ira-israel": {
+   "eventos": 422,
+   "ameacas_13": 10,
+   "postura_15": 7,
+   "forca_18_20": 41,
+   "artigos": 1368,
+   "goldstein_medio": 0.505,
+   "tom_medio": -3.587
+  },
+  "russia-otan": {
+   "eventos": 465,
+   "ameacas_13": 19,
+   "postura_15": 6,
+   "forca_18_20": 19,
+   "artigos": 1580,
+   "goldstein_medio": 0.903,
+   "tom_medio": -2.908
+  },
+  "china-taiwan": {
+   "eventos": 66,
+   "ameacas_13": 6,
+   "postura_15": 5,
+   "forca_18_20": 0,
+   "artigos": 255,
+   "goldstein_medio": 0.785,
+   "tom_medio": -2.001
+  },
+  "_arquivos": 96
+ },
+ "2026-09-20": {
+  "_total_eventos": 60917,
+  "ira-israel": {
+   "eventos": 599,
+   "ameacas_13": 61,
+   "postura_15": 13,
+   "forca_18_20": 72,
+   "artigos": 1820,
+   "goldstein_medio": -0.382,
+   "tom_medio": -3.644
+  },
+  "russia-otan": {
+   "eventos": 294,
+   "ameacas_13": 21,
+   "postura_15": 0,
+   "forca_18_20": 17,
+   "artigos": 946,
+   "goldstein_medio": 0.25,
+   "tom_medio": -3.657
+  },
+  "china-taiwan": {
+   "eventos": 106,
+   "ameacas_13": 6,
+   "postura_15": 2,
+   "forca_18_20": 0,
+   "artigos": 550,
+   "goldstein_medio": 1.633,
+   "tom_medio": -0.206
+  },
+  "_arquivos": 96
+ },
+ "2026-09-21": {
+  "_total_eventos": 102784,
+  "ira-israel": {
+   "eventos": 858,
+   "ameacas_13": 84,
+   "postura_15": 6,
+   "forca_18_20": 76,
+   "artigos": 2820,
+   "goldstein_medio": -0.459,
+   "tom_medio": -3.791
+  },
+  "russia-otan": {
+   "eventos": 611,
+   "ameacas_13": 40,
+   "postura_15": 14,
+   "forca_18_20": 25,
+   "artigos": 1860,
+   "goldstein_medio": -0.267,
+   "tom_medio": -3.694
+  },
+  "china-taiwan": {
+   "eventos": 117,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 469,
+   "goldstein_medio": 1.097,
+   "tom_medio": -0.997
+  },
+  "_arquivos": 96
+ },
+ "2026-09-22": {
+  "_total_eventos": 125250,
+  "ira-israel": {
+   "eventos": 1203,
+   "ameacas_13": 52,
+   "postura_15": 2,
+   "forca_18_20": 91,
+   "artigos": 3909,
+   "goldstein_medio": 0.825,
+   "tom_medio": -2.483
+  },
+  "russia-otan": {
+   "eventos": 897,
+   "ameacas_13": 46,
+   "postura_15": 1,
+   "forca_18_20": 44,
+   "artigos": 3085,
+   "goldstein_medio": 0.342,
+   "tom_medio": -3.477
+  },
+  "china-taiwan": {
+   "eventos": 172,
+   "ameacas_13": 2,
+   "postura_15": 0,
+   "forca_18_20": 4,
+   "artigos": 760,
+   "goldstein_medio": 1.372,
+   "tom_medio": -0.784
+  },
+  "_arquivos": 96
+ },
+ "2026-09-23": {
+  "_total_eventos": 130048,
+  "ira-israel": {
+   "eventos": 1328,
+   "ameacas_13": 94,
+   "postura_15": 0,
+   "forca_18_20": 76,
+   "artigos": 4172,
+   "goldstein_medio": 0.603,
+   "tom_medio": -3.715
+  },
+  "russia-otan": {
+   "eventos": 930,
+   "ameacas_13": 64,
+   "postura_15": 40,
+   "forca_18_20": 46,
+   "artigos": 3151,
+   "goldstein_medio": -0.332,
+   "tom_medio": -3.622
+  },
+  "china-taiwan": {
+   "eventos": 204,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 730,
+   "goldstein_medio": 1.267,
+   "tom_medio": -1.043
+  },
+  "_arquivos": 96
+ },
+ "2026-09-24": {
+  "_total_eventos": 125277,
+  "ira-israel": {
+   "eventos": 1280,
+   "ameacas_13": 104,
+   "postura_15": 4,
+   "forca_18_20": 84,
+   "artigos": 3705,
+   "goldstein_medio": 0.07,
+   "tom_medio": -3.441
+  },
+  "russia-otan": {
+   "eventos": 1074,
+   "ameacas_13": 60,
+   "postura_15": 22,
+   "forca_18_20": 60,
+   "artigos": 3425,
+   "goldstein_medio": 0.347,
+   "tom_medio": -2.884
+  },
+  "china-taiwan": {
+   "eventos": 220,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 3,
+   "artigos": 906,
+   "goldstein_medio": 1.573,
+   "tom_medio": -0.484
+  },
+  "_arquivos": 96
+ },
+ "2026-09-25": {
+  "_total_eventos": 118068,
+  "ira-israel": {
+   "eventos": 981,
+   "ameacas_13": 27,
+   "postura_15": 0,
+   "forca_18_20": 77,
+   "artigos": 3129,
+   "goldstein_medio": 0.352,
+   "tom_medio": -3.428
+  },
+  "russia-otan": {
+   "eventos": 715,
+   "ameacas_13": 82,
+   "postura_15": 8,
+   "forca_18_20": 29,
+   "artigos": 2283,
+   "goldstein_medio": 0.078,
+   "tom_medio": -3.367
+  },
+  "china-taiwan": {
+   "eventos": 177,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 4,
+   "artigos": 626,
+   "goldstein_medio": 0.806,
+   "tom_medio": -0.036
+  },
+  "_arquivos": 96
+ },
+ "2026-09-26": {
+  "_total_eventos": 69342,
+  "ira-israel": {
+   "eventos": 1000,
+   "ameacas_13": 43,
+   "postura_15": 1,
+   "forca_18_20": 53,
+   "artigos": 3226,
+   "goldstein_medio": 0.576,
+   "tom_medio": -2.808
+  },
+  "russia-otan": {
+   "eventos": 449,
+   "ameacas_13": 19,
+   "postura_15": 2,
+   "forca_18_20": 29,
+   "artigos": 1500,
+   "goldstein_medio": 0.037,
+   "tom_medio": -3.635
+  },
+  "china-taiwan": {
+   "eventos": 129,
+   "ameacas_13": 2,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 391,
+   "goldstein_medio": 1.522,
+   "tom_medio": -0.098
+  },
+  "_arquivos": 96
+ },
+ "2026-09-27": {
+  "_total_eventos": 61485,
+  "ira-israel": {
+   "eventos": 758,
+   "ameacas_13": 22,
+   "postura_15": 8,
+   "forca_18_20": 104,
+   "artigos": 2746,
+   "goldstein_medio": -0.754,
+   "tom_medio": -3.974
+  },
+  "russia-otan": {
+   "eventos": 584,
+   "ameacas_13": 37,
+   "postura_15": 0,
+   "forca_18_20": 33,
+   "artigos": 2175,
+   "goldstein_medio": -0.543,
+   "tom_medio": -3.945
+  },
+  "china-taiwan": {
+   "eventos": 81,
+   "ameacas_13": 1,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 226,
+   "goldstein_medio": 0.851,
+   "tom_medio": -0.764
+  },
+  "_arquivos": 96
+ },
+ "2026-09-28": {
+  "_total_eventos": 97242,
+  "ira-israel": {
+   "eventos": 804,
+   "ameacas_13": 30,
+   "postura_15": 5,
+   "forca_18_20": 99,
+   "artigos": 2851,
+   "goldstein_medio": -0.081,
+   "tom_medio": -3.549
+  },
+  "russia-otan": {
+   "eventos": 561,
+   "ameacas_13": 33,
+   "postura_15": 12,
+   "forca_18_20": 75,
+   "artigos": 1746,
+   "goldstein_medio": -0.971,
+   "tom_medio": -3.392
+  },
+  "china-taiwan": {
+   "eventos": 243,
+   "ameacas_13": 4,
+   "postura_15": 2,
+   "forca_18_20": 5,
+   "artigos": 716,
+   "goldstein_medio": 2.0,
+   "tom_medio": -0.979
+  },
+  "_arquivos": 96
+ },
+ "2026-09-29": {
+  "_total_eventos": 113066,
+  "ira-israel": {
+   "eventos": 732,
+   "ameacas_13": 25,
+   "postura_15": 0,
+   "forca_18_20": 84,
+   "artigos": 2518,
+   "goldstein_medio": 0.445,
+   "tom_medio": -3.451
+  },
+  "russia-otan": {
+   "eventos": 639,
+   "ameacas_13": 37,
+   "postura_15": 8,
+   "forca_18_20": 26,
+   "artigos": 2216,
+   "goldstein_medio": 0.496,
+   "tom_medio": -3.832
+  },
+  "china-taiwan": {
+   "eventos": 99,
+   "ameacas_13": 0,
+   "postura_15": 2,
+   "forca_18_20": 1,
+   "artigos": 363,
+   "goldstein_medio": 0.97,
+   "tom_medio": -1.144
+  },
+  "_arquivos": 96
+ },
+ "2026-09-30": {
+  "_total_eventos": 114974,
+  "ira-israel": {
+   "eventos": 704,
+   "ameacas_13": 40,
+   "postura_15": 0,
+   "forca_18_20": 98,
+   "artigos": 2243,
+   "goldstein_medio": -0.312,
+   "tom_medio": -3.44
+  },
+  "russia-otan": {
+   "eventos": 458,
+   "ameacas_13": 41,
+   "postura_15": 2,
+   "forca_18_20": 34,
+   "artigos": 1745,
+   "goldstein_medio": -0.259,
+   "tom_medio": -3.648
+  },
+  "china-taiwan": {
+   "eventos": 153,
+   "ameacas_13": 0,
+   "postura_15": 2,
+   "forca_18_20": 5,
+   "artigos": 609,
+   "goldstein_medio": -0.037,
+   "tom_medio": -1.079
+  },
+  "_arquivos": 96
+ },
+ "2026-10-01": {
+  "_total_eventos": 118572,
+  "ira-israel": {
+   "eventos": 869,
+   "ameacas_13": 49,
+   "postura_15": 0,
+   "forca_18_20": 128,
+   "artigos": 2609,
+   "goldstein_medio": -0.783,
+   "tom_medio": -3.266
+  },
+  "russia-otan": {
+   "eventos": 546,
+   "ameacas_13": 24,
+   "postura_15": 7,
+   "forca_18_20": 49,
+   "artigos": 1809,
+   "goldstein_medio": -1.282,
+   "tom_medio": -3.243
+  },
+  "china-taiwan": {
+   "eventos": 89,
+   "ameacas_13": 2,
+   "postura_15": 0,
+   "forca_18_20": 5,
+   "artigos": 326,
+   "goldstein_medio": -0.589,
+   "tom_medio": 0.467
+  },
+  "_arquivos": 96
+ },
+ "2026-10-02": {
+  "_total_eventos": 109627,
+  "ira-israel": {
+   "eventos": 626,
+   "ameacas_13": 43,
+   "postura_15": 4,
+   "forca_18_20": 79,
+   "artigos": 2138,
+   "goldstein_medio": -0.673,
+   "tom_medio": -3.628
+  },
+  "russia-otan": {
+   "eventos": 386,
+   "ameacas_13": 27,
+   "postura_15": 3,
+   "forca_18_20": 25,
+   "artigos": 1220,
+   "goldstein_medio": -0.056,
+   "tom_medio": -2.47
+  },
+  "china-taiwan": {
+   "eventos": 71,
+   "ameacas_13": 11,
+   "postura_15": 1,
+   "forca_18_20": 3,
+   "artigos": 234,
+   "goldstein_medio": 0.375,
+   "tom_medio": -0.928
+  },
+  "_arquivos": 96
+ },
+ "2026-10-03": {
+  "_total_eventos": 69266,
+  "ira-israel": {
+   "eventos": 425,
+   "ameacas_13": 6,
+   "postura_15": 5,
+   "forca_18_20": 59,
+   "artigos": 1323,
+   "goldstein_medio": -0.164,
+   "tom_medio": -3.86
+  },
+  "russia-otan": {
+   "eventos": 223,
+   "ameacas_13": 17,
+   "postura_15": 4,
+   "forca_18_20": 14,
+   "artigos": 770,
+   "goldstein_medio": 0.287,
+   "tom_medio": -2.533
+  },
+  "china-taiwan": {
+   "eventos": 36,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 155,
+   "goldstein_medio": 0.564,
+   "tom_medio": -2.673
+  },
+  "_arquivos": 96
+ },
+ "2026-10-04": {
+  "_total_eventos": 60685,
+  "ira-israel": {
+   "eventos": 460,
+   "ameacas_13": 16,
+   "postura_15": 0,
+   "forca_18_20": 66,
+   "artigos": 1435,
+   "goldstein_medio": -0.693,
+   "tom_medio": -3.198
+  },
+  "russia-otan": {
+   "eventos": 335,
+   "ameacas_13": 9,
+   "postura_15": 0,
+   "forca_18_20": 28,
+   "artigos": 971,
+   "goldstein_medio": 0.499,
+   "tom_medio": -2.893
+  },
+  "china-taiwan": {
+   "eventos": 32,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 105,
+   "goldstein_medio": 2.228,
+   "tom_medio": -0.273
+  },
+  "_arquivos": 96
+ },
+ "2026-10-05": {
+  "_total_eventos": 105481,
+  "ira-israel": {
+   "eventos": 422,
+   "ameacas_13": 33,
+   "postura_15": 5,
+   "forca_18_20": 53,
+   "artigos": 1408,
+   "goldstein_medio": -0.545,
+   "tom_medio": -3.948
+  },
+  "russia-otan": {
+   "eventos": 563,
+   "ameacas_13": 45,
+   "postura_15": 8,
+   "forca_18_20": 25,
+   "artigos": 1916,
+   "goldstein_medio": -0.554,
+   "tom_medio": -4.867
+  },
+  "china-taiwan": {
+   "eventos": 223,
+   "ameacas_13": 12,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 762,
+   "goldstein_medio": -0.489,
+   "tom_medio": -3.583
+  },
+  "_arquivos": 96
+ },
+ "2026-10-06": {
+  "_total_eventos": 117328,
+  "ira-israel": {
+   "eventos": 728,
+   "ameacas_13": 31,
+   "postura_15": 0,
+   "forca_18_20": 72,
+   "artigos": 2057,
+   "goldstein_medio": -0.269,
+   "tom_medio": -3.998
+  },
+  "russia-otan": {
+   "eventos": 746,
+   "ameacas_13": 49,
+   "postura_15": 6,
+   "forca_18_20": 35,
+   "artigos": 2714,
+   "goldstein_medio": -0.463,
+   "tom_medio": -4.569
+  },
+  "china-taiwan": {
+   "eventos": 121,
+   "ameacas_13": 6,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 392,
+   "goldstein_medio": -0.95,
+   "tom_medio": -3.964
+  },
+  "_arquivos": 96
+ },
+ "2026-10-07": {
+  "_total_eventos": 117007,
+  "ira-israel": {
+   "eventos": 710,
+   "ameacas_13": 34,
+   "postura_15": 0,
+   "forca_18_20": 85,
+   "artigos": 2255,
+   "goldstein_medio": -0.308,
+   "tom_medio": -3.425
+  },
+  "russia-otan": {
+   "eventos": 769,
+   "ameacas_13": 29,
+   "postura_15": 5,
+   "forca_18_20": 42,
+   "artigos": 2798,
+   "goldstein_medio": 0.395,
+   "tom_medio": -3.946
+  },
+  "china-taiwan": {
+   "eventos": 79,
+   "ameacas_13": 5,
+   "postura_15": 1,
+   "forca_18_20": 4,
+   "artigos": 265,
+   "goldstein_medio": -0.051,
+   "tom_medio": -2.805
+  },
+  "_arquivos": 96
+ },
+ "2026-10-08": {
+  "_total_eventos": 119954,
+  "ira-israel": {
+   "eventos": 884,
+   "ameacas_13": 37,
+   "postura_15": 0,
+   "forca_18_20": 132,
+   "artigos": 2733,
+   "goldstein_medio": -0.232,
+   "tom_medio": -3.078
+  },
+  "russia-otan": {
+   "eventos": 600,
+   "ameacas_13": 28,
+   "postura_15": 6,
+   "forca_18_20": 23,
+   "artigos": 2309,
+   "goldstein_medio": 0.591,
+   "tom_medio": -3.502
+  },
+  "china-taiwan": {
+   "eventos": 46,
+   "ameacas_13": 3,
+   "postura_15": 1,
+   "forca_18_20": 0,
+   "artigos": 186,
+   "goldstein_medio": -0.009,
+   "tom_medio": -1.05
+  },
+  "_arquivos": 96
+ },
+ "2026-10-09": {
+  "_total_eventos": 116062,
+  "ira-israel": {
+   "eventos": 826,
+   "ameacas_13": 51,
+   "postura_15": 4,
+   "forca_18_20": 120,
+   "artigos": 2453,
+   "goldstein_medio": -0.992,
+   "tom_medio": -4.067
+  },
+  "russia-otan": {
+   "eventos": 625,
+   "ameacas_13": 19,
+   "postura_15": 7,
+   "forca_18_20": 24,
+   "artigos": 2074,
+   "goldstein_medio": 0.458,
+   "tom_medio": -2.96
+  },
+  "china-taiwan": {
+   "eventos": 54,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 243,
+   "goldstein_medio": -0.237,
+   "tom_medio": 0.025
+  },
+  "_arquivos": 96
+ },
+ "2026-10-10": {
+  "_total_eventos": 74996,
+  "ira-israel": {
+   "eventos": 404,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 54,
+   "artigos": 1089,
+   "goldstein_medio": 0.133,
+   "tom_medio": -3.008
+  },
+  "russia-otan": {
+   "eventos": 585,
+   "ameacas_13": 21,
+   "postura_15": 0,
+   "forca_18_20": 41,
+   "artigos": 1729,
+   "goldstein_medio": 1.002,
+   "tom_medio": -2.999
+  },
+  "china-taiwan": {
+   "eventos": 145,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 490,
+   "goldstein_medio": 0.314,
+   "tom_medio": -1.815
+  },
+  "_arquivos": 96
+ },
+ "2026-10-11": {
+  "_total_eventos": 67012,
+  "ira-israel": {
+   "eventos": 331,
+   "ameacas_13": 20,
+   "postura_15": 5,
+   "forca_18_20": 62,
+   "artigos": 1267,
+   "goldstein_medio": -1.527,
+   "tom_medio": -4.268
+  },
+  "russia-otan": {
+   "eventos": 729,
+   "ameacas_13": 21,
+   "postura_15": 3,
+   "forca_18_20": 14,
+   "artigos": 2059,
+   "goldstein_medio": 1.29,
+   "tom_medio": -2.962
+  },
+  "china-taiwan": {
+   "eventos": 72,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 376,
+   "goldstein_medio": 1.015,
+   "tom_medio": -2.985
+  },
+  "_arquivos": 96
+ },
+ "2026-10-12": {
+  "_total_eventos": 104014,
+  "ira-israel": {
+   "eventos": 432,
+   "ameacas_13": 25,
+   "postura_15": 0,
+   "forca_18_20": 60,
+   "artigos": 1320,
+   "goldstein_medio": -0.434,
+   "tom_medio": -4.62
+  },
+  "russia-otan": {
+   "eventos": 1284,
+   "ameacas_13": 64,
+   "postura_15": 0,
+   "forca_18_20": 50,
+   "artigos": 4403,
+   "goldstein_medio": 1.362,
+   "tom_medio": -3.103
+  },
+  "china-taiwan": {
+   "eventos": 169,
+   "ameacas_13": 1,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 711,
+   "goldstein_medio": -0.447,
+   "tom_medio": -0.865
+  },
+  "_arquivos": 96
+ },
+ "2026-10-13": {
+  "_total_eventos": 116603,
+  "ira-israel": {
+   "eventos": 385,
+   "ameacas_13": 13,
+   "postura_15": 2,
+   "forca_18_20": 37,
+   "artigos": 1323,
+   "goldstein_medio": 0.415,
+   "tom_medio": -3.524
+  },
+  "russia-otan": {
+   "eventos": 1168,
+   "ameacas_13": 65,
+   "postura_15": 0,
+   "forca_18_20": 58,
+   "artigos": 3768,
+   "goldstein_medio": 0.414,
+   "tom_medio": -3.918
+  },
+  "china-taiwan": {
+   "eventos": 96,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 290,
+   "goldstein_medio": -1.17,
+   "tom_medio": -3.352
+  },
+  "_arquivos": 96
+ },
+ "2026-10-14": {
+  "_total_eventos": 123968,
+  "ira-israel": {
+   "eventos": 550,
+   "ameacas_13": 37,
+   "postura_15": 0,
+   "forca_18_20": 91,
+   "artigos": 1751,
+   "goldstein_medio": -1.2,
+   "tom_medio": -4.487
+  },
+  "russia-otan": {
+   "eventos": 1186,
+   "ameacas_13": 50,
+   "postura_15": 9,
+   "forca_18_20": 90,
+   "artigos": 3866,
+   "goldstein_medio": -0.103,
+   "tom_medio": -3.73
+  },
+  "china-taiwan": {
+   "eventos": 85,
+   "ameacas_13": 4,
+   "postura_15": 1,
+   "forca_18_20": 5,
+   "artigos": 299,
+   "goldstein_medio": -0.434,
+   "tom_medio": -2.511
+  },
+  "_arquivos": 96
+ },
+ "2026-10-15": {
+  "_total_eventos": 123385,
+  "ira-israel": {
+   "eventos": 687,
+   "ameacas_13": 33,
+   "postura_15": 8,
+   "forca_18_20": 134,
+   "artigos": 2272,
+   "goldstein_medio": -1.781,
+   "tom_medio": -4.024
+  },
+  "russia-otan": {
+   "eventos": 929,
+   "ameacas_13": 39,
+   "postura_15": 4,
+   "forca_18_20": 49,
+   "artigos": 2942,
+   "goldstein_medio": 0.503,
+   "tom_medio": -3.209
+  },
+  "china-taiwan": {
+   "eventos": 52,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 146,
+   "goldstein_medio": -0.733,
+   "tom_medio": -0.817
+  },
+  "_arquivos": 96
+ },
+ "2026-10-16": {
+  "_total_eventos": 117540,
+  "ira-israel": {
+   "eventos": 502,
+   "ameacas_13": 36,
+   "postura_15": 6,
+   "forca_18_20": 103,
+   "artigos": 1476,
+   "goldstein_medio": -1.623,
+   "tom_medio": -3.582
+  },
+  "russia-otan": {
+   "eventos": 783,
+   "ameacas_13": 23,
+   "postura_15": 4,
+   "forca_18_20": 28,
+   "artigos": 2375,
+   "goldstein_medio": 1.013,
+   "tom_medio": -3.316
+  },
+  "china-taiwan": {
+   "eventos": 37,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 138,
+   "goldstein_medio": 0.132,
+   "tom_medio": -0.681
+  },
+  "_arquivos": 96
+ },
+ "2026-10-17": {
+  "_total_eventos": 71409,
+  "ira-israel": {
+   "eventos": 376,
+   "ameacas_13": 9,
+   "postura_15": 0,
+   "forca_18_20": 51,
+   "artigos": 1183,
+   "goldstein_medio": 0.373,
+   "tom_medio": -3.622
+  },
+  "russia-otan": {
+   "eventos": 697,
+   "ameacas_13": 13,
+   "postura_15": 2,
+   "forca_18_20": 19,
+   "artigos": 1864,
+   "goldstein_medio": 1.671,
+   "tom_medio": -3.566
+  },
+  "china-taiwan": {
+   "eventos": 55,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 6,
+   "artigos": 271,
+   "goldstein_medio": -2.062,
+   "tom_medio": -1.265
+  },
+  "_arquivos": 96
+ },
+ "2026-10-18": {
+  "_total_eventos": 64476,
+  "ira-israel": {
+   "eventos": 513,
+   "ameacas_13": 26,
+   "postura_15": 0,
+   "forca_18_20": 89,
+   "artigos": 1382,
+   "goldstein_medio": -0.944,
+   "tom_medio": -2.247
+  },
+  "russia-otan": {
+   "eventos": 549,
+   "ameacas_13": 34,
+   "postura_15": 0,
+   "forca_18_20": 29,
+   "artigos": 1484,
+   "goldstein_medio": 1.065,
+   "tom_medio": -4.005
+  },
+  "china-taiwan": {
+   "eventos": 41,
+   "ameacas_13": 6,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 127,
+   "goldstein_medio": 0.393,
+   "tom_medio": 0.152
+  },
+  "_arquivos": 96
+ },
+ "2026-10-19": {
+  "_total_eventos": 112282,
+  "ira-israel": {
+   "eventos": 725,
+   "ameacas_13": 77,
+   "postura_15": 0,
+   "forca_18_20": 78,
+   "artigos": 2088,
+   "goldstein_medio": -0.486,
+   "tom_medio": -2.938
+  },
+  "russia-otan": {
+   "eventos": 924,
+   "ameacas_13": 34,
+   "postura_15": 0,
+   "forca_18_20": 39,
+   "artigos": 2626,
+   "goldstein_medio": 1.35,
+   "tom_medio": -2.649
+  },
+  "china-taiwan": {
+   "eventos": 77,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 263,
+   "goldstein_medio": 0.73,
+   "tom_medio": -2.611
+  },
+  "_arquivos": 96
+ },
+ "2026-10-20": {
+  "_total_eventos": 124228,
+  "ira-israel": {
+   "eventos": 851,
+   "ameacas_13": 35,
+   "postura_15": 7,
+   "forca_18_20": 121,
+   "artigos": 2383,
+   "goldstein_medio": 0.088,
+   "tom_medio": -3.309
+  },
+  "russia-otan": {
+   "eventos": 881,
+   "ameacas_13": 41,
+   "postura_15": 5,
+   "forca_18_20": 41,
+   "artigos": 2625,
+   "goldstein_medio": 1.26,
+   "tom_medio": -2.956
+  },
+  "china-taiwan": {
+   "eventos": 80,
+   "ameacas_13": 10,
+   "postura_15": 1,
+   "forca_18_20": 0,
+   "artigos": 304,
+   "goldstein_medio": -0.121,
+   "tom_medio": -2.756
+  },
+  "_arquivos": 96
+ },
+ "2026-10-21": {
+  "_total_eventos": 127065,
+  "ira-israel": {
+   "eventos": 840,
+   "ameacas_13": 52,
+   "postura_15": 11,
+   "forca_18_20": 115,
+   "artigos": 2346,
+   "goldstein_medio": -0.092,
+   "tom_medio": -3.035
+  },
+  "russia-otan": {
+   "eventos": 2105,
+   "ameacas_13": 39,
+   "postura_15": 3,
+   "forca_18_20": 45,
+   "artigos": 6216,
+   "goldstein_medio": 1.955,
+   "tom_medio": -2.271
+  },
+  "china-taiwan": {
+   "eventos": 59,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 1,
+   "artigos": 264,
+   "goldstein_medio": -0.539,
+   "tom_medio": -4.462
+  },
+  "_arquivos": 96
+ },
+ "2026-10-22": {
+  "_total_eventos": 122065,
+  "ira-israel": {
+   "eventos": 809,
+   "ameacas_13": 84,
+   "postura_15": 29,
+   "forca_18_20": 89,
+   "artigos": 2552,
+   "goldstein_medio": -0.612,
+   "tom_medio": -3.94
+  },
+  "russia-otan": {
+   "eventos": 1480,
+   "ameacas_13": 24,
+   "postura_15": 3,
+   "forca_18_20": 61,
+   "artigos": 4612,
+   "goldstein_medio": 1.527,
+   "tom_medio": -2.897
+  },
+  "china-taiwan": {
+   "eventos": 35,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 1,
+   "artigos": 138,
+   "goldstein_medio": -1.863,
+   "tom_medio": -2.105
+  },
+  "_arquivos": 96
+ },
+ "2026-10-23": {
+  "_total_eventos": 117193,
+  "ira-israel": {
+   "eventos": 578,
+   "ameacas_13": 72,
+   "postura_15": 4,
+   "forca_18_20": 71,
+   "artigos": 1752,
+   "goldstein_medio": -0.657,
+   "tom_medio": -3.627
+  },
+  "russia-otan": {
+   "eventos": 1061,
+   "ameacas_13": 18,
+   "postura_15": 9,
+   "forca_18_20": 25,
+   "artigos": 3039,
+   "goldstein_medio": 1.983,
+   "tom_medio": -2.549
+  },
+  "china-taiwan": {
+   "eventos": 98,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 302,
+   "goldstein_medio": -0.407,
+   "tom_medio": -2.403
+  },
+  "_arquivos": 96
+ },
+ "2026-10-24": {
+  "_total_eventos": 75312,
+  "ira-israel": {
+   "eventos": 663,
+   "ameacas_13": 103,
+   "postura_15": 0,
+   "forca_18_20": 94,
+   "artigos": 2022,
+   "goldstein_medio": -1.493,
+   "tom_medio": -3.824
+  },
+  "russia-otan": {
+   "eventos": 483,
+   "ameacas_13": 26,
+   "postura_15": 4,
+   "forca_18_20": 12,
+   "artigos": 1578,
+   "goldstein_medio": 1.871,
+   "tom_medio": -3.283
+  },
+  "china-taiwan": {
+   "eventos": 67,
+   "ameacas_13": 0,
+   "postura_15": 2,
+   "forca_18_20": 8,
+   "artigos": 235,
+   "goldstein_medio": -0.61,
+   "tom_medio": -4.369
+  },
+  "_arquivos": 96
+ },
+ "2026-10-25": {
+  "_total_eventos": 63591,
+  "ira-israel": {
+   "eventos": 539,
+   "ameacas_13": 56,
+   "postura_15": 0,
+   "forca_18_20": 87,
+   "artigos": 1828,
+   "goldstein_medio": -1.288,
+   "tom_medio": -3.782
+  },
+  "russia-otan": {
+   "eventos": 474,
+   "ameacas_13": 31,
+   "postura_15": 7,
+   "forca_18_20": 16,
+   "artigos": 1411,
+   "goldstein_medio": 1.469,
+   "tom_medio": -3.108
+  },
+  "china-taiwan": {
+   "eventos": 26,
+   "ameacas_13": 0,
+   "postura_15": 1,
+   "forca_18_20": 0,
+   "artigos": 103,
+   "goldstein_medio": 2.615,
+   "tom_medio": -3.004
+  },
+  "_arquivos": 96
+ },
+ "2026-10-26": {
+  "_total_eventos": 108055,
+  "ira-israel": {
+   "eventos": 1010,
+   "ameacas_13": 160,
+   "postura_15": 2,
+   "forca_18_20": 132,
+   "artigos": 2885,
+   "goldstein_medio": -1.374,
+   "tom_medio": -3.51
+  },
+  "russia-otan": {
+   "eventos": 463,
+   "ameacas_13": 11,
+   "postura_15": 0,
+   "forca_18_20": 19,
+   "artigos": 1285,
+   "goldstein_medio": 1.557,
+   "tom_medio": -1.927
+  },
+  "china-taiwan": {
+   "eventos": 96,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 3,
+   "artigos": 377,
+   "goldstein_medio": 0.144,
+   "tom_medio": 0.322
+  },
+  "_arquivos": 96
+ },
+ "2026-10-27": {
+  "_total_eventos": 119106,
+  "ira-israel": {
+   "eventos": 702,
+   "ameacas_13": 88,
+   "postura_15": 5,
+   "forca_18_20": 94,
+   "artigos": 2084,
+   "goldstein_medio": -1.133,
+   "tom_medio": -3.199
+  },
+  "russia-otan": {
+   "eventos": 807,
+   "ameacas_13": 26,
+   "postura_15": 1,
+   "forca_18_20": 14,
+   "artigos": 2406,
+   "goldstein_medio": 1.519,
+   "tom_medio": -2.669
+  },
+  "china-taiwan": {
+   "eventos": 58,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 257,
+   "goldstein_medio": 2.343,
+   "tom_medio": 0.726
+  },
+  "_arquivos": 96
+ },
+ "2026-10-28": {
+  "_total_eventos": 123196,
+  "ira-israel": {
+   "eventos": 752,
+   "ameacas_13": 104,
+   "postura_15": 6,
+   "forca_18_20": 77,
+   "artigos": 2327,
+   "goldstein_medio": -1.082,
+   "tom_medio": -3.072
+  },
+  "russia-otan": {
+   "eventos": 684,
+   "ameacas_13": 39,
+   "postura_15": 4,
+   "forca_18_20": 30,
+   "artigos": 1966,
+   "goldstein_medio": 0.837,
+   "tom_medio": -2.542
+  },
+  "china-taiwan": {
+   "eventos": 52,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 180,
+   "goldstein_medio": 2.365,
+   "tom_medio": -1.219
+  },
+  "_arquivos": 96
+ },
+ "2026-10-29": {
+  "_total_eventos": 118962,
+  "ira-israel": {
+   "eventos": 675,
+   "ameacas_13": 56,
+   "postura_15": 0,
+   "forca_18_20": 73,
+   "artigos": 2282,
+   "goldstein_medio": -0.478,
+   "tom_medio": -3.013
+  },
+  "russia-otan": {
+   "eventos": 701,
+   "ameacas_13": 10,
+   "postura_15": 4,
+   "forca_18_20": 6,
+   "artigos": 1933,
+   "goldstein_medio": 1.83,
+   "tom_medio": -2.51
+  },
+  "china-taiwan": {
+   "eventos": 95,
+   "ameacas_13": 12,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 334,
+   "goldstein_medio": -0.515,
+   "tom_medio": -0.943
+  },
+  "_arquivos": 96
+ },
+ "2026-10-30": {
+  "_total_eventos": 114106,
+  "ira-israel": {
+   "eventos": 586,
+   "ameacas_13": 55,
+   "postura_15": 1,
+   "forca_18_20": 60,
+   "artigos": 1954,
+   "goldstein_medio": -0.75,
+   "tom_medio": -3.074
+  },
+  "russia-otan": {
+   "eventos": 886,
+   "ameacas_13": 15,
+   "postura_15": 4,
+   "forca_18_20": 18,
+   "artigos": 2797,
+   "goldstein_medio": 1.715,
+   "tom_medio": -3.153
+  },
+  "china-taiwan": {
+   "eventos": 19,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 83,
+   "goldstein_medio": -0.347,
+   "tom_medio": -0.668
+  },
+  "_arquivos": 96
+ },
+ "2026-10-31": {
+  "_total_eventos": 73394,
+  "ira-israel": {
+   "eventos": 639,
+   "ameacas_13": 68,
+   "postura_15": 0,
+   "forca_18_20": 69,
+   "artigos": 1784,
+   "goldstein_medio": -0.378,
+   "tom_medio": -2.939
+  },
+  "russia-otan": {
+   "eventos": 657,
+   "ameacas_13": 16,
+   "postura_15": 0,
+   "forca_18_20": 13,
+   "artigos": 2196,
+   "goldstein_medio": 1.326,
+   "tom_medio": -2.65
+  },
+  "china-taiwan": {
+   "eventos": 18,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 70,
+   "goldstein_medio": 1.211,
+   "tom_medio": -1.601
+  },
+  "_arquivos": 96
+ },
+ "2026-11-01": {
+  "_total_eventos": 63401,
+  "ira-israel": {
+   "eventos": 785,
+   "ameacas_13": 87,
+   "postura_15": 7,
+   "forca_18_20": 103,
+   "artigos": 2212,
+   "goldstein_medio": -0.391,
+   "tom_medio": -2.748
+  },
+  "russia-otan": {
+   "eventos": 404,
+   "ameacas_13": 20,
+   "postura_15": 3,
+   "forca_18_20": 21,
+   "artigos": 1373,
+   "goldstein_medio": 1.122,
+   "tom_medio": -3.141
+  },
+  "china-taiwan": {
+   "eventos": 52,
+   "ameacas_13": 2,
+   "postura_15": 1,
+   "forca_18_20": 0,
+   "artigos": 229,
+   "goldstein_medio": -0.615,
+   "tom_medio": -3.159
+  },
+  "_arquivos": 96
+ },
+ "2026-11-02": {
+  "_total_eventos": 103574,
+  "ira-israel": {
+   "eventos": 1119,
+   "ameacas_13": 129,
+   "postura_15": 7,
+   "forca_18_20": 103,
+   "artigos": 3097,
+   "goldstein_medio": -0.639,
+   "tom_medio": -2.611
+  },
+  "russia-otan": {
+   "eventos": 464,
+   "ameacas_13": 31,
+   "postura_15": 7,
+   "forca_18_20": 45,
+   "artigos": 1577,
+   "goldstein_medio": -0.296,
+   "tom_medio": -2.654
+  },
+  "china-taiwan": {
+   "eventos": 56,
+   "ameacas_13": 1,
+   "postura_15": 1,
+   "forca_18_20": 0,
+   "artigos": 217,
+   "goldstein_medio": 0.33,
+   "tom_medio": -3.074
+  },
+  "_arquivos": 96
+ },
+ "2026-11-03": {
+  "_total_eventos": 119006,
+  "ira-israel": {
+   "eventos": 1275,
+   "ameacas_13": 121,
+   "postura_15": 8,
+   "forca_18_20": 204,
+   "artigos": 3964,
+   "goldstein_medio": -1.392,
+   "tom_medio": -3.104
+  },
+  "russia-otan": {
+   "eventos": 1098,
+   "ameacas_13": 63,
+   "postura_15": 11,
+   "forca_18_20": 38,
+   "artigos": 3394,
+   "goldstein_medio": 1.277,
+   "tom_medio": -2.729
+  },
+  "china-taiwan": {
+   "eventos": 57,
+   "ameacas_13": 3,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 186,
+   "goldstein_medio": -0.582,
+   "tom_medio": -1.484
+  },
+  "_arquivos": 96
+ },
+ "2026-11-04": {
+  "_total_eventos": 125229,
+  "ira-israel": {
+   "eventos": 1381,
+   "ameacas_13": 84,
+   "postura_15": 4,
+   "forca_18_20": 141,
+   "artigos": 3921,
+   "goldstein_medio": -0.312,
+   "tom_medio": -3.104
+  },
+  "russia-otan": {
+   "eventos": 764,
+   "ameacas_13": 39,
+   "postura_15": 12,
+   "forca_18_20": 30,
+   "artigos": 2292,
+   "goldstein_medio": 1.19,
+   "tom_medio": -2.605
+  },
+  "china-taiwan": {
+   "eventos": 83,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 324,
+   "goldstein_medio": 0.865,
+   "tom_medio": -1.821
+  },
+  "_arquivos": 96
+ },
+ "2026-11-05": {
+  "_total_eventos": 117148,
+  "ira-israel": {
+   "eventos": 1014,
+   "ameacas_13": 46,
+   "postura_15": 2,
+   "forca_18_20": 99,
+   "artigos": 2981,
+   "goldstein_medio": 0.029,
+   "tom_medio": -3.558
+  },
+  "russia-otan": {
+   "eventos": 730,
+   "ameacas_13": 31,
+   "postura_15": 0,
+   "forca_18_20": 45,
+   "artigos": 2296,
+   "goldstein_medio": 0.681,
+   "tom_medio": -1.991
+  },
+  "china-taiwan": {
+   "eventos": 59,
+   "ameacas_13": 1,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 175,
+   "goldstein_medio": 0.134,
+   "tom_medio": -4.497
+  },
+  "_arquivos": 96
+ },
+ "2026-11-06": {
+  "_total_eventos": 113498,
+  "ira-israel": {
+   "eventos": 929,
+   "ameacas_13": 45,
+   "postura_15": 4,
+   "forca_18_20": 89,
+   "artigos": 2541,
+   "goldstein_medio": 0.38,
+   "tom_medio": -3.586
+  },
+  "russia-otan": {
+   "eventos": 780,
+   "ameacas_13": 29,
+   "postura_15": 0,
+   "forca_18_20": 25,
+   "artigos": 2413,
+   "goldstein_medio": 1.668,
+   "tom_medio": -1.78
+  },
+  "china-taiwan": {
+   "eventos": 36,
+   "ameacas_13": 6,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 145,
+   "goldstein_medio": -0.725,
+   "tom_medio": -0.966
+  },
+  "_arquivos": 96
+ },
+ "2026-11-07": {
+  "_total_eventos": 71638,
+  "ira-israel": {
+   "eventos": 750,
+   "ameacas_13": 84,
+   "postura_15": 0,
+   "forca_18_20": 84,
+   "artigos": 2395,
+   "goldstein_medio": -0.397,
+   "tom_medio": -2.631
+  },
+  "russia-otan": {
+   "eventos": 402,
+   "ameacas_13": 15,
+   "postura_15": 6,
+   "forca_18_20": 11,
+   "artigos": 1239,
+   "goldstein_medio": 1.569,
+   "tom_medio": -3.401
+  },
+  "china-taiwan": {
+   "eventos": 32,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 104,
+   "goldstein_medio": 1.194,
+   "tom_medio": -1.392
+  },
+  "_arquivos": 96
+ },
+ "2026-11-08": {
+  "_total_eventos": 57162,
+  "ira-israel": {
+   "eventos": 540,
+   "ameacas_13": 59,
+   "postura_15": 0,
+   "forca_18_20": 54,
+   "artigos": 2223,
+   "goldstein_medio": -0.629,
+   "tom_medio": -4.352
+  },
+  "russia-otan": {
+   "eventos": 300,
+   "ameacas_13": 18,
+   "postura_15": 0,
+   "forca_18_20": 19,
+   "artigos": 925,
+   "goldstein_medio": 0.214,
+   "tom_medio": -2.688
+  },
+  "china-taiwan": {
+   "eventos": 39,
+   "ameacas_13": 1,
+   "postura_15": 0,
+   "forca_18_20": 4,
+   "artigos": 182,
+   "goldstein_medio": -1.61,
+   "tom_medio": -2.199
+  },
+  "_arquivos": 96
+ },
+ "2026-11-09": {
+  "_total_eventos": 102962,
+  "ira-israel": {
+   "eventos": 1016,
+   "ameacas_13": 60,
+   "postura_15": 3,
+   "forca_18_20": 122,
+   "artigos": 3066,
+   "goldstein_medio": -0.419,
+   "tom_medio": -3.851
+  },
+  "russia-otan": {
+   "eventos": 673,
+   "ameacas_13": 20,
+   "postura_15": 0,
+   "forca_18_20": 32,
+   "artigos": 2063,
+   "goldstein_medio": 1.63,
+   "tom_medio": -2.713
+  },
+  "china-taiwan": {
+   "eventos": 69,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 1,
+   "artigos": 213,
+   "goldstein_medio": 0.617,
+   "tom_medio": -2.559
+  },
+  "_arquivos": 96
+ },
+ "2026-11-10": {
+  "_total_eventos": 124504,
+  "ira-israel": {
+   "eventos": 1321,
+   "ameacas_13": 105,
+   "postura_15": 0,
+   "forca_18_20": 120,
+   "artigos": 3833,
+   "goldstein_medio": -0.161,
+   "tom_medio": -4.404
+  },
+  "russia-otan": {
+   "eventos": 1024,
+   "ameacas_13": 13,
+   "postura_15": 2,
+   "forca_18_20": 21,
+   "artigos": 3495,
+   "goldstein_medio": 1.997,
+   "tom_medio": -2.278
+  },
+  "china-taiwan": {
+   "eventos": 114,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 5,
+   "artigos": 315,
+   "goldstein_medio": -0.231,
+   "tom_medio": -2.059
+  },
+  "_arquivos": 96
+ },
+ "2026-11-11": {
+  "_total_eventos": 118737,
+  "ira-israel": {
+   "eventos": 1171,
+   "ameacas_13": 126,
+   "postura_15": 4,
+   "forca_18_20": 152,
+   "artigos": 3396,
+   "goldstein_medio": -1.568,
+   "tom_medio": -4.508
+  },
+  "russia-otan": {
+   "eventos": 1082,
+   "ameacas_13": 35,
+   "postura_15": 9,
+   "forca_18_20": 29,
+   "artigos": 3628,
+   "goldstein_medio": 1.586,
+   "tom_medio": -2.472
+  },
+  "china-taiwan": {
+   "eventos": 136,
+   "ameacas_13": 2,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 379,
+   "goldstein_medio": 1.139,
+   "tom_medio": -1.513
+  },
+  "_arquivos": 96
+ },
+ "2026-11-12": {
+  "_total_eventos": 120768,
+  "ira-israel": {
+   "eventos": 820,
+   "ameacas_13": 43,
+   "postura_15": 14,
+   "forca_18_20": 114,
+   "artigos": 2507,
+   "goldstein_medio": -0.59,
+   "tom_medio": -3.994
+  },
+  "russia-otan": {
+   "eventos": 765,
+   "ameacas_13": 12,
+   "postura_15": 1,
+   "forca_18_20": 26,
+   "artigos": 2847,
+   "goldstein_medio": 1.457,
+   "tom_medio": -1.851
+  },
+  "china-taiwan": {
+   "eventos": 296,
+   "ameacas_13": 5,
+   "postura_15": 2,
+   "forca_18_20": 20,
+   "artigos": 871,
+   "goldstein_medio": 0.089,
+   "tom_medio": -0.271
+  },
+  "_arquivos": 96
+ },
+ "2026-11-13": {
+  "_total_eventos": 111095,
+  "ira-israel": {
+   "eventos": 824,
+   "ameacas_13": 73,
+   "postura_15": 4,
+   "forca_18_20": 108,
+   "artigos": 2704,
+   "goldstein_medio": -0.543,
+   "tom_medio": -3.927
+  },
+  "russia-otan": {
+   "eventos": 705,
+   "ameacas_13": 8,
+   "postura_15": 3,
+   "forca_18_20": 26,
+   "artigos": 2736,
+   "goldstein_medio": 1.387,
+   "tom_medio": -2.102
+  },
+  "china-taiwan": {
+   "eventos": 185,
+   "ameacas_13": 6,
+   "postura_15": 1,
+   "forca_18_20": 12,
+   "artigos": 598,
+   "goldstein_medio": -0.318,
+   "tom_medio": -0.621
+  },
+  "_arquivos": 96
+ },
+ "2026-11-14": {
+  "_total_eventos": 74232,
+  "ira-israel": {
+   "eventos": 554,
+   "ameacas_13": 35,
+   "postura_15": 3,
+   "forca_18_20": 70,
+   "artigos": 1829,
+   "goldstein_medio": -0.598,
+   "tom_medio": -3.681
+  },
+  "russia-otan": {
+   "eventos": 655,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 9,
+   "artigos": 2039,
+   "goldstein_medio": 2.213,
+   "tom_medio": -1.489
+  },
+  "china-taiwan": {
+   "eventos": 52,
+   "ameacas_13": 6,
+   "postura_15": 0,
+   "forca_18_20": 3,
+   "artigos": 180,
+   "goldstein_medio": -0.95,
+   "tom_medio": -2.01
+  },
+  "_arquivos": 96
+ },
+ "2026-11-15": {
+  "_total_eventos": 61540,
+  "ira-israel": {
+   "eventos": 638,
+   "ameacas_13": 54,
+   "postura_15": 3,
+   "forca_18_20": 167,
+   "artigos": 2292,
+   "goldstein_medio": -2.484,
+   "tom_medio": -4.766
+  },
+  "russia-otan": {
+   "eventos": 507,
+   "ameacas_13": 19,
+   "postura_15": 0,
+   "forca_18_20": 11,
+   "artigos": 1650,
+   "goldstein_medio": 0.753,
+   "tom_medio": -3.48
+  },
+  "china-taiwan": {
+   "eventos": 62,
+   "ameacas_13": 4,
+   "postura_15": 2,
+   "forca_18_20": 1,
+   "artigos": 198,
+   "goldstein_medio": 0.548,
+   "tom_medio": -0.614
+  },
+  "_arquivos": 96
+ },
+ "2026-11-16": {
+  "_total_eventos": 107963,
+  "ira-israel": {
+   "eventos": 695,
+   "ameacas_13": 63,
+   "postura_15": 6,
+   "forca_18_20": 132,
+   "artigos": 2451,
+   "goldstein_medio": -1.368,
+   "tom_medio": -3.925
+  },
+  "russia-otan": {
+   "eventos": 953,
+   "ameacas_13": 27,
+   "postura_15": 0,
+   "forca_18_20": 48,
+   "artigos": 3121,
+   "goldstein_medio": 0.909,
+   "tom_medio": -2.838
+  },
+  "china-taiwan": {
+   "eventos": 64,
+   "ameacas_13": 2,
+   "postura_15": 2,
+   "forca_18_20": 1,
+   "artigos": 245,
+   "goldstein_medio": 1.069,
+   "tom_medio": -0.791
+  },
+  "_arquivos": 96
+ },
+ "2026-11-17": {
+  "_total_eventos": 127432,
+  "ira-israel": {
+   "eventos": 891,
+   "ameacas_13": 106,
+   "postura_15": 3,
+   "forca_18_20": 157,
+   "artigos": 3234,
+   "goldstein_medio": -1.559,
+   "tom_medio": -4.407
+  },
+  "russia-otan": {
+   "eventos": 971,
+   "ameacas_13": 26,
+   "postura_15": 0,
+   "forca_18_20": 50,
+   "artigos": 2962,
+   "goldstein_medio": 0.895,
+   "tom_medio": -2.44
+  },
+  "china-taiwan": {
+   "eventos": 137,
+   "ameacas_13": 0,
+   "postura_15": 6,
+   "forca_18_20": 2,
+   "artigos": 501,
+   "goldstein_medio": 0.664,
+   "tom_medio": -0.907
+  },
+  "_arquivos": 96
+ },
+ "2026-11-18": {
+  "_total_eventos": 128905,
+  "ira-israel": {
+   "eventos": 830,
+   "ameacas_13": 69,
+   "postura_15": 6,
+   "forca_18_20": 190,
+   "artigos": 2728,
+   "goldstein_medio": -2.059,
+   "tom_medio": -4.485
+  },
+  "russia-otan": {
+   "eventos": 1056,
+   "ameacas_13": 49,
+   "postura_15": 2,
+   "forca_18_20": 60,
+   "artigos": 3232,
+   "goldstein_medio": 1.119,
+   "tom_medio": -2.204
+  },
+  "china-taiwan": {
+   "eventos": 112,
+   "ameacas_13": 2,
+   "postura_15": 3,
+   "forca_18_20": 0,
+   "artigos": 392,
+   "goldstein_medio": 1.386,
+   "tom_medio": 0.511
+  },
+  "_arquivos": 96
+ },
+ "2026-11-19": {
+  "_total_eventos": 130634,
+  "ira-israel": {
+   "eventos": 847,
+   "ameacas_13": 78,
+   "postura_15": 2,
+   "forca_18_20": 103,
+   "artigos": 2498,
+   "goldstein_medio": -0.784,
+   "tom_medio": -3.942
+  },
+  "russia-otan": {
+   "eventos": 1605,
+   "ameacas_13": 27,
+   "postura_15": 0,
+   "forca_18_20": 58,
+   "artigos": 5295,
+   "goldstein_medio": 2.065,
+   "tom_medio": -1.108
+  },
+  "china-taiwan": {
+   "eventos": 159,
+   "ameacas_13": 3,
+   "postura_15": 3,
+   "forca_18_20": 4,
+   "artigos": 553,
+   "goldstein_medio": -0.032,
+   "tom_medio": -1.338
+  },
+  "_arquivos": 96
+ },
+ "2026-11-20": {
+  "_total_eventos": 119392,
+  "ira-israel": {
+   "eventos": 677,
+   "ameacas_13": 51,
+   "postura_15": 0,
+   "forca_18_20": 121,
+   "artigos": 2166,
+   "goldstein_medio": -1.386,
+   "tom_medio": -3.851
+  },
+  "russia-otan": {
+   "eventos": 1583,
+   "ameacas_13": 45,
+   "postura_15": 19,
+   "forca_18_20": 187,
+   "artigos": 4978,
+   "goldstein_medio": -0.261,
+   "tom_medio": -2.298
+  },
+  "china-taiwan": {
+   "eventos": 112,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 384,
+   "goldstein_medio": 1.312,
+   "tom_medio": -1.828
+  },
+  "_arquivos": 96
+ },
+ "2026-11-21": {
+  "_total_eventos": 73341,
+  "ira-israel": {
+   "eventos": 423,
+   "ameacas_13": 29,
+   "postura_15": 0,
+   "forca_18_20": 83,
+   "artigos": 1330,
+   "goldstein_medio": -1.273,
+   "tom_medio": -3.231
+  },
+  "russia-otan": {
+   "eventos": 1115,
+   "ameacas_13": 30,
+   "postura_15": 17,
+   "forca_18_20": 119,
+   "artigos": 3459,
+   "goldstein_medio": -0.383,
+   "tom_medio": -3.462
+  },
+  "china-taiwan": {
+   "eventos": 71,
+   "ameacas_13": 4,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 314,
+   "goldstein_medio": 1.038,
+   "tom_medio": -0.905
+  },
+  "_arquivos": 96
+ },
+ "2026-11-22": {
+  "_total_eventos": 59805,
+  "ira-israel": {
+   "eventos": 428,
+   "ameacas_13": 21,
+   "postura_15": 2,
+   "forca_18_20": 80,
+   "artigos": 1375,
+   "goldstein_medio": -1.166,
+   "tom_medio": -4.117
+  },
+  "russia-otan": {
+   "eventos": 782,
+   "ameacas_13": 25,
+   "postura_15": 10,
+   "forca_18_20": 116,
+   "artigos": 2526,
+   "goldstein_medio": -0.905,
+   "tom_medio": -3.519
+  },
+  "china-taiwan": {
+   "eventos": 69,
+   "ameacas_13": 8,
+   "postura_15": 2,
+   "forca_18_20": 1,
+   "artigos": 222,
+   "goldstein_medio": -0.325,
+   "tom_medio": -1.393
+  },
+  "_arquivos": 96
+ },
+ "2026-11-23": {
+  "_total_eventos": 101301,
+  "ira-israel": {
+   "eventos": 532,
+   "ameacas_13": 62,
+   "postura_15": 2,
+   "forca_18_20": 63,
+   "artigos": 1620,
+   "goldstein_medio": -1.065,
+   "tom_medio": -4.273
+  },
+  "russia-otan": {
+   "eventos": 1011,
+   "ameacas_13": 30,
+   "postura_15": 5,
+   "forca_18_20": 172,
+   "artigos": 3289,
+   "goldstein_medio": -0.657,
+   "tom_medio": -3.517
+  },
+  "china-taiwan": {
+   "eventos": 76,
+   "ameacas_13": 10,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 306,
+   "goldstein_medio": 0.689,
+   "tom_medio": -1.693
+  },
+  "_arquivos": 96
+ },
+ "2026-11-24": {
+  "_total_eventos": 112458,
+  "ira-israel": {
+   "eventos": 493,
+   "ameacas_13": 28,
+   "postura_15": 0,
+   "forca_18_20": 83,
+   "artigos": 1620,
+   "goldstein_medio": -1.419,
+   "tom_medio": -3.875
+  },
+  "russia-otan": {
+   "eventos": 898,
+   "ameacas_13": 63,
+   "postura_15": 25,
+   "forca_18_20": 118,
+   "artigos": 2942,
+   "goldstein_medio": -1.035,
+   "tom_medio": -3.61
+  },
+  "china-taiwan": {
+   "eventos": 111,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 2,
+   "artigos": 418,
+   "goldstein_medio": 2.083,
+   "tom_medio": -1.953
+  },
+  "_arquivos": 96
+ },
+ "2026-11-25": {
+  "_total_eventos": 116928,
+  "ira-israel": {
+   "eventos": 400,
+   "ameacas_13": 32,
+   "postura_15": 2,
+   "forca_18_20": 65,
+   "artigos": 1385,
+   "goldstein_medio": -1.589,
+   "tom_medio": -4.544
+  },
+  "russia-otan": {
+   "eventos": 816,
+   "ameacas_13": 43,
+   "postura_15": 11,
+   "forca_18_20": 86,
+   "artigos": 2662,
+   "goldstein_medio": -0.443,
+   "tom_medio": -3.324
+  },
+  "china-taiwan": {
+   "eventos": 45,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 5,
+   "artigos": 128,
+   "goldstein_medio": 0.469,
+   "tom_medio": -1.871
+  },
+  "_arquivos": 96
+ },
+ "2026-11-26": {
+  "_total_eventos": 95311,
+  "ira-israel": {
+   "eventos": 300,
+   "ameacas_13": 20,
+   "postura_15": 0,
+   "forca_18_20": 28,
+   "artigos": 879,
+   "goldstein_medio": -1.001,
+   "tom_medio": -4.854
+  },
+  "russia-otan": {
+   "eventos": 787,
+   "ameacas_13": 51,
+   "postura_15": 13,
+   "forca_18_20": 65,
+   "artigos": 2506,
+   "goldstein_medio": -0.351,
+   "tom_medio": -3.461
+  },
+  "china-taiwan": {
+   "eventos": 85,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 4,
+   "artigos": 343,
+   "goldstein_medio": 0.281,
+   "tom_medio": -1.434
+  },
+  "_arquivos": 96
+ },
+ "2026-11-27": {
+  "_total_eventos": 88137,
+  "ira-israel": {
+   "eventos": 435,
+   "ameacas_13": 22,
+   "postura_15": 2,
+   "forca_18_20": 78,
+   "artigos": 1251,
+   "goldstein_medio": -1.498,
+   "tom_medio": -3.4
+  },
+  "russia-otan": {
+   "eventos": 458,
+   "ameacas_13": 23,
+   "postura_15": 4,
+   "forca_18_20": 39,
+   "artigos": 1511,
+   "goldstein_medio": -0.418,
+   "tom_medio": -2.937
+  },
+  "china-taiwan": {
+   "eventos": 106,
+   "ameacas_13": 6,
+   "postura_15": 2,
+   "forca_18_20": 7,
+   "artigos": 495,
+   "goldstein_medio": -0.098,
+   "tom_medio": -1.15
+  },
+  "_arquivos": 96
+ },
+ "2026-11-28": {
+  "_total_eventos": 62526,
+  "ira-israel": {
+   "eventos": 232,
+   "ameacas_13": 8,
+   "postura_15": 0,
+   "forca_18_20": 45,
+   "artigos": 784,
+   "goldstein_medio": -2.034,
+   "tom_medio": -4.983
+  },
+  "russia-otan": {
+   "eventos": 333,
+   "ameacas_13": 9,
+   "postura_15": 9,
+   "forca_18_20": 27,
+   "artigos": 1050,
+   "goldstein_medio": -0.146,
+   "tom_medio": -1.746
+  },
+  "china-taiwan": {
+   "eventos": 130,
+   "ameacas_13": 7,
+   "postura_15": 1,
+   "forca_18_20": 21,
+   "artigos": 426,
+   "goldstein_medio": -1.589,
+   "tom_medio": -0.767
+  },
+  "_arquivos": 96
+ },
+ "2026-11-29": {
+  "_total_eventos": 56566,
+  "ira-israel": {
+   "eventos": 357,
+   "ameacas_13": 5,
+   "postura_15": 0,
+   "forca_18_20": 54,
+   "artigos": 1207,
+   "goldstein_medio": -0.932,
+   "tom_medio": -3.587
+  },
+  "russia-otan": {
+   "eventos": 216,
+   "ameacas_13": 11,
+   "postura_15": 3,
+   "forca_18_20": 16,
+   "artigos": 759,
+   "goldstein_medio": 0.759,
+   "tom_medio": -2.45
+  },
+  "china-taiwan": {
+   "eventos": 142,
+   "ameacas_13": 9,
+   "postura_15": 4,
+   "forca_18_20": 8,
+   "artigos": 615,
+   "goldstein_medio": -0.547,
+   "tom_medio": -1.556
+  },
+  "_arquivos": 96
+ }
+}
