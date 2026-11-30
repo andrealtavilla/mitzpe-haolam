@@ -387,6 +387,10 @@ section.view{gap:24px;animation:aparece .35s ease-out both}
 .hero-x{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;min-height:400px;margin-top:-4px}
 .hero-x canvas#globo{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(620px,56%);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .8s ease}
 .hero-x canvas#globo.ok{opacity:1}
+/* O globo pode sair do bloco de texto, mas é recortado na borda da tela: a camada .globo-clip ocupa a largura exata da janela
+   e .globo-ref reproduz a caixa da abertura, então o tamanho e a posição do globo não mudam. */
+.globo-clip{position:absolute;top:-50%;bottom:-50%;left:calc((var(--hw,100%) - var(--cw,100%))/2);width:var(--cw,100%);overflow:hidden;pointer-events:none}
+.globo-ref{position:absolute;top:25%;height:50%;left:calc((var(--cw,100%) - var(--hw,100%))/2);width:var(--hw,100%)}
 .hero-txt{position:relative;display:flex;flex-direction:column;gap:16px;max-width:620px;padding-block:20px}
 .tag-ico{display:inline-flex;align-items:center;gap:10px;font-size:.9375rem;color:var(--muted);white-space:nowrap}
 .tag-ico svg{width:20px;height:20px;color:var(--muted)}
@@ -397,8 +401,8 @@ section.view{gap:24px;animation:aparece .35s ease-out both}
 .pill:hover{background:var(--accent);color:var(--on-accent)}
 .pill svg{width:18px;height:18px}
 @media (max-width:820px){
-  .hero-x{grid-template-columns:1fr;min-height:0;overflow:hidden;margin-inline:-16px;padding-inline:16px}
-  .hero-x canvas#globo{right:-30%;top:0;transform:none;width:88%;opacity:0}
+  .hero-x{grid-template-columns:1fr;min-height:0}
+  .hero-x canvas#globo{right:-30%;top:-8%;transform:none;width:88%;opacity:0}
   .hero-x canvas#globo.ok{opacity:.55}
   .hero-txt{padding-top:110px;gap:14px}
   .hero-txt p{font-size:1.0625rem}
@@ -732,6 +736,7 @@ var globoAnim=null;
 function drawGlobo(){
   var cv=document.getElementById('globo'); if(!cv||!LATEST) return;
   if(globoAnim){cancelAnimationFrame(globoAnim);globoAnim=null}
+  var hx=cv.closest('.hero-x'); hx.style.setProperty('--cw',document.documentElement.clientWidth+'px'); hx.style.setProperty('--hw',hx.clientWidth+'px');
   var sz=cv.clientWidth; if(!sz) return;
   var dpr=Math.min(2,window.devicePixelRatio||1); cv.width=sz*dpr; cv.height=sz*dpr;
   var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -929,7 +934,7 @@ function panoramaHTML(){
 function viewPainel(){
   var r=resumo(), g=new Date(LATEST.gerado_em), top=r.maior, outras=LATEST.frentes.filter(function(f){return f!==top});
   var h='<section class="view">';
-  h+='<div class="hero-x"><canvas id="globo" aria-hidden="true"></canvas><div class="hero-txt"><span class="tag-ico">'+ICO.cal+'Situação em '+fmtDate(toBRT(g))+' · '+fmtUTC(toBRT(g))+' BRT</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p><a class="pill" href="#'+top.id+'">Ver detalhes de '+top.curto+' '+ICO.seta+'</a></div></div>';
+  h+='<div class="hero-x"><div class="globo-clip" aria-hidden="true"><div class="globo-ref"><canvas id="globo"></canvas></div></div><div class="hero-txt"><span class="tag-ico">'+ICO.cal+'Situação em '+fmtDate(toBRT(g))+' · '+fmtUTC(toBRT(g))+' BRT</span><h2>'+r.frase+'</h2><p>'+r.sub+'</p><a class="pill" href="#'+top.id+'">Ver detalhes de '+top.curto+' '+ICO.seta+'</a></div></div>';
   h+='<div class="dash"><div class="d-map">'+mapaMundoHTML()+'</div><div class="d-top">'+cardHTML(top)+'</div>';
   outras.forEach(function(f,i){h+='<div class="d-mini d-m'+(i+1)+'">'+miniHTML(f)+'</div>'});
   h+='<div class="d-pan">'+panoramaHTML()+'</div></div>';
