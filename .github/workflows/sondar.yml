@@ -1,0 +1,32 @@
+# Testa fontes candidatas e grava o resultado no ramo sondagem.
+name: Sondar fontes candidatas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # só para gravar no ramo sondagem
+
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sondar
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: mkdir -p dados && python -m pipeline.sondar > dados/sondagem.json; cat dados/sondagem.json
+      - name: Gravar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r dados /tmp/dados
+          git checkout --orphan sondagem
+          git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/dados ./dados && git add dados && git commit -qm "Sondagem" && git push -f origin sondagem
