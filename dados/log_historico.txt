@@ -1,0 +1,29 @@
+Mercado brent: 2494 dias
+Mercado ouro: 2493 dias
+Mercado ita: 2490 dias
+Mercado usd_ils: 2577 dias
+Mercado usd_rub: 2578 dias
+Mercado usd_twd: 2578 dias
+FCDO: ok
+UCDP: {'ira-israel': [2018, 2019, 2020, 2021, 2022, 2023, 2024], 'russia-otan': [], 'china-taiwan': [1949, 1950, 1954, 1958]}
+GDELT: 3234 dias já salvos, 21 a baixar
+GDELT: 3236 dias no total; falhas: 19
+    2025-06-20 só 0 de 96 arquivos
+    2025-06-17 só 0 de 96 arquivos
+    2025-06-25 só 0 de 96 arquivos
+    2025-06-21 só 0 de 96 arquivos
+    2025-06-27 só 0 de 96 arquivos
+    2025-06-18 só 0 de 96 arquivos
+    2025-06-23 só 0 de 96 arquivos
+    2025-06-19 só 0 de 96 arquivos
+    2025-06-15 só 0 de 96 arquivos
+    2025-06-26 só 0 de 96 arquivos
+    2025-06-24 só 0 de 96 arquivos
+    2025-06-16 só 0 de 96 arquivos
+    2025-06-22 só 0 de 96 arquivos
+    2025-06-14 só 72 de 96 arquivos
+    2023-03-23 só 37 de 96 arquivos
+    2025-06-29 só 0 de 96 arquivos
+    2025-07-01 só 0 de 96 arquivos
+    2025-06-30 só 0 de 96 arquivos
+    2025-06-28 só 0 de 96 arquivos
