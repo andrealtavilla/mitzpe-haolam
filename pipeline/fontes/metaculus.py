@@ -50,7 +50,21 @@ def buscar_candidatos(registro):
                         "prob_sim": centros[0] if centros else None,
                         "encerra": q.get("scheduled_close_time"),
                     }
-            cand[frente] = list(vistos.values())[:15]
+            lista = list(vistos.values())[:15]
+            # A busca não traz a previsão da comunidade; a página de cada pergunta traz.
+            for item in lista[:6]:
+                try:
+                    det = baixar(f"{URL}{item['id']}/", params={"with_cp": "true"},
+                                 headers={"Authorization": f"Token {token}"}, timeout=30).json()
+                    q = det.get("question") or {}
+                    c = _prob(q)
+                    item["prob_sim"] = c[0] if c else None
+                    if "detalhe" not in AMOSTRA:
+                        AMOSTRA["detalhe"] = json.dumps(q.get("aggregations"))[:1200]
+                        AMOSTRA["cp_reveal_time"] = q.get("cp_reveal_time")
+                except Exception as e:
+                    item["erro"] = str(e)[:100]
+            cand[frente] = lista
         registro.ok("metaculus", f"{sum(len(v) for v in cand.values())} perguntas candidatas")
     except Exception as e:
         registro.falha("metaculus", e)
