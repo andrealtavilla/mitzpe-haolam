@@ -18,20 +18,21 @@ def sig(x):
     return 1 / (1 + np.exp(-x))
 
 
-def ajustar(X, y, offset, l2=10.0, iteracoes=50):
+def ajustar(X, y, offset, l2=10.0, iteracoes=200):
     """Newton-Raphson (IRLS). Devolve (b, w). Valores ausentes viram 0 (= normal)."""
     X = np.nan_to_num(X, nan=0.0)
     n, k = X.shape
     A = np.hstack([np.ones((n, 1)), X])
     beta = np.zeros(k + 1)
     pen = np.full(k + 1, l2)
-    pen[0] = 1.0  # intercepto com penalização leve
+    # o intercepto também é penalizado: ele é comum às 3 frentes e, solto,
+    # tenta corrigir o prior de uma frente às custas das outras
     for _ in range(iteracoes):
         p = sig(offset + A @ beta)
         g = A.T @ (y - p) - pen * beta
         W = p * (1 - p)
         H = (A * W[:, None]).T @ A + np.diag(pen)
-        passo = np.linalg.solve(H, g)
+        passo = np.clip(np.linalg.solve(H, g), -1.0, 1.0)  # passos curtos evitam divergência
         beta += passo
         if np.max(np.abs(passo)) < 1e-8:
             break

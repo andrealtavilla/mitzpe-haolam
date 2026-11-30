@@ -41,17 +41,20 @@ def tabela_calibracao(p, y):
     return linhas
 
 
-def empilhar(tab, filtro, cols, prior_key="prior30"):
+def empilhar(tab, filtro, cols, prior_key="prior30", alvo=30):
     X, y30, y7, off, fr, dt = [], [], [], [], [], []
     for f, t in tab.items():
         m = filtro(t)
         X.append(t["X"][m][:, cols]); y30.append(t["y30"][m]); y7.append(t["y7"][m])
-        off.append(logit(t[prior_key][m])); fr += [f] * int(m.sum())
+        pr = t[prior_key][m]
+        if alvo == 7:
+            pr = 1 - (1 - pr) ** (7 / 30)
+        off.append(logit(pr)); fr += [f] * int(m.sum())
         dt += [d for d, k in zip(t["datas"], m) if k]
     return np.vstack(X), np.concatenate(y30), np.concatenate(y7), np.concatenate(off), np.array(fr), np.array(dt)
 
 
-def walk_forward(tab, cols, l2, prior_key, anos):
+def walk_forward(tab, cols, l2, prior_key, anos, alvo=30):
     """Previsões fora da amostra, ano a ano. Devolve dict de arrays e pesos por ano."""
     oos = {"p": [], "prior": [], "y30": [], "y7": [], "frente": [], "data": []}
     pesos = {}
@@ -59,8 +62,9 @@ def walk_forward(tab, cols, l2, prior_key, anos):
         corte = (date(Y, 1, 1) - timedelta(days=31)).isoformat()
         tr = lambda t: np.array([d <= corte for d in t["datas"]]) & ~t["ativo"] & t["completo"]
         te = lambda t: np.array([d[:4] == str(Y) for d in t["datas"]]) & ~t["ativo"] & t["completo"]
-        Xtr, ytr, _, otr, _, _ = empilhar(tab, tr, cols, prior_key)
-        Xte, yte, y7te, ote, fte, dte = empilhar(tab, te, cols, prior_key)
+        Xtr, ytr30, ytr7, otr, _, _ = empilhar(tab, tr, cols, prior_key, alvo)
+        ytr = ytr7 if alvo == 7 else ytr30
+        Xte, yte, y7te, ote, fte, dte = empilhar(tab, te, cols, prior_key, alvo)
         if len(yte) == 0:
             continue
         if cols:
@@ -69,6 +73,9 @@ def walk_forward(tab, cols, l2, prior_key, anos):
         else:
             b, w = 0.0, np.zeros(0)
             p = 1 / (1 + np.exp(-ote))
+        if alvo == 7:   # volta para 30 dias pela taxa constante
+            p = 1 - (1 - p) ** (30 / 7)
+            ote = logit(1 - (1 - 1 / (1 + np.exp(-ote))) ** (30 / 7))
         pesos[Y] = {"positivos_treino": int(ytr.sum()), "intercepto": float(b), **{NOMES[c]: float(v) for c, v in zip(cols, w)}}
         oos["p"] += list(p); oos["prior"] += list(1 / (1 + np.exp(-ote)))
         oos["y30"] += list(yte); oos["y7"] += list(y7te); oos["frente"] += list(fte); oos["data"] += list(dte)
@@ -125,17 +132,20 @@ def main():
     tabela, guardado = [], {}
     for pn in priors:
         for cn, cols in conjuntos.items():
-            for l2 in ([None] if not cols else [3.0, 10.0, 30.0]):
-                o, pesos = walk_forward(tab, cols, l2 or 0, "prior_" + pn, anos)
+            for alvo in (30, 7):
+             for l2 in ([None] if not cols else [30.0, 100.0, 300.0, 1000.0]):
+                if not cols and alvo == 7:
+                    continue
+                o, pesos = walk_forward(tab, cols, l2 or 0, "prior_" + pn, anos, alvo)
                 m = metricas(o)
-                chave = f"{pn} | {cn}" + (f" | l2={l2:g}" if l2 else "")
-                tabela.append({"config": chave, "prior": pn, "sinais": cn, "l2": l2, **m})
-                guardado[chave] = (o, pesos, pn, cols, l2)
+                chave = f"{pn} | {cn}" + (f" | l2={l2:g} | alvo {alvo}d" if l2 else "")
+                tabela.append({"config": chave, "prior": pn, "sinais": cn, "l2": l2, "alvo": alvo, **m})
+                guardado[chave] = (o, pesos, pn, cols, l2, alvo)
                 print(f"{chave:58s} Brier30 {m['brier_30d']:.5f}  LL30 {m['logloss_30d']:.4f}  LL7 {m['logloss_7d']:.4f}", flush=True)
     tabela.sort(key=lambda r: r["logloss_30d"])
     melhor = tabela[0]["config"]
     melhor_base = min((r for r in tabela if r["sinais"] == "so_taxa_base"), key=lambda r: r["logloss_30d"])["config"]
-    o, pesos, pn, cols, l2 = guardado[melhor]
+    o, pesos, pn, cols, l2, alvo = guardado[melhor]
     ob = guardado[melhor_base][0]
     fr = o["frente"]
 
@@ -171,9 +181,10 @@ def main():
 
     # Modelo final com a melhor configuração, treinado com tudo que tem rótulo
     if cols:
-        Xall, yall, _, oall, _, _ = empilhar(tab, lambda t: ~t["ativo"] & t["completo"], cols, "prior_" + pn)
+        Xall, y30a, y7a, oall, _, _ = empilhar(tab, lambda t: ~t["ativo"] & t["completo"], cols, "prior_" + pn, alvo)
+        yall = y7a if alvo == 7 else y30a
         b, w = ajustar(Xall, yall, oall, l2=l2)
-        res["modelo_final"] = {"prior": pn, "prior_config": list(priors[pn]), "intercepto": float(b),
+        res["modelo_final"] = {"prior": pn, "alvo_dias": alvo, "prior_config": list(priors[pn]), "intercepto": float(b),
                                "pesos": {NOMES[c]: float(v) for c, v in zip(cols, w)}, "l2": l2, "positivos": int(yall.sum())}
     else:
         res["modelo_final"] = {"prior": pn, "prior_config": list(priors[pn]), "intercepto": 0.0, "pesos": {}, "l2": None}
