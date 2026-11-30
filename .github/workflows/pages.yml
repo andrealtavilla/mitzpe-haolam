@@ -1,4 +1,6 @@
 # Publica a pasta site/ no GitHub Pages a cada push na main.
+# Também é chamado pela atualização automática (pushes feitos pelo próprio
+# Actions não disparam outros workflows).
 name: Publicar site
 
 on:
@@ -6,6 +8,7 @@ on:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+  workflow_call:
 
 # Permissões mínimas: ler o código e publicar no Pages
 permissions:
@@ -25,6 +28,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # sempre a versão mais nova, inclusive a recém-gravada pela atualização
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

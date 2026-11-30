@@ -1,0 +1,132 @@
+# Fase 4: atualização automática do site a cada 6 horas.
+# 1. coleta os dados  2. calcula as previsões  3. grava site/data na main
+# 4. publica o site   5. abre uma issue se algo falhar e fecha quando normalizar
+name: Atualizar previsões
+
+on:
+  schedule:
+    - cron: "23 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write   # gravar site/data na main e o estado no ramo "estado"
+    outputs:
+      publicou: ${{ steps.publicar.outputs.publicou }}
+      codigo: ${{ steps.publicar.outputs.codigo }}
+      resumo: ${{ steps.publicar.outputs.resumo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Testes
+        run: python -m pytest -q
+      - name: Recuperar o estado da coleta anterior
+        run: |
+          mkdir -p dados
+          for ramo in estado coleta-teste; do
+            if git fetch -q origin "$ramo" --depth=1 2>/dev/null; then
+              for arq in gdelt_diario_v3.json historico_espaco_aereo.json; do
+                [ -f "dados/$arq" ] || git show "origin/$ramo:dados/$arq" > "dados/$arq" 2>/dev/null || rm -f "dados/$arq"
+              done
+            fi
+          done
+          ls -la dados
+      - name: Coletar
+        run: python -m pipeline.coletar --dias 100 | tee dados/log.txt
+      - name: Calcular e publicar previsões
+        id: publicar
+        run: |
+          set +e
+          python -m pipeline.publicar --dados dados --site site > publicar.log 2>&1
+          codigo=$?
+          set -e
+          cat publicar.log
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          if [ "$codigo" = 0 ] || [ "$codigo" = 3 ]; then echo "publicou=true" >> "$GITHUB_OUTPUT"; else echo "publicou=false" >> "$GITHUB_OUTPUT"; fi
+          { echo "resumo<<FIM"; tail -n 20 publicar.log; grep -E "FALHA" dados/log.txt || true; echo "FIM"; } >> "$GITHUB_OUTPUT"
+      - name: Guardar o estado da coleta no ramo "estado"
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/estado && mkdir -p /tmp/estado/dados
+          cp dados/gdelt_diario_v3.json dados/historico_espaco_aereo.json dados/coleta.json dados/log.txt /tmp/estado/dados/ 2>/dev/null || true
+          cd /tmp/estado
+          git init -q -b estado
+          git add dados
+          git commit -qm "Estado da coleta $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" estado
+      - name: Gravar previsões na main
+        if: steps.publicar.outputs.publicou == 'true'
+        run: |
+          git add site/data site/index.html
+          git commit -qm "Atualização automática $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
+  publicar-site:
+    needs: atualizar
+    if: needs.atualizar.outputs.publicou == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+
+  alerta:
+    needs: [atualizar, publicar-site]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir ou fechar a issue de falha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RESULTADO: ${{ needs.atualizar.result }}
+          SITE: ${{ needs.publicar-site.result }}
+          CODIGO: ${{ needs.atualizar.outputs.codigo }}
+          RESUMO: ${{ needs.atualizar.outputs.resumo }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITULO="Falha na atualização automática"
+          aberta=$(gh api "repos/$REPO/issues?state=open&labels=falha-automatica&per_page=1" --jq '.[0].number // empty')
+          problema=""
+          [ "$RESULTADO" != "success" ] && problema="O passo de coleta e cálculo terminou com status $RESULTADO."
+          [ "$CODIGO" = "2" ] && problema="A previsão não foi publicada: faltou dado essencial. O site segue mostrando a última versão válida."
+          [ "$CODIGO" = "3" ] && problema="A previsão foi publicada, mas alguma fonte falhou e ficou de fora desta rodada."
+          [ "$SITE" = "failure" ] && problema="$problema A publicação do site falhou."
+          if [ -n "$problema" ]; then
+            corpo=$(printf '%s\n\nRodada: %s\n\n```\n%s\n```\n\nEsta issue fecha sozinha quando uma rodada terminar sem falhas.' "$problema" "$RUN" "$RESUMO")
+            if [ -n "$aberta" ]; then
+              gh api "repos/$REPO/issues/$aberta/comments" -f body="$corpo" > /dev/null
+            else
+              gh api "repos/$REPO/labels" -f name=falha-automatica -f color=B60205 > /dev/null 2>&1 || true
+              gh api "repos/$REPO/issues" -f title="$TITULO" -f body="$corpo" -f "labels[]=falha-automatica" > /dev/null
+            fi
+            echo "$problema"
+          elif [ -n "$aberta" ]; then
+            gh api "repos/$REPO/issues/$aberta/comments" -f body="Rodada sem falhas: $RUN. Fechando." > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/$aberta" -f state=closed > /dev/null
+            echo "Issue $aberta fechada"
+          fi
