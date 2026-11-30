@@ -69,6 +69,8 @@ jobs:
           cp dados/gdelt_diario_v3.json dados/historico_espaco_aereo.json dados/coleta.json dados/log.txt /tmp/estado/dados/ 2>/dev/null || true
           cd /tmp/estado
           git init -q -b estado
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados
           git commit -qm "Estado da coleta $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" estado
