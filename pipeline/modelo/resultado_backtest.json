@@ -4,8 +4,8 @@
   "2020-01-01",
   "2026-10-30"
  ],
- "dias_avaliados": 7367,
- "dias_positivos_30d": 147,
+ "dias_avaliados": 7357,
+ "dias_positivos_30d": 150,
  "ranking": [
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=30 | alvo 30d",
@@ -13,10 +13,10 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018267568006492683,
-   "logloss_30d": 0.07347056657552867,
-   "brier_7d": 0.004922697640803588,
-   "logloss_7d": 0.02640882591354919
+   "brier_30d": 0.01825798290869912,
+   "logloss_30d": 0.07305290176928812,
+   "brier_7d": 0.005329752603960185,
+   "logloss_7d": 0.02811696902176163
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=30 | alvo 30d",
@@ -24,10 +24,10 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018271227080870967,
-   "logloss_30d": 0.07352139390333148,
-   "brier_7d": 0.004923170058991075,
-   "logloss_7d": 0.02642383103738486
+   "brier_30d": 0.018258550338742307,
+   "logloss_30d": 0.07309502395919738,
+   "brier_7d": 0.005330188836556245,
+   "logloss_7d": 0.028127940773258725
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=100 | alvo 30d",
@@ -35,10 +35,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018199881100164378,
-   "logloss_30d": 0.07364417025778476,
-   "brier_7d": 0.004927913317034326,
-   "logloss_7d": 0.02673730507460506
+   "brier_30d": 0.01840607340119529,
+   "logloss_30d": 0.07386858073607369,
+   "brier_7d": 0.005334350639244241,
+   "logloss_7d": 0.02851496117916048
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=100 | alvo 30d",
@@ -46,21 +46,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018208688276443764,
-   "logloss_30d": 0.07367309625316312,
-   "brier_7d": 0.004928510406628878,
-   "logloss_7d": 0.0267431420038277
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=100 | alvo 30d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.01826729010672686,
-   "logloss_30d": 0.07444140530710185,
-   "brier_7d": 0.004915010317610612,
-   "logloss_7d": 0.026493797535549812
+   "brier_30d": 0.018410492363482783,
+   "logloss_30d": 0.07387844779745797,
+   "brier_7d": 0.005335117395161813,
+   "logloss_7d": 0.028525404361748066
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=100 | alvo 30d",
@@ -68,10 +57,21 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018276061832592748,
-   "logloss_30d": 0.07446039794632964,
-   "brier_7d": 0.0049157350172885925,
-   "logloss_7d": 0.02649935542479012
+   "brier_30d": 0.018465459231848766,
+   "logloss_30d": 0.07459054200212316,
+   "brier_7d": 0.00532843405955106,
+   "logloss_7d": 0.028489116498141946
+  },
+  {
+   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=100 | alvo 30d",
+   "prior": "ucdp_meia_vida_5anos",
+   "sinais": "noticias+mercados",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.018460289688749628,
+   "logloss_30d": 0.07459140540026728,
+   "brier_7d": 0.005327566079106068,
+   "logloss_7d": 0.02847970713744309
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=30 | alvo 30d",
@@ -79,10 +79,10 @@
    "sinais": "noticias+mercados",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018415666182423653,
-   "logloss_30d": 0.07526702270141597,
-   "brier_7d": 0.004905018562748125,
-   "logloss_7d": 0.02615627379544589
+   "brier_30d": 0.01840794432258211,
+   "logloss_30d": 0.07472907222459753,
+   "brier_7d": 0.005324686279685649,
+   "logloss_7d": 0.028220160735377035
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=30 | alvo 30d",
@@ -90,54 +90,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018422182220897542,
-   "logloss_30d": 0.07534011861598212,
-   "brier_7d": 0.004905705413894288,
-   "logloss_7d": 0.026166742251677227
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias+avisos",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.01851918977039885,
-   "logloss_30d": 0.07621802229551886,
-   "brier_7d": 0.004948379690344195,
-   "logloss_7d": 0.027429314254496254
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018519677480011786,
-   "logloss_30d": 0.0762396634320792,
-   "brier_7d": 0.004948455118388732,
-   "logloss_7d": 0.027436174723741647
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.01854439312323455,
-   "logloss_30d": 0.07645835630472997,
-   "brier_7d": 0.004944569848997944,
-   "logloss_7d": 0.02729915598222495
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018544833123334045,
-   "logloss_30d": 0.07648253591332761,
-   "brier_7d": 0.0049446531205867335,
-   "logloss_7d": 0.027306181376148132
+   "brier_30d": 0.018410981651499753,
+   "logloss_30d": 0.07479077779278395,
+   "brier_7d": 0.005325401977325954,
+   "logloss_7d": 0.028227974774588313
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias | l2=30 | alvo 30d",
@@ -145,10 +101,10 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.01851849830820858,
-   "logloss_30d": 0.07683609096171637,
-   "brier_7d": 0.004939603945293845,
-   "logloss_7d": 0.027293352458204242
+   "brier_30d": 0.018595988835856916,
+   "logloss_30d": 0.07653717257069172,
+   "brier_7d": 0.005347578199269398,
+   "logloss_7d": 0.029143676915243704
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=30 | alvo 30d",
@@ -156,32 +112,54 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018521821476795933,
-   "logloss_30d": 0.07687763592688354,
-   "brier_7d": 0.004940108905122441,
-   "logloss_7d": 0.02730833328158659
+   "brier_30d": 0.018593790750924034,
+   "logloss_30d": 0.07655824208787884,
+   "brier_7d": 0.005348104227098269,
+   "logloss_7d": 0.029156091001503147
   },
   {
-   "config": "ucdp_meia_vida_10anos | noticias | l2=100 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.018571075736867212,
-   "logloss_30d": 0.07823464347734568,
-   "brier_7d": 0.0049506910649010725,
-   "logloss_7d": 0.027914278983057844
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=100 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
+   "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_5anos",
    "sinais": "noticias+avisos",
-   "l2": 100.0,
+   "l2": 300.0,
    "alvo": 30,
-   "brier_30d": 0.018579571194920666,
-   "logloss_30d": 0.07824445753754898,
-   "brier_7d": 0.004951206329785152,
-   "logloss_7d": 0.027914612038340857
+   "brier_30d": 0.01884968827001667,
+   "logloss_30d": 0.07698030605569887,
+   "brier_7d": 0.005353800115467852,
+   "logloss_7d": 0.029232853327527876
+  },
+  {
+   "config": "ucdp_meia_vida_5anos | noticias | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_5anos",
+   "sinais": "noticias",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.018853103089932113,
+   "logloss_30d": 0.0770197114362561,
+   "brier_7d": 0.005353800366659276,
+   "logloss_7d": 0.029236716553220767
+  },
+  {
+   "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_5anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.018868324665320613,
+   "logloss_30d": 0.07719117578027414,
+   "brier_7d": 0.005352360888265154,
+   "logloss_7d": 0.02919325382569743
+  },
+  {
+   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_5anos",
+   "sinais": "noticias+mercados",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.018871544598346522,
+   "logloss_30d": 0.0772336082651322,
+   "brier_7d": 0.005352369787897516,
+   "logloss_7d": 0.029197401840066865
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=30 | alvo 30d",
@@ -189,10 +167,10 @@
    "sinais": "noticias+mercados",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018595998089095546,
-   "logloss_30d": 0.07867136874698151,
-   "brier_7d": 0.004921497554598466,
-   "logloss_7d": 0.02701669363135666
+   "brier_30d": 0.018672125903063202,
+   "logloss_30d": 0.07824042642295702,
+   "brier_7d": 0.005338290740374149,
+   "logloss_7d": 0.029232140217061903
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=30 | alvo 30d",
@@ -200,10 +178,32 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018600674885915644,
-   "logloss_30d": 0.078720847050451,
-   "brier_7d": 0.004922111570871346,
-   "logloss_7d": 0.02702673456537807
+   "brier_30d": 0.018671883456270404,
+   "logloss_30d": 0.07826739685261552,
+   "brier_7d": 0.00533894251441621,
+   "logloss_7d": 0.029240386955493438
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=100 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+avisos",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.018853356662713937,
+   "logloss_30d": 0.07866007726600817,
+   "brier_7d": 0.00536011092895449,
+   "logloss_7d": 0.029878864126699975
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias | l2=100 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.018849676382371398,
+   "logloss_30d": 0.07868037061898601,
+   "brier_7d": 0.005359449468431929,
+   "logloss_7d": 0.029871997542227736
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=100 | alvo 30d",
@@ -211,10 +211,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.01861790398093801,
-   "logloss_30d": 0.0790473066568836,
-   "brier_7d": 0.004940247831943804,
-   "logloss_7d": 0.02765330471081865
+   "brier_30d": 0.018878391316017033,
+   "logloss_30d": 0.07937790433837862,
+   "brier_7d": 0.005353180495099398,
+   "logloss_7d": 0.029831667059761417
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=100 | alvo 30d",
@@ -222,10 +222,10 @@
    "sinais": "noticias+mercados",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018609274801727013,
-   "logloss_30d": 0.07905095130557255,
-   "brier_7d": 0.004939577919169768,
-   "logloss_7d": 0.027652711696506842
+   "brier_30d": 0.018873365472087386,
+   "logloss_30d": 0.07941128654876412,
+   "brier_7d": 0.005352397090017635,
+   "logloss_7d": 0.029825715845915625
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=1000 | alvo 30d",
@@ -233,10 +233,10 @@
    "sinais": "noticias+avisos",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.01886769453978029,
-   "logloss_30d": 0.0799143990480229,
-   "brier_7d": 0.0049627708459425764,
-   "logloss_7d": 0.028134043991445215
+   "brier_30d": 0.019217733021489245,
+   "logloss_30d": 0.08080325492916561,
+   "brier_7d": 0.005367405213506233,
+   "logloss_7d": 0.029941737577553713
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=1000 | alvo 30d",
@@ -244,10 +244,10 @@
    "sinais": "noticias",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.018869142501989688,
-   "logloss_30d": 0.07993323124368341,
-   "brier_7d": 0.00496286920917553,
-   "logloss_7d": 0.02813894662260956
+   "brier_30d": 0.019220158867791173,
+   "logloss_30d": 0.0808292067744437,
+   "brier_7d": 0.00536748672830392,
+   "logloss_7d": 0.029945486192968728
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=1000 | alvo 30d",
@@ -255,10 +255,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.018876108244103938,
-   "logloss_30d": 0.07998038714688663,
-   "brier_7d": 0.004962138241069289,
-   "logloss_7d": 0.028090021599171927
+   "brier_30d": 0.019225249104377704,
+   "logloss_30d": 0.08086136563401915,
+   "brier_7d": 0.005367503633336815,
+   "logloss_7d": 0.029927691852716033
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=1000 | alvo 30d",
@@ -266,10 +266,10 @@
    "sinais": "noticias+mercados",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.01887753734920033,
-   "logloss_30d": 0.07999947589245636,
-   "brier_7d": 0.004962238461100168,
-   "logloss_7d": 0.0280949622840412
+   "brier_30d": 0.01922764598946885,
+   "logloss_30d": 0.08088765556923612,
+   "brier_7d": 0.005367586490431763,
+   "logloss_7d": 0.029931477960280475
   },
   {
    "config": "jeffreys_5anos | noticias+avisos | l2=100 | alvo 30d",
@@ -277,10 +277,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018793069167879966,
-   "logloss_30d": 0.0803398852724788,
-   "brier_7d": 0.004959981638710251,
-   "logloss_7d": 0.028003894264991478
+   "brier_30d": 0.01910404448225901,
+   "logloss_30d": 0.08093385513010865,
+   "brier_7d": 0.00536806089949994,
+   "logloss_7d": 0.029972697272030356
   },
   {
    "config": "jeffreys_5anos | noticias | l2=100 | alvo 30d",
@@ -288,10 +288,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018796409115181108,
-   "logloss_30d": 0.08036707397891231,
-   "brier_7d": 0.004960078242911991,
-   "logloss_7d": 0.02800366201769368
+   "brier_30d": 0.01910709226963078,
+   "logloss_30d": 0.0809580221222151,
+   "brier_7d": 0.005368235827306724,
+   "logloss_7d": 0.029978961369466983
   },
   {
    "config": "jeffreys_5anos | noticias+avisos | l2=30 | alvo 30d",
@@ -299,32 +299,10 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.01882428121724219,
-   "logloss_30d": 0.08088944759844212,
-   "brier_7d": 0.00495841881474417,
-   "logloss_7d": 0.028018311481741193
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=100 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.01881263051693142,
-   "logloss_30d": 0.08096555490915912,
-   "brier_7d": 0.0049527373160661615,
-   "logloss_7d": 0.0277800952787915
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados | l2=100 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.01881611062025205,
-   "logloss_30d": 0.080980312696332,
-   "brier_7d": 0.004952917256406638,
-   "logloss_7d": 0.027782451166724616
+   "brier_30d": 0.019038400289605243,
+   "logloss_30d": 0.08096037471833051,
+   "brier_7d": 0.005366465835221257,
+   "logloss_7d": 0.02996511903639494
   },
   {
    "config": "jeffreys_5anos | noticias | l2=30 | alvo 30d",
@@ -332,98 +310,32 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018841319513274266,
-   "logloss_30d": 0.08111616122162792,
-   "brier_7d": 0.004959221974204721,
-   "logloss_7d": 0.028068620076376737
+   "brier_30d": 0.019059931518447412,
+   "logloss_30d": 0.08119716575434907,
+   "brier_7d": 0.00536760245683223,
+   "logloss_7d": 0.03004250839680437
   },
   {
-   "config": "jeffreys_5anos | noticias | l2=300 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.01890794267004586,
-   "logloss_30d": 0.08138073663050908,
-   "brier_7d": 0.0049668498552259055,
-   "logloss_7d": 0.028269523213255383
-  },
-  {
-   "config": "jeffreys_5anos | noticias+avisos | l2=300 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+avisos",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018908480960341468,
-   "logloss_30d": 0.0813921131781709,
-   "brier_7d": 0.004966912472967058,
-   "logloss_7d": 0.028276406543260656
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados | l2=300 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.01892091474280247,
-   "logloss_30d": 0.08158506483723245,
-   "brier_7d": 0.004964408766155143,
-   "logloss_7d": 0.028151107601796184
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=300 | alvo 30d",
+   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=100 | alvo 30d",
    "prior": "jeffreys_5anos",
    "sinais": "noticias+mercados+avisos",
-   "l2": 300.0,
+   "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.018921439924845834,
-   "logloss_30d": 0.08159745668385403,
-   "brier_7d": 0.004964467428513829,
-   "logloss_7d": 0.028157400304251894
+   "brier_30d": 0.019115365566193622,
+   "logloss_30d": 0.08149050109051681,
+   "brier_7d": 0.005364019432234301,
+   "logloss_7d": 0.029932375203520156
   },
   {
-   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+avisos",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018928419057380082,
-   "logloss_30d": 0.08201501633264076,
-   "brier_7d": 0.0049708358561646885,
-   "logloss_7d": 0.028841200590105
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018929482045121477,
-   "logloss_30d": 0.08205808359588358,
-   "brier_7d": 0.004970940484736927,
-   "logloss_7d": 0.028853773237393972
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 300.0,
-   "alvo": 30,
-   "brier_30d": 0.018944157709348118,
-   "logloss_30d": 0.08225429405342306,
-   "brier_7d": 0.0049681296913827,
-   "logloss_7d": 0.028707059490278377
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=300 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
+   "config": "jeffreys_5anos | noticias+mercados | l2=100 | alvo 30d",
+   "prior": "jeffreys_5anos",
    "sinais": "noticias+mercados",
-   "l2": 300.0,
+   "l2": 100.0,
    "alvo": 30,
-   "brier_30d": 0.01894512855055849,
-   "logloss_30d": 0.08229993674053394,
-   "brier_7d": 0.0049682394274987085,
-   "logloss_7d": 0.028719723498711852
+   "brier_30d": 0.019118957745674323,
+   "logloss_30d": 0.08150273565159985,
+   "brier_7d": 0.0053642539704851075,
+   "logloss_7d": 0.02994018232902608
   },
   {
    "config": "jeffreys_5anos | noticias+mercados+avisos | l2=30 | alvo 30d",
@@ -431,10 +343,32 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.01884311449671896,
-   "logloss_30d": 0.08231921739754451,
-   "brier_7d": 0.004945600829761355,
-   "logloss_7d": 0.02774404596361979
+   "brier_30d": 0.019052952199368568,
+   "logloss_30d": 0.08228533797876988,
+   "brier_7d": 0.005359165426679022,
+   "logloss_7d": 0.0300073594512894
+  },
+  {
+   "config": "jeffreys_5anos | noticias | l2=300 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019272381072145916,
+   "logloss_30d": 0.08235612109116813,
+   "brier_7d": 0.005374641304677045,
+   "logloss_7d": 0.030235802780667745
+  },
+  {
+   "config": "jeffreys_5anos | noticias+avisos | l2=300 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+avisos",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019273062663731303,
+   "logloss_30d": 0.08236845650888953,
+   "brier_7d": 0.005374692140989634,
+   "logloss_7d": 0.030241539745231985
   },
   {
    "config": "jeffreys_5anos | noticias+mercados | l2=30 | alvo 30d",
@@ -442,10 +376,76 @@
    "sinais": "noticias+mercados",
    "l2": 30.0,
    "alvo": 30,
-   "brier_30d": 0.018862038784373245,
-   "logloss_30d": 0.0824885601367706,
-   "brier_7d": 0.004946890582569092,
-   "logloss_7d": 0.02780050062388985
+   "brier_30d": 0.01907792496836394,
+   "logloss_30d": 0.08246571015843755,
+   "brier_7d": 0.005360609467069199,
+   "logloss_7d": 0.030086696530739667
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados | l2=300 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+mercados",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019281246570231513,
+   "logloss_30d": 0.08252885692119799,
+   "brier_7d": 0.0053736502404821565,
+   "logloss_7d": 0.030200754907048332
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=300 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.01928185417928383,
+   "logloss_30d": 0.0825418548596145,
+   "brier_7d": 0.005373698836500618,
+   "logloss_7d": 0.030206044526270806
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+avisos",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019301574286026392,
+   "logloss_30d": 0.0830408979241981,
+   "brier_7d": 0.005379512671887014,
+   "logloss_7d": 0.030846763236784133
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019305248302014383,
+   "logloss_30d": 0.08310842746178049,
+   "brier_7d": 0.00537956541272256,
+   "logloss_7d": 0.030855541713919524
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.01931183390750028,
+   "logloss_30d": 0.08324936564065628,
+   "brier_7d": 0.005378307328574189,
+   "logloss_7d": 0.03080504722668269
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=300 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados",
+   "l2": 300.0,
+   "alvo": 30,
+   "brier_30d": 0.019315228954056584,
+   "logloss_30d": 0.08331973007616711,
+   "brier_7d": 0.005378367051922567,
+   "logloss_7d": 0.030814081582726742
   },
   {
    "config": "ucdp_meia_vida_5anos | so_taxa_base",
@@ -453,54 +453,10 @@
    "sinais": "so_taxa_base",
    "l2": null,
    "alvo": 30,
-   "brier_30d": 0.019079112658251594,
-   "logloss_30d": 0.08313460688302969,
-   "brier_7d": 0.004971759347465398,
-   "logloss_7d": 0.0287090054507215
-  },
-  {
-   "config": "jeffreys_5anos | noticias | l2=1000 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.019077107782285233,
-   "logloss_30d": 0.08360526071417225,
-   "brier_7d": 0.004973802282270842,
-   "logloss_7d": 0.028672539715634906
-  },
-  {
-   "config": "jeffreys_5anos | noticias+avisos | l2=1000 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+avisos",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.019077408480539265,
-   "logloss_30d": 0.08361153348552917,
-   "brier_7d": 0.0049738290407804545,
-   "logloss_7d": 0.028675948950854062
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados | l2=1000 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.019082311314237137,
-   "logloss_30d": 0.0836645349615873,
-   "brier_7d": 0.004973275358405305,
-   "logloss_7d": 0.028630719363351306
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=1000 | alvo 30d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.01908260096552626,
-   "logloss_30d": 0.0836707433496227,
-   "brier_7d": 0.004973301416217694,
-   "logloss_7d": 0.028634029967586686
+   "brier_30d": 0.01942494563063994,
+   "logloss_30d": 0.08392900222650646,
+   "brier_7d": 0.005376548432402332,
+   "logloss_7d": 0.030532994780803274
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=1000 | alvo 7d",
@@ -508,10 +464,10 @@
    "sinais": "noticias+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019144740287693703,
-   "logloss_30d": 0.08435425784503386,
-   "brier_7d": 0.004976029815967622,
-   "logloss_7d": 0.028738568712510532
+   "brier_30d": 0.019461532353112546,
+   "logloss_30d": 0.08462308188482474,
+   "brier_7d": 0.005384563092469225,
+   "logloss_7d": 0.030755068466079772
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=1000 | alvo 7d",
@@ -519,10 +475,10 @@
    "sinais": "noticias",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019144903665770763,
-   "logloss_30d": 0.08436045978562323,
-   "brier_7d": 0.00497604343643603,
-   "logloss_7d": 0.02873984607909993
+   "brier_30d": 0.01946191100902948,
+   "logloss_30d": 0.08463066706220412,
+   "brier_7d": 0.005384575313118499,
+   "logloss_7d": 0.030756109792902254
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=1000 | alvo 7d",
@@ -530,10 +486,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.01914683889956613,
-   "logloss_30d": 0.08438778417629306,
-   "brier_7d": 0.004976002054832967,
-   "logloss_7d": 0.02873869288128246
+   "brier_30d": 0.019465171274105346,
+   "logloss_30d": 0.08466701534984525,
+   "brier_7d": 0.005384712401929138,
+   "logloss_7d": 0.030767062606138536
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=1000 | alvo 7d",
@@ -541,54 +497,54 @@
    "sinais": "noticias+mercados",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019147000553965583,
-   "logloss_30d": 0.08439399079774869,
-   "brier_7d": 0.004976015550402675,
-   "logloss_7d": 0.02873997157704203
+   "brier_30d": 0.019465545869500687,
+   "logloss_30d": 0.08467461029894009,
+   "brier_7d": 0.005384724415731611,
+   "logloss_7d": 0.030768104595662246
   },
   {
-   "config": "jeffreys_5anos | so_taxa_base",
+   "config": "jeffreys_5anos | noticias | l2=1000 | alvo 30d",
    "prior": "jeffreys_5anos",
-   "sinais": "so_taxa_base",
-   "l2": null,
-   "alvo": 30,
-   "brier_30d": 0.019215445823570772,
-   "logloss_30d": 0.08613791394430566,
-   "brier_7d": 0.004979354562448305,
-   "logloss_7d": 0.02909447411274001
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=1000 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+avisos",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.019235169372569524,
-   "logloss_30d": 0.08666650699858812,
-   "brier_7d": 0.0049831677439734845,
-   "logloss_7d": 0.029724848780204816
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias | l2=1000 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
    "sinais": "noticias",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.019236495792498545,
-   "logloss_30d": 0.08669477906184302,
-   "brier_7d": 0.004983251762576101,
-   "logloss_7d": 0.029732176968151346
+   "brier_30d": 0.019453828484452724,
+   "logloss_30d": 0.08468804565854993,
+   "brier_7d": 0.005381228283588463,
+   "logloss_7d": 0.03062838433839496
   },
   {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=1000 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
+   "config": "jeffreys_5anos | noticias+avisos | l2=1000 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+avisos",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.01945411823294104,
+   "logloss_30d": 0.0846941073981971,
+   "brier_7d": 0.005381253590684495,
+   "logloss_7d": 0.03063162201801799
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados | l2=1000 | alvo 30d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+mercados",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.01945813264141296,
+   "logloss_30d": 0.08473688957227356,
+   "brier_7d": 0.0053811902985696795,
+   "logloss_7d": 0.03061527411335878
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=1000 | alvo 30d",
+   "prior": "jeffreys_5anos",
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.01924019882612514,
-   "logloss_30d": 0.08673178692383669,
-   "brier_7d": 0.004982756167142944,
-   "logloss_7d": 0.02968013316586435
+   "brier_30d": 0.01945840398878126,
+   "logloss_30d": 0.08474281202157799,
+   "brier_7d": 0.00538121502937346,
+   "logloss_7d": 0.030618428476961328
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=300 | alvo 7d",
@@ -596,21 +552,10 @@
    "sinais": "noticias",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.01929553500416075,
-   "logloss_30d": 0.08675951144086856,
-   "brier_7d": 0.004985164739620177,
-   "logloss_7d": 0.028766156654808438
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=1000 | alvo 30d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.01924150365909391,
-   "logloss_30d": 0.08676026770459665,
-   "brier_7d": 0.00498284137065876,
-   "logloss_7d": 0.029687485474887674
+   "brier_30d": 0.019591324359404933,
+   "logloss_30d": 0.08644790448822152,
+   "brier_7d": 0.005396094217931205,
+   "logloss_7d": 0.030955275332251616
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=300 | alvo 7d",
@@ -618,10 +563,10 @@
    "sinais": "noticias+avisos",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.019295093941893732,
-   "logloss_30d": 0.08676669062305613,
-   "brier_7d": 0.004985128661836534,
-   "logloss_7d": 0.028767689302272016
+   "brier_30d": 0.019591260295849993,
+   "logloss_30d": 0.08645734015639597,
+   "brier_7d": 0.005396058009448301,
+   "logloss_7d": 0.0309570445371685
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=300 | alvo 7d",
@@ -629,10 +574,10 @@
    "sinais": "noticias+mercados",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.01930121954521975,
-   "logloss_30d": 0.08685790004123856,
-   "brier_7d": 0.004984668694038033,
-   "logloss_7d": 0.028764886130844373
+   "brier_30d": 0.019602205772438177,
+   "logloss_30d": 0.08657875666472696,
+   "brier_7d": 0.005395977668784681,
+   "logloss_7d": 0.030991858915456336
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=300 | alvo 7d",
@@ -640,10 +585,65 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.01930080387216992,
-   "logloss_30d": 0.08686484714070423,
-   "brier_7d": 0.004984634153175446,
-   "logloss_7d": 0.028766359585668835
+   "brier_30d": 0.01960213995192353,
+   "logloss_30d": 0.08658789549164427,
+   "brier_7d": 0.005395942676904907,
+   "logloss_7d": 0.03099355253230283
+  },
+  {
+   "config": "jeffreys_5anos | so_taxa_base",
+   "prior": "jeffreys_5anos",
+   "sinais": "so_taxa_base",
+   "l2": null,
+   "alvo": 30,
+   "brier_30d": 0.019588384899293702,
+   "logloss_30d": 0.08712972787084178,
+   "brier_7d": 0.005386781444377999,
+   "logloss_7d": 0.031055155461480764
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=1000 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+avisos",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.019616932738974996,
+   "logloss_30d": 0.08777982026995991,
+   "brier_7d": 0.005391675202855947,
+   "logloss_7d": 0.031748299965840936
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias | l2=1000 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.019619027919250454,
+   "logloss_30d": 0.08781714819183814,
+   "brier_7d": 0.0053917489475289685,
+   "logloss_7d": 0.031754284474466696
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=1000 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.01962132996854863,
+   "logloss_30d": 0.0878370757908467,
+   "brier_7d": 0.005391699015874689,
+   "logloss_7d": 0.031733853346515434
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=1000 | alvo 30d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.019623390260767613,
+   "logloss_30d": 0.08787466663973326,
+   "brier_7d": 0.00539177363939654,
+   "logloss_7d": 0.03173986501411945
   },
   {
    "config": "jeffreys_5anos | noticias | l2=1000 | alvo 7d",
@@ -651,10 +651,10 @@
    "sinais": "noticias",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019260980089622418,
-   "logloss_30d": 0.08741948368076066,
-   "brier_7d": 0.004981278889520341,
-   "logloss_7d": 0.02915854258148366
+   "brier_30d": 0.019614543466356105,
+   "logloss_30d": 0.08794121003286981,
+   "brier_7d": 0.005391216664284147,
+   "logloss_7d": 0.03129708433945733
   },
   {
    "config": "jeffreys_5anos | noticias+avisos | l2=1000 | alvo 7d",
@@ -662,10 +662,10 @@
    "sinais": "noticias+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019261024669509363,
-   "logloss_30d": 0.08742065839839444,
-   "brier_7d": 0.004981289254924387,
-   "logloss_7d": 0.029159702155865667
+   "brier_30d": 0.019614625531328207,
+   "logloss_30d": 0.08794274761226518,
+   "brier_7d": 0.005391226900743488,
+   "logloss_7d": 0.031298212531742364
   },
   {
    "config": "jeffreys_5anos | noticias+mercados | l2=1000 | alvo 7d",
@@ -673,10 +673,10 @@
    "sinais": "noticias+mercados",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019262497936497567,
-   "logloss_30d": 0.08745091050292299,
-   "brier_7d": 0.004981256985175236,
-   "logloss_7d": 0.02915930187178525
+   "brier_30d": 0.019617027142560722,
+   "logloss_30d": 0.08798210300467435,
+   "brier_7d": 0.005391321671591894,
+   "logloss_7d": 0.03130943607009088
   },
   {
    "config": "jeffreys_5anos | noticias+mercados+avisos | l2=1000 | alvo 7d",
@@ -684,54 +684,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.01926254207545027,
-   "logloss_30d": 0.0874520839153674,
-   "brier_7d": 0.00498126734759109,
-   "logloss_7d": 0.02916045646103518
-  },
-  {
-   "config": "jeffreys_5anos | noticias | l2=300 | alvo 7d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019317811813468297,
-   "logloss_30d": 0.08947601378256977,
-   "brier_7d": 0.004981996048639902,
-   "logloss_7d": 0.029238112185619836
-  },
-  {
-   "config": "jeffreys_5anos | noticias+avisos | l2=300 | alvo 7d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+avisos",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019317161322609477,
-   "logloss_30d": 0.08950797133416619,
-   "brier_7d": 0.004981996991124394,
-   "logloss_7d": 0.02924572456445326
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados | l2=300 | alvo 7d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019321874915247457,
-   "logloss_30d": 0.08956771788183283,
-   "brier_7d": 0.00498179228726656,
-   "logloss_7d": 0.029241669943663253
-  },
-  {
-   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=300 | alvo 7d",
-   "prior": "jeffreys_5anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019321200012509997,
-   "logloss_30d": 0.08959943738170821,
-   "brier_7d": 0.004981788448908693,
-   "logloss_7d": 0.029249101658999403
+   "brier_30d": 0.019617107961513554,
+   "logloss_30d": 0.08798363595783365,
+   "brier_7d": 0.005391331894252581,
+   "logloss_7d": 0.031310559413498015
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=100 | alvo 7d",
@@ -739,10 +695,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019672534244856463,
-   "logloss_30d": 0.08980538753931935,
-   "brier_7d": 0.0050092480835324015,
-   "logloss_7d": 0.028814717028022237
+   "brier_30d": 0.019930765829812246,
+   "logloss_30d": 0.08894350701994899,
+   "brier_7d": 0.0054210832233631875,
+   "logloss_7d": 0.0310606410393879
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=100 | alvo 7d",
@@ -750,10 +706,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01966234961662782,
-   "logloss_30d": 0.08992668066225219,
-   "brier_7d": 0.005008427265164362,
-   "logloss_7d": 0.02883555293199612
+   "brier_30d": 0.01992507043032264,
+   "logloss_30d": 0.08907762804046765,
+   "brier_7d": 0.005420275182215823,
+   "logloss_7d": 0.03108441066959273
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=100 | alvo 7d",
@@ -761,10 +717,10 @@
    "sinais": "noticias+mercados",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019681152464664908,
-   "logloss_30d": 0.09002666124216636,
-   "brier_7d": 0.005008404735427949,
-   "logloss_7d": 0.028824784685185297
+   "brier_30d": 0.01995491392949664,
+   "logloss_30d": 0.08925399760087528,
+   "brier_7d": 0.005421155891254879,
+   "logloss_7d": 0.03117148740042482
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=100 | alvo 7d",
@@ -772,10 +728,54 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01967028692392019,
-   "logloss_30d": 0.09014236167373622,
-   "brier_7d": 0.005007435451676513,
-   "logloss_7d": 0.02884377334792308
+   "brier_30d": 0.019947962570104425,
+   "logloss_30d": 0.08938181960305876,
+   "brier_7d": 0.005420184036730876,
+   "logloss_7d": 0.03119287559876288
+  },
+  {
+   "config": "jeffreys_5anos | noticias | l2=300 | alvo 7d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019656228433457466,
+   "logloss_30d": 0.08951588887736697,
+   "brier_7d": 0.00539331835827862,
+   "logloss_7d": 0.031513754734796194
+  },
+  {
+   "config": "jeffreys_5anos | noticias+avisos | l2=300 | alvo 7d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+avisos",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.01965634288066441,
+   "logloss_30d": 0.08955244862978623,
+   "brier_7d": 0.00539332321516984,
+   "logloss_7d": 0.0315215185535638
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados | l2=300 | alvo 7d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+mercados",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019663439444803976,
+   "logloss_30d": 0.08963681559551158,
+   "brier_7d": 0.005393399613493152,
+   "logloss_7d": 0.03155357167765901
+  },
+  {
+   "config": "jeffreys_5anos | noticias+mercados+avisos | l2=300 | alvo 7d",
+   "prior": "jeffreys_5anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019663495051789163,
+   "logloss_30d": 0.0896731036384878,
+   "brier_7d": 0.005393398434889295,
+   "logloss_7d": 0.03156113280105
   },
   {
    "config": "ucdp_meia_vida_10anos | so_taxa_base",
@@ -783,54 +783,10 @@
    "sinais": "so_taxa_base",
    "l2": null,
    "alvo": 30,
-   "brier_30d": 0.019385968899538062,
-   "logloss_30d": 0.09023872927534479,
-   "brier_7d": 0.004989640694313135,
-   "logloss_7d": 0.030374783759375443
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=1000 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+avisos",
-   "l2": 1000.0,
-   "alvo": 7,
-   "brier_30d": 0.019417460290254467,
-   "logloss_30d": 0.09147679059269748,
-   "brier_7d": 0.00499147987871762,
-   "logloss_7d": 0.03041011362976884
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias | l2=1000 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias",
-   "l2": 1000.0,
-   "alvo": 7,
-   "brier_30d": 0.01941766566271462,
-   "logloss_30d": 0.09148593674379493,
-   "brier_7d": 0.004991494763395024,
-   "logloss_7d": 0.0304121186920742
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=1000 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 1000.0,
-   "alvo": 7,
-   "brier_30d": 0.01941868062378179,
-   "logloss_30d": 0.09150908555088069,
-   "brier_7d": 0.004991455688324394,
-   "logloss_7d": 0.030410170783547505
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=1000 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados",
-   "l2": 1000.0,
-   "alvo": 7,
-   "brier_30d": 0.019418884885320616,
-   "logloss_30d": 0.09151823679226782,
-   "brier_7d": 0.004991470492926807,
-   "logloss_7d": 0.030412175661191018
+   "brier_30d": 0.019764840079072067,
+   "logloss_30d": 0.09123698511985638,
+   "brier_7d": 0.005398400378568333,
+   "logloss_7d": 0.03242241807105823
   },
   {
    "config": "jeffreys_5anos | noticias | l2=100 | alvo 7d",
@@ -838,10 +794,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01946688416904248,
-   "logloss_30d": 0.09208782428975923,
-   "brier_7d": 0.004987390676495031,
-   "logloss_7d": 0.029450541001860835
+   "brier_30d": 0.019782032490688092,
+   "logloss_30d": 0.09163894417176721,
+   "brier_7d": 0.005399259013986966,
+   "logloss_7d": 0.03178842709142066
   },
   {
    "config": "jeffreys_5anos | noticias+avisos | l2=100 | alvo 7d",
@@ -849,10 +805,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019460652474203467,
-   "logloss_30d": 0.09226162837784561,
-   "brier_7d": 0.0049871021793067676,
-   "logloss_7d": 0.029476419985695633
+   "brier_30d": 0.019779500923474334,
+   "logloss_30d": 0.09182498508142965,
+   "brier_7d": 0.005398992834670966,
+   "logloss_7d": 0.03181591443227208
   },
   {
    "config": "jeffreys_5anos | noticias+mercados | l2=100 | alvo 7d",
@@ -860,10 +816,54 @@
    "sinais": "noticias+mercados",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01947173448581505,
-   "logloss_30d": 0.09230864251093951,
-   "brier_7d": 0.0049871301447671134,
-   "logloss_7d": 0.029469391983767766
+   "brier_30d": 0.019795745470899156,
+   "logloss_30d": 0.09193527346493424,
+   "brier_7d": 0.005399634148348925,
+   "logloss_7d": 0.03190228270563839
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=1000 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+avisos",
+   "l2": 1000.0,
+   "alvo": 7,
+   "brier_30d": 0.019780118580180087,
+   "logloss_30d": 0.09194234719725322,
+   "brier_7d": 0.0054024780636447575,
+   "logloss_7d": 0.032657601789608394
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias | l2=1000 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias",
+   "l2": 1000.0,
+   "alvo": 7,
+   "brier_30d": 0.01978050467210143,
+   "logloss_30d": 0.09195348931554652,
+   "brier_7d": 0.0054024921080916,
+   "logloss_7d": 0.03265931541799038
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=1000 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 1000.0,
+   "alvo": 7,
+   "brier_30d": 0.019782233113565858,
+   "logloss_30d": 0.09198504827402135,
+   "brier_7d": 0.005402552212708151,
+   "logloss_7d": 0.03266949592261681
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=1000 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados",
+   "l2": 1000.0,
+   "alvo": 7,
+   "brier_30d": 0.01978261588073944,
+   "logloss_30d": 0.09199619900099411,
+   "brier_7d": 0.005402566126014293,
+   "logloss_7d": 0.032671209001585405
   },
   {
    "config": "jeffreys_5anos | noticias+mercados+avisos | l2=100 | alvo 7d",
@@ -871,10 +871,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01946492012435825,
-   "logloss_30d": 0.09247772705286028,
-   "brier_7d": 0.004986747297303241,
-   "logloss_7d": 0.02949286169988474
+   "brier_30d": 0.019792249694815082,
+   "logloss_30d": 0.09211638415839771,
+   "brier_7d": 0.005399259354129678,
+   "logloss_7d": 0.03192697857898558
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias | l2=30 | alvo 7d",
@@ -882,76 +882,10 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020624852482561035,
-   "logloss_30d": 0.09377617910021438,
-   "brier_7d": 0.0050969312078859635,
-   "logloss_7d": 0.029670278744884208
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=300 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+avisos",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019476883151616824,
-   "logloss_30d": 0.09386988451387525,
-   "brier_7d": 0.004994344050111658,
-   "logloss_7d": 0.030410181937357405
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias | l2=300 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019476742685791994,
-   "logloss_30d": 0.09387146183159571,
-   "brier_7d": 0.004994340942123139,
-   "logloss_7d": 0.030410741868705068
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=300 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019480497769003614,
-   "logloss_30d": 0.09396290337217465,
-   "brier_7d": 0.004993995640044149,
-   "logloss_7d": 0.030409819553943555
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=300 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados",
-   "l2": 300.0,
-   "alvo": 7,
-   "brier_30d": 0.019480331383999322,
-   "logloss_30d": 0.09396467654904772,
-   "brier_7d": 0.004993990181128088,
-   "logloss_7d": 0.030410411546034247
-  },
-  {
-   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=30 | alvo 7d",
-   "prior": "ucdp_meia_vida_5anos",
-   "sinais": "noticias+mercados",
-   "l2": 30.0,
-   "alvo": 7,
-   "brier_30d": 0.020638734341635545,
-   "logloss_30d": 0.09425571308292466,
-   "brier_7d": 0.005105591072322889,
-   "logloss_7d": 0.029776786234337046
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias | l2=30 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias",
-   "l2": 30.0,
-   "alvo": 30,
-   "brier_30d": 0.019210832410413718,
-   "logloss_30d": 0.09426076401625512,
-   "brier_7d": 0.004985034067495936,
-   "logloss_7d": 0.032141805810627165
+   "brier_30d": 0.02078809867147149,
+   "logloss_30d": 0.09219118515295233,
+   "brier_7d": 0.005509179640290301,
+   "logloss_7d": 0.031892967109404244
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+avisos | l2=30 | alvo 7d",
@@ -959,21 +893,21 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020597117954711825,
-   "logloss_30d": 0.09430292534727171,
-   "brier_7d": 0.005095398884946112,
-   "logloss_7d": 0.029734641131019632
+   "brier_30d": 0.020781533067983263,
+   "logloss_30d": 0.09275094028275391,
+   "brier_7d": 0.0055077305753589365,
+   "logloss_7d": 0.031967812038171256
   },
   {
-   "config": "ucdp_desde_1946 | noticias+avisos | l2=30 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+avisos",
+   "config": "ucdp_meia_vida_5anos | noticias+mercados | l2=30 | alvo 7d",
+   "prior": "ucdp_meia_vida_5anos",
+   "sinais": "noticias+mercados",
    "l2": 30.0,
-   "alvo": 30,
-   "brier_30d": 0.019219603411948272,
-   "logloss_30d": 0.09431081317673161,
-   "brier_7d": 0.004985661619748849,
-   "logloss_7d": 0.032158483913960506
+   "alvo": 7,
+   "brier_30d": 0.020843044062491094,
+   "logloss_30d": 0.09288457103709928,
+   "brier_7d": 0.005520259382590809,
+   "logloss_7d": 0.03225323386350166
   },
   {
    "config": "ucdp_meia_vida_5anos | noticias+mercados+avisos | l2=30 | alvo 7d",
@@ -981,10 +915,65 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020601533595954395,
-   "logloss_30d": 0.09473353056954487,
-   "brier_7d": 0.005102411643052581,
-   "logloss_7d": 0.029825974760625235
+   "brier_30d": 0.020822934508594217,
+   "logloss_30d": 0.093393389757928,
+   "brier_7d": 0.005517037236712629,
+   "logloss_7d": 0.032307882349381686
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=300 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+avisos",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.01982680985578929,
+   "logloss_30d": 0.09369879067201284,
+   "brier_7d": 0.005406795445948731,
+   "logloss_7d": 0.03285287218514623
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias | l2=300 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019826637010730737,
+   "logloss_30d": 0.09369946557797432,
+   "brier_7d": 0.005406792732171323,
+   "logloss_7d": 0.03285330698440752
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=300 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019833400764618245,
+   "logloss_30d": 0.09382459822587853,
+   "brier_7d": 0.00540664304160349,
+   "logloss_7d": 0.032890044706306756
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=300 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados",
+   "l2": 300.0,
+   "alvo": 7,
+   "brier_30d": 0.019833209327934576,
+   "logloss_30d": 0.09382552658029887,
+   "brier_7d": 0.005406637901165383,
+   "logloss_7d": 0.03289051866126503
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+avisos | l2=30 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+avisos",
+   "l2": 30.0,
+   "alvo": 30,
+   "brier_30d": 0.019507976041978518,
+   "logloss_30d": 0.09454278194984911,
+   "brier_7d": 0.005398056607722924,
+   "logloss_7d": 0.03450928494325703
   },
   {
    "config": "jeffreys_5anos | noticias | l2=30 | alvo 7d",
@@ -992,10 +981,21 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.0197762512449017,
-   "logloss_30d": 0.09563056432666642,
-   "brier_7d": 0.0050065229743181654,
-   "logloss_7d": 0.03024083827792661
+   "brier_30d": 0.020048890719822274,
+   "logloss_30d": 0.09454783034796103,
+   "brier_7d": 0.005418710831229565,
+   "logloss_7d": 0.03261705009932896
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias | l2=30 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias",
+   "l2": 30.0,
+   "alvo": 30,
+   "brier_30d": 0.01950424889499592,
+   "logloss_30d": 0.09455566775824657,
+   "brier_7d": 0.005397313441790897,
+   "logloss_7d": 0.03448058302662048
   },
   {
    "config": "jeffreys_5anos | noticias+avisos | l2=30 | alvo 7d",
@@ -1003,10 +1003,10 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.019757228895350674,
-   "logloss_30d": 0.09617541390152512,
-   "brier_7d": 0.005005680882610228,
-   "logloss_7d": 0.030300755277248733
+   "brier_30d": 0.02004171216720908,
+   "logloss_30d": 0.09511085227902137,
+   "brier_7d": 0.0054179271202468085,
+   "logloss_7d": 0.03267812023909976
   },
   {
    "config": "jeffreys_5anos | noticias+mercados | l2=30 | alvo 7d",
@@ -1014,32 +1014,10 @@
    "sinais": "noticias+mercados",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.01976426182278201,
-   "logloss_30d": 0.09618992331692998,
-   "brier_7d": 0.005007986615503751,
-   "logloss_7d": 0.03032840838874222
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias+mercados | l2=30 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+mercados",
-   "l2": 30.0,
-   "alvo": 30,
-   "brier_30d": 0.019222004653981706,
-   "logloss_30d": 0.09633876132422467,
-   "brier_7d": 0.004971379593104448,
-   "logloss_7d": 0.03177163521652462
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=30 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 30.0,
-   "alvo": 30,
-   "brier_30d": 0.019232569132328858,
-   "logloss_30d": 0.096360729792727,
-   "brier_7d": 0.004972377670033409,
-   "logloss_7d": 0.03178790797223341
+   "brier_30d": 0.020058132591523073,
+   "logloss_30d": 0.09526712055054493,
+   "brier_7d": 0.005421486062121935,
+   "logloss_7d": 0.03293468355395247
   },
   {
    "config": "jeffreys_5anos | noticias+mercados+avisos | l2=30 | alvo 7d",
@@ -1047,10 +1025,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.019740844441536298,
-   "logloss_30d": 0.09669906284006716,
-   "brier_7d": 0.005006671369458512,
-   "logloss_7d": 0.030373935960301583
+   "brier_30d": 0.020044271214402894,
+   "logloss_30d": 0.09579512227794734,
+   "brier_7d": 0.005420157620184354,
+   "logloss_7d": 0.03297858069613669
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias | l2=100 | alvo 7d",
@@ -1058,10 +1036,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01971969502813575,
-   "logloss_30d": 0.09683623079196128,
-   "brier_7d": 0.005007846484323779,
-   "logloss_7d": 0.030346774055159682
+   "brier_30d": 0.020045110380605444,
+   "logloss_30d": 0.09606566188335966,
+   "brier_7d": 0.005420753895481822,
+   "logloss_7d": 0.0328478803191597
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=100 | alvo 7d",
@@ -1069,10 +1047,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019712901437655785,
-   "logloss_30d": 0.09695181490543346,
-   "brier_7d": 0.00500736583910473,
-   "logloss_7d": 0.03036699699438283
+   "brier_30d": 0.020040716153123056,
+   "logloss_30d": 0.09619199683005511,
+   "brier_7d": 0.0054202824575292465,
+   "logloss_7d": 0.03287051407834805
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=100 | alvo 7d",
@@ -1080,10 +1058,32 @@
    "sinais": "noticias+mercados",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019722738892572,
-   "logloss_30d": 0.09704677824421636,
-   "brier_7d": 0.0050070942298986116,
-   "logloss_7d": 0.030359023204466866
+   "brier_30d": 0.02005718731528233,
+   "logloss_30d": 0.09636522348988412,
+   "brier_7d": 0.005420462706395777,
+   "logloss_7d": 0.0329605203849504
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=30 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 30.0,
+   "alvo": 30,
+   "brier_30d": 0.019511693763363057,
+   "logloss_30d": 0.09640429918636279,
+   "brier_7d": 0.00538751933868133,
+   "logloss_7d": 0.034519358900131726
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+mercados | l2=30 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+mercados",
+   "l2": 30.0,
+   "alvo": 30,
+   "brier_30d": 0.0195035310314756,
+   "logloss_30d": 0.0964439604292281,
+   "brier_7d": 0.0053864718234135816,
+   "logloss_7d": 0.03449277210517865
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=100 | alvo 7d",
@@ -1091,54 +1091,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01971563324950843,
-   "logloss_30d": 0.0971564103826452,
-   "brier_7d": 0.005006539721190961,
-   "logloss_7d": 0.03037742083605485
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias+avisos | l2=100 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+avisos",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.01934023146640319,
-   "logloss_30d": 0.09833012536499171,
-   "brier_7d": 0.004996008473333218,
-   "logloss_7d": 0.03334895297053003
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias | l2=100 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.019331042934415565,
-   "logloss_30d": 0.09837382815445345,
-   "brier_7d": 0.0049957198140713555,
-   "logloss_7d": 0.03336891637728133
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=100 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+mercados+avisos",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.019351779597584957,
-   "logloss_30d": 0.09923853443895139,
-   "brier_7d": 0.004990259386608731,
-   "logloss_7d": 0.03305440432482299
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias+mercados | l2=100 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias+mercados",
-   "l2": 100.0,
-   "alvo": 30,
-   "brier_30d": 0.01934277669638254,
-   "logloss_30d": 0.09930354018417137,
-   "brier_7d": 0.00498985062340256,
-   "logloss_7d": 0.03307332593918683
+   "brier_30d": 0.020052160108547542,
+   "logloss_30d": 0.09648487569682393,
+   "brier_7d": 0.005419910714544979,
+   "logloss_7d": 0.032980911214106366
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias | l2=30 | alvo 7d",
@@ -1146,21 +1102,10 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020329750007312273,
-   "logloss_30d": 0.10004380044592714,
-   "brier_7d": 0.005056640411363038,
-   "logloss_7d": 0.03098801222007336
-  },
-  {
-   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=30 | alvo 7d",
-   "prior": "ucdp_meia_vida_10anos",
-   "sinais": "noticias+mercados",
-   "l2": 30.0,
-   "alvo": 7,
-   "brier_30d": 0.02031140574562066,
-   "logloss_30d": 0.10048216505728466,
-   "brier_7d": 0.005059427076317705,
-   "logloss_7d": 0.031079623865394222
+   "brier_30d": 0.0205882428990758,
+   "logloss_30d": 0.09850665533426074,
+   "brier_7d": 0.005469614078697061,
+   "logloss_7d": 0.03344631018586929
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+avisos | l2=30 | alvo 7d",
@@ -1168,10 +1113,32 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020308714506858557,
-   "logloss_30d": 0.1006331536519536,
-   "brier_7d": 0.005055443445631239,
-   "logloss_7d": 0.031065796699615275
+   "brier_30d": 0.020580616805919588,
+   "logloss_30d": 0.09912054686184904,
+   "brier_7d": 0.005468475363773309,
+   "logloss_7d": 0.033533657517549935
+  },
+  {
+   "config": "ucdp_meia_vida_10anos | noticias+mercados | l2=30 | alvo 7d",
+   "prior": "ucdp_meia_vida_10anos",
+   "sinais": "noticias+mercados",
+   "l2": 30.0,
+   "alvo": 7,
+   "brier_30d": 0.02059552939831329,
+   "logloss_30d": 0.09915257167934248,
+   "brier_7d": 0.005473653533975569,
+   "logloss_7d": 0.03379370046733518
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+avisos | l2=100 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+avisos",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.01974387618323364,
+   "logloss_30d": 0.09962006723159293,
+   "brier_7d": 0.005409101469804379,
+   "logloss_7d": 0.03586789092488068
   },
   {
    "config": "ucdp_meia_vida_10anos | noticias+mercados+avisos | l2=30 | alvo 7d",
@@ -1179,10 +1146,43 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.020283855856270894,
-   "logloss_30d": 0.10101290945261006,
-   "brier_7d": 0.005057265836238903,
-   "logloss_7d": 0.031141367972142744
+   "brier_30d": 0.020578539078614476,
+   "logloss_30d": 0.09970476564954632,
+   "brier_7d": 0.005471484210480573,
+   "logloss_7d": 0.033860555796074256
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias | l2=100 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.01973821175427717,
+   "logloss_30d": 0.09973485849090842,
+   "brier_7d": 0.005408730771508573,
+   "logloss_7d": 0.03587354400649746
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=100 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+mercados+avisos",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.019743098012288275,
+   "logloss_30d": 0.10041397087237695,
+   "brier_7d": 0.005404535012423869,
+   "logloss_7d": 0.035801556230469066
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias+mercados | l2=100 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias+mercados",
+   "l2": 100.0,
+   "alvo": 30,
+   "brier_30d": 0.019736445355504544,
+   "logloss_30d": 0.10054848512695214,
+   "brier_7d": 0.005404072577288727,
+   "logloss_7d": 0.035808029765080934
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=300 | alvo 30d",
@@ -1190,10 +1190,10 @@
    "sinais": "noticias+avisos",
    "l2": 300.0,
    "alvo": 30,
-   "brier_30d": 0.01963976006782137,
-   "logloss_30d": 0.10579781894383064,
-   "brier_7d": 0.0050079378032794174,
-   "logloss_7d": 0.03493001836075207
+   "brier_30d": 0.02006752445379253,
+   "logloss_30d": 0.10770806863264017,
+   "brier_7d": 0.0054210782994240665,
+   "logloss_7d": 0.03752898506941138
   },
   {
    "config": "ucdp_desde_1946 | noticias | l2=300 | alvo 30d",
@@ -1201,10 +1201,10 @@
    "sinais": "noticias",
    "l2": 300.0,
    "alvo": 30,
-   "brier_30d": 0.019640505838835014,
-   "logloss_30d": 0.10589577430416143,
-   "brier_7d": 0.005008000213759828,
-   "logloss_7d": 0.034957464110085754
+   "brier_30d": 0.020069350409044465,
+   "logloss_30d": 0.10784545597529543,
+   "brier_7d": 0.005421123526596918,
+   "logloss_7d": 0.03755031856913068
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=300 | alvo 30d",
@@ -1212,10 +1212,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 300.0,
    "alvo": 30,
-   "brier_30d": 0.01964437769261749,
-   "logloss_30d": 0.10604153959641083,
-   "brier_7d": 0.005007121366356063,
-   "logloss_7d": 0.034789587108804094
+   "brier_30d": 0.020069608388667226,
+   "logloss_30d": 0.1079189775892284,
+   "brier_7d": 0.00542066187415037,
+   "logloss_7d": 0.0374854419905111
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=300 | alvo 30d",
@@ -1223,10 +1223,10 @@
    "sinais": "noticias+mercados",
    "l2": 300.0,
    "alvo": 30,
-   "brier_30d": 0.019645060136552116,
-   "logloss_30d": 0.10614178810464618,
-   "brier_7d": 0.005007186582911934,
-   "logloss_7d": 0.03481707059654811
+   "brier_30d": 0.020071269915383598,
+   "logloss_30d": 0.10805878348341832,
+   "brier_7d": 0.005420711122863756,
+   "logloss_7d": 0.03750700181909228
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=1000 | alvo 30d",
@@ -1234,21 +1234,10 @@
    "sinais": "noticias+avisos",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.01977857981893245,
-   "logloss_30d": 0.11286199922605893,
-   "brier_7d": 0.005012933957991134,
-   "logloss_7d": 0.036259680201100486
-  },
-  {
-   "config": "ucdp_desde_1946 | noticias | l2=1000 | alvo 30d",
-   "prior": "ucdp_desde_1946",
-   "sinais": "noticias",
-   "l2": 1000.0,
-   "alvo": 30,
-   "brier_30d": 0.019779063326191955,
-   "logloss_30d": 0.1129097261362682,
-   "brier_7d": 0.005012962737179498,
-   "logloss_7d": 0.036272145426284555
+   "brier_30d": 0.020202186297682796,
+   "logloss_30d": 0.11469309303803484,
+   "brier_7d": 0.005426162950928542,
+   "logloss_7d": 0.03891131793312389
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=1000 | alvo 30d",
@@ -1256,10 +1245,21 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.01977974053789099,
-   "logloss_30d": 0.11292704854979116,
-   "brier_7d": 0.005012834746047323,
-   "logloss_7d": 0.03621388976110175
+   "brier_30d": 0.020203162870907773,
+   "logloss_30d": 0.11474985561894428,
+   "brier_7d": 0.0054261624385975715,
+   "logloss_7d": 0.03889644692271424
+  },
+  {
+   "config": "ucdp_desde_1946 | noticias | l2=1000 | alvo 30d",
+   "prior": "ucdp_desde_1946",
+   "sinais": "noticias",
+   "l2": 1000.0,
+   "alvo": 30,
+   "brier_30d": 0.0202029100148306,
+   "logloss_30d": 0.11475338093685009,
+   "brier_7d": 0.005426188784584577,
+   "logloss_7d": 0.03892196757868039
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=1000 | alvo 30d",
@@ -1267,10 +1267,10 @@
    "sinais": "noticias+mercados",
    "l2": 1000.0,
    "alvo": 30,
-   "brier_30d": 0.019780214363627292,
-   "logloss_30d": 0.11297490441240349,
-   "brier_7d": 0.005012863851494877,
-   "logloss_7d": 0.03622636539342761
+   "brier_30d": 0.020203871265565054,
+   "logloss_30d": 0.11481030526836486,
+   "brier_7d": 0.005426188528152624,
+   "logloss_7d": 0.03890711149064561
   },
   {
    "config": "ucdp_desde_1946 | so_taxa_base",
@@ -1278,10 +1278,10 @@
    "sinais": "so_taxa_base",
    "l2": null,
    "alvo": 30,
-   "brier_30d": 0.0198208502385068,
-   "logloss_30d": 0.11703242874811923,
-   "brier_7d": 0.005014754315244858,
-   "logloss_7d": 0.037037068432641165
+   "brier_30d": 0.02024337380939236,
+   "logloss_30d": 0.11870663125171263,
+   "brier_7d": 0.005428095488290919,
+   "logloss_7d": 0.03972800262714974
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=1000 | alvo 7d",
@@ -1289,10 +1289,10 @@
    "sinais": "noticias+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019825227389055473,
-   "logloss_30d": 0.11828968592469415,
-   "brier_7d": 0.005014949613036306,
-   "logloss_7d": 0.037075510231209134
+   "brier_30d": 0.020244284422207614,
+   "logloss_30d": 0.11940905292761249,
+   "brier_7d": 0.005428784321708079,
+   "logloss_7d": 0.039976923789458926
   },
   {
    "config": "ucdp_desde_1946 | noticias | l2=1000 | alvo 7d",
@@ -1300,10 +1300,10 @@
    "sinais": "noticias",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019825326449117768,
-   "logloss_30d": 0.11830492657393425,
-   "brier_7d": 0.00501495625279023,
-   "logloss_7d": 0.037079042672649776
+   "brier_30d": 0.020244443561223627,
+   "logloss_30d": 0.11942749068606175,
+   "brier_7d": 0.0054287906670630395,
+   "logloss_7d": 0.039980006901017634
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=1000 | alvo 7d",
@@ -1311,10 +1311,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.01982549590562145,
-   "logloss_30d": 0.11832093833747076,
-   "brier_7d": 0.005014941780874451,
-   "logloss_7d": 0.03707534734760432
+   "brier_30d": 0.020244743507288675,
+   "logloss_30d": 0.11945075892827668,
+   "brier_7d": 0.005428796487736847,
+   "logloss_7d": 0.03998865382156353
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=1000 | alvo 7d",
@@ -1322,10 +1322,10 @@
    "sinais": "noticias+mercados",
    "l2": 1000.0,
    "alvo": 7,
-   "brier_30d": 0.019825594612645308,
-   "logloss_30d": 0.11833618189797747,
-   "brier_7d": 0.005014948408243367,
-   "logloss_7d": 0.0370788787034841
+   "brier_30d": 0.020244901490295196,
+   "logloss_30d": 0.11946920142070289,
+   "brier_7d": 0.005428802810012653,
+   "logloss_7d": 0.03999173570924021
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=300 | alvo 7d",
@@ -1333,10 +1333,10 @@
    "sinais": "noticias+avisos",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.01982047795114088,
-   "logloss_30d": 0.12094422834846287,
-   "brier_7d": 0.005014409691931765,
-   "logloss_7d": 0.037062857404708445
+   "brier_30d": 0.020236416263894916,
+   "logloss_30d": 0.12125474098719295,
+   "brier_7d": 0.005428592683289325,
+   "logloss_7d": 0.04021540931661604
   },
   {
    "config": "ucdp_desde_1946 | noticias | l2=300 | alvo 7d",
@@ -1344,10 +1344,10 @@
    "sinais": "noticias",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.019820170545587202,
-   "logloss_30d": 0.12097638057634894,
-   "brier_7d": 0.005014402010318348,
-   "logloss_7d": 0.03707071639096257
+   "brier_30d": 0.02023623610761833,
+   "logloss_30d": 0.12129086865443205,
+   "brier_7d": 0.005428585310639695,
+   "logloss_7d": 0.04022307681305753
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=300 | alvo 7d",
@@ -1355,10 +1355,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.019821524519521842,
-   "logloss_30d": 0.12103704197225508,
-   "brier_7d": 0.0050142887360322625,
-   "logloss_7d": 0.03706260872969707
+   "brier_30d": 0.020238103603927433,
+   "logloss_30d": 0.12138110952155311,
+   "brier_7d": 0.005428506328270383,
+   "logloss_7d": 0.04025351058680107
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=300 | alvo 7d",
@@ -1366,10 +1366,10 @@
    "sinais": "noticias+mercados",
    "l2": 300.0,
    "alvo": 7,
-   "brier_30d": 0.01982121165008932,
-   "logloss_30d": 0.12106926676592866,
-   "brier_7d": 0.005014280033169861,
-   "logloss_7d": 0.03707042952097057
+   "brier_30d": 0.02023791352297863,
+   "logloss_30d": 0.12141733233015652,
+   "brier_7d": 0.005428497830333487,
+   "logloss_7d": 0.04026113841566698
   },
   {
    "config": "ucdp_desde_1946 | noticias | l2=100 | alvo 7d",
@@ -1377,10 +1377,10 @@
    "sinais": "noticias",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.01992434390409079,
-   "logloss_30d": 0.12507635723746446,
-   "brier_7d": 0.005019093719138324,
-   "logloss_7d": 0.036899643273170704
+   "brier_30d": 0.020334459228028456,
+   "logloss_30d": 0.12457330186417996,
+   "brier_7d": 0.005433367374240179,
+   "logloss_7d": 0.04012424740143884
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=100 | alvo 7d",
@@ -1388,10 +1388,10 @@
    "sinais": "noticias+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019924181080722563,
-   "logloss_30d": 0.12508681174067554,
-   "brier_7d": 0.005019078697871781,
-   "logloss_7d": 0.03690077485950366
+   "brier_30d": 0.020334385435019278,
+   "logloss_30d": 0.12458734885520169,
+   "brier_7d": 0.005433352358504686,
+   "logloss_7d": 0.04012575103037832
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=100 | alvo 7d",
@@ -1399,10 +1399,10 @@
    "sinais": "noticias+mercados",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019924527986769983,
-   "logloss_30d": 0.1253016935519258,
-   "brier_7d": 0.00501874158075654,
-   "logloss_7d": 0.03690849254768126
+   "brier_30d": 0.020336711185331167,
+   "logloss_30d": 0.12489054248987123,
+   "brier_7d": 0.00543309184125691,
+   "logloss_7d": 0.040238233755007714
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=100 | alvo 7d",
@@ -1410,10 +1410,10 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 100.0,
    "alvo": 7,
-   "brier_30d": 0.019924451092945737,
-   "logloss_30d": 0.12530951221772524,
-   "brier_7d": 0.005018731689630747,
-   "logloss_7d": 0.036909159763512535
+   "brier_30d": 0.02033670184972263,
+   "logloss_30d": 0.124901569158491,
+   "brier_7d": 0.005433081919620241,
+   "logloss_7d": 0.040239208000415916
   },
   {
    "config": "ucdp_desde_1946 | noticias | l2=30 | alvo 7d",
@@ -1421,10 +1421,10 @@
    "sinais": "noticias",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.02025258492844552,
-   "logloss_30d": 0.12940604441819925,
-   "brier_7d": 0.005039686265874182,
-   "logloss_7d": 0.03742044775168032
+   "brier_30d": 0.020645466936451397,
+   "logloss_30d": 0.1279190998480792,
+   "brier_7d": 0.00545396297987516,
+   "logloss_7d": 0.04057304248648048
   },
   {
    "config": "ucdp_desde_1946 | noticias+avisos | l2=30 | alvo 7d",
@@ -1432,10 +1432,10 @@
    "sinais": "noticias+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.02024791998084822,
-   "logloss_30d": 0.12981996670137066,
-   "brier_7d": 0.005039434374079079,
-   "logloss_7d": 0.037482353535188175
+   "brier_30d": 0.020643030398574673,
+   "logloss_30d": 0.12834928173245905,
+   "brier_7d": 0.005453715161778416,
+   "logloss_7d": 0.040637763190397136
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados | l2=30 | alvo 7d",
@@ -1443,10 +1443,10 @@
    "sinais": "noticias+mercados",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.02025629149505912,
-   "logloss_30d": 0.1299557369229538,
-   "brier_7d": 0.0050418353476669705,
-   "logloss_7d": 0.03749141174385954
+   "brier_30d": 0.0206564258719109,
+   "logloss_30d": 0.12868515791938714,
+   "brier_7d": 0.005456332595147287,
+   "logloss_7d": 0.040914487594896125
   },
   {
    "config": "ucdp_desde_1946 | noticias+mercados+avisos | l2=30 | alvo 7d",
@@ -1454,20 +1454,20 @@
    "sinais": "noticias+mercados+avisos",
    "l2": 30.0,
    "alvo": 7,
-   "brier_30d": 0.02025073125068257,
-   "logloss_30d": 0.13032137549505277,
-   "brier_7d": 0.005041496493750601,
-   "logloss_7d": 0.03754187598101536
+   "brier_30d": 0.0206525098595676,
+   "logloss_30d": 0.12906462087920914,
+   "brier_7d": 0.00545599269272754,
+   "logloss_7d": 0.040966415120291706
   }
  ],
  "melhor": "ucdp_meia_vida_5anos | noticias | l2=30 | alvo 30d",
  "melhor_so_taxa_base": "ucdp_meia_vida_5anos | so_taxa_base",
  "por_frente_30d": {
   "ira-israel": {
-   "dias": 2415,
-   "positivos": 147,
-   "modelo_brier": 0.0557131727067131,
-   "taxa_base_brier": 0.05819850697831598
+   "dias": 2405,
+   "positivos": 150,
+   "modelo_brier": 0.05583955045412889,
+   "taxa_base_brier": 0.05941908374383021
   },
   "russia-otan": {
    "dias": 2476,
@@ -1491,21 +1491,21 @@
   },
   {
    "faixa": "1 a 5%",
-   "dias": 1631,
-   "media_prevista": 0.0196269395482116,
-   "frequencia_observada": 0.03862660944206009
+   "dias": 1623,
+   "media_prevista": 0.0195745871996306,
+   "frequencia_observada": 0.038817005545286505
   },
   {
    "faixa": "5 a 15%",
-   "dias": 287,
-   "media_prevista": 0.08631312346967546,
-   "frequencia_observada": 0.2264808362369338
+   "dias": 269,
+   "media_prevista": 0.0851766896548442,
+   "frequencia_observada": 0.20817843866171004
   },
   {
    "faixa": "15 a 40%",
-   "dias": 60,
-   "media_prevista": 0.2107383491796925,
-   "frequencia_observada": 0.18333333333333332
+   "dias": 76,
+   "media_prevista": 0.21856183647236538,
+   "frequencia_observada": 0.3026315789473684
   },
   {
    "faixa": "40% ou mais",
@@ -1523,15 +1523,15 @@
   },
   {
    "faixa": "1 a 5%",
-   "dias": 1355,
-   "media_prevista": 0.016880811078269924,
-   "frequencia_observada": 0.08487084870848709
+   "dias": 1342,
+   "media_prevista": 0.01660394760718588,
+   "frequencia_observada": 0.07600596125186289
   },
   {
    "faixa": "5 a 15%",
-   "dias": 143,
-   "media_prevista": 0.05467907672806386,
-   "frequencia_observada": 0.0
+   "dias": 146,
+   "media_prevista": 0.06485459495697297,
+   "frequencia_observada": 0.1095890410958904
   },
   {
    "faixa": "15 a 40%",
@@ -1690,14 +1690,36 @@
   },
   {
    "frente": "ira-israel",
+   "inicio": "2026-05-25",
+   "modelo_30d_antes": 0.043985441776567345,
+   "modelo_14d_antes": 0.05428758689097734,
+   "modelo_7d_antes": 0.06952267951185441,
+   "modelo_1d_antes": 0.1089558311785219,
+   "taxa_base_30d_antes": 0.03509566553523625,
+   "taxa_base_7d_antes": 0.04567587753400915,
+   "taxa_base_1d_antes": 0.045576854090476404
+  },
+  {
+   "frente": "ira-israel",
    "inicio": "2026-06-07",
    "modelo_30d_antes": 0.05711605204353455,
    "modelo_14d_antes": 0.1089558311785219,
-   "modelo_7d_antes": 0.10335836095579493,
-   "modelo_1d_antes": 0.0710143841730037,
+   "modelo_7d_antes": null,
+   "modelo_1d_antes": 0.08730170939295814,
    "taxa_base_30d_antes": 0.04584139562327228,
-   "taxa_base_7d_antes": 0.04546159846250209,
-   "taxa_base_1d_antes": 0.045363040322272785
+   "taxa_base_7d_antes": null,
+   "taxa_base_1d_antes": 0.05612258650093526
+  },
+  {
+   "frente": "ira-israel",
+   "inicio": "2026-11-17",
+   "modelo_30d_antes": 0.1727086146124467,
+   "modelo_14d_antes": null,
+   "modelo_7d_antes": null,
+   "modelo_1d_antes": null,
+   "taxa_base_30d_antes": 0.06366064491693448,
+   "taxa_base_7d_antes": null,
+   "taxa_base_1d_antes": null
   }
  ],
  "modelo_final": {
@@ -1708,118 +1730,118 @@
    5,
    0.1
   ],
-  "intercepto": 0.8859869028040039,
+  "intercepto": 0.8944715883996884,
   "pesos": {
-   "forca_z1": 0.18515303364675242,
-   "forca_z7": 0.06238930024160383,
-   "ameacas_z7": 0.032910890876639134,
-   "postura_z7": 0.05962776304880098,
-   "eventos_z7": 0.07478000617126439,
-   "artigos_z7": -0.10592029649325606,
-   "tom_z7": 0.1342863380835071,
-   "goldstein_z7": 0.3223392543460133
+   "forca_z1": 0.1700219546504514,
+   "forca_z7": 0.011601024794454027,
+   "ameacas_z7": 0.1318504974420034,
+   "postura_z7": 0.10967841616218883,
+   "eventos_z7": 0.09636383513455725,
+   "artigos_z7": -0.19428674613634989,
+   "tom_z7": 0.13018748682739809,
+   "goldstein_z7": 0.31060242101779706
   },
   "l2": 30.0,
-  "positivos": 175,
+  "positivos": 178,
   "covariancia": [
    [
-    0.00851289,
-    -0.00079727,
-    0.00028144,
-    -0.00073816,
-    -0.00044223,
-    0.00025727,
-    0.00036659,
-    -0.00062419,
-    -0.00149101
+    0.00840346,
+    -0.00067289,
+    0.00047792,
+    -0.00114965,
+    -0.00069193,
+    0.0002344,
+    0.00064762,
+    -0.00056511,
+    -0.0014559
    ],
    [
-    -0.00079727,
-    0.00705177,
-    -0.00268357,
-    -0.00018001,
-    -0.00013092,
-    -0.00013683,
-    0.00010137,
-    0.00018173,
-    -0.00010252
+    -0.00067289,
+    0.00705582,
+    -0.00266387,
+    -0.00023146,
+    -0.00014113,
+    -0.00012619,
+    0.00014865,
+    0.00020355,
+    -0.00014773
    ],
    [
-    0.00028144,
-    -0.00268357,
-    0.00661391,
-    -0.00049942,
-    -0.00043094,
-    -0.00203691,
-    -0.00080345,
-    0.00017976,
-    0.00187123
+    0.00047792,
+    -0.00266387,
+    0.00664778,
+    -0.00044861,
+    -0.00043433,
+    -0.00208438,
+    -0.0008845,
+    0.00019738,
+    0.00190884
    ],
    [
-    -0.00073816,
-    -0.00018001,
-    -0.00049942,
-    0.00456236,
-    -0.00053745,
-    -0.00199156,
-    -0.00052941,
-    0.0001801,
-    0.00091555
+    -0.00114965,
+    -0.00023146,
+    -0.00044861,
+    0.00417317,
+    -0.0004024,
+    -0.00203557,
+    -0.00040022,
+    0.00016492,
+    0.00091394
    ],
    [
-    -0.00044223,
-    -0.00013092,
-    -0.00043094,
-    -0.00053745,
-    0.002781,
-    -0.00026709,
-    -0.00012552,
-    0.00018329,
-    3.733e-05
+    -0.00069193,
+    -0.00014113,
+    -0.00043433,
+    -0.0004024,
+    0.00247685,
+    -0.0002366,
+    -0.00013935,
+    0.00015991,
+    5.688e-05
    ],
    [
-    0.00025727,
-    -0.00013683,
-    -0.00203691,
-    -0.00199156,
-    -0.00026709,
-    0.00741577,
-    -0.00486676,
-    -0.00033714,
-    -0.00137017
+    0.0002344,
+    -0.00012619,
+    -0.00208438,
+    -0.00203557,
+    -0.0002366,
+    0.00718518,
+    -0.00453177,
+    -0.00034667,
+    -0.00139282
    ],
    [
-    0.00036659,
-    0.00010137,
-    -0.00080345,
-    -0.00052941,
-    -0.00012552,
-    -0.00486676,
-    0.00745846,
-    0.00018086,
-    -0.00073081
+    0.00064762,
+    0.00014865,
+    -0.0008845,
+    -0.00040022,
+    -0.00013935,
+    -0.00453177,
+    0.00711807,
+    0.00018137,
+    -0.00074081
    ],
    [
-    -0.00062419,
-    0.00018173,
-    0.00017976,
-    0.0001801,
-    0.00018329,
-    -0.00033714,
-    0.00018086,
-    0.00266723,
-    -0.00172208
+    -0.00056511,
+    0.00020355,
+    0.00019738,
+    0.00016492,
+    0.00015991,
+    -0.00034667,
+    0.00018137,
+    0.00270444,
+    -0.00173067
    ],
    [
-    -0.00149101,
-    -0.00010252,
-    0.00187123,
-    0.00091555,
-    3.733e-05,
-    -0.00137017,
-    -0.00073081,
-    -0.00172208,
-    0.0037094
+    -0.0014559,
+    -0.00014773,
+    0.00190884,
+    0.00091394,
+    5.688e-05,
+    -0.00139282,
+    -0.00074081,
+    -0.00173067,
+    0.00371616
    ]
   ]
  }
