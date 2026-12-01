@@ -1,8 +1,8 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-30T19:34:45+00:00",
- "proxima_coleta": "2026-12-01T00:23:00+00:00",
- "dados_ate": "2026-11-30T19:34:17+00:00",
+ "gerado_em": "2026-12-01T16:20:56+00:00",
+ "proxima_coleta": "2026-12-01T18:23:00+00:00",
+ "dados_ate": "2026-12-01T16:20:36+00:00",
  "fontes": [
   {
    "categoria": "noticias",
@@ -55,42 +55,42 @@
    "nome": "Irã x Israel/EUA",
    "curto": "Irã e Israel",
    "partes": "Irã, Israel e EUA",
-   "p30": 0.12982,
-   "p7": 0.03192,
-   "p1": 0.00462,
-   "lo": 0.11578,
-   "hi": 0.14528,
-   "prior30": 0.07652,
-   "p30_modelo": 0.06898,
-   "lambda": 0.0046352,
-   "L": -1.9026,
+   "p30": 0.12881,
+   "p7": 0.03166,
+   "p1": 0.00459,
+   "lo": 0.11605,
+   "hi": 0.14274,
+   "prior30": 0.07649,
+   "p30_modelo": 0.08205,
+   "lambda": 0.0045965,
+   "L": -1.9116,
    "estado": "TENSAO",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     -0.1043
+     -0.1572
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     -0.3449
+     -0.3002
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     -0.1143
+     -0.1204
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     0.3296
+     0.3339
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     -0.7725
+     -0.5744
     ],
     [
      "Ajuste geral do modelo",
@@ -100,7 +100,7 @@
     [
      "Mercado de previsão",
      "combinação com o mercado, ajustado à nossa definição",
-     0.6999
+     0.5032
     ]
    ],
    "fatores": [
@@ -114,41 +114,33 @@
     ],
     [
      "down",
-     "Ameaças entre as partes na última semana: bem abaixo do normal dos últimos 90 dias"
+     "Volume de notícias envolvendo as partes na última semana: muito abaixo do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": -0.478,
-    "forca_z7": -1.987,
-    "ameacas_z7": -2.616,
-    "postura_z7": -1.042,
-    "eventos_z7": -3.466,
-    "artigos_z7": -3.415,
-    "tom_z7": -1.643,
-    "goldstein_z7": -1.798
+    "forca_z1": -0.788,
+    "forca_z7": -2.002,
+    "ameacas_z7": -2.277,
+    "postura_z7": -1.098,
+    "eventos_z7": -3.248,
+    "artigos_z7": -3.33,
+    "tom_z7": -1.247,
+    "goldstein_z7": -1.326
    },
    "mercado": {
-    "prob": 0.308,
-    "prob_prazo": 0.17,
+    "prob": 0.262,
+    "prob_prazo": 0.135,
     "ate": "2026-12-15",
-    "dias": 15,
-    "texto": "Chance de o cessar-fogo entre Israel e Irã acabar até 15/12: 17,0%",
+    "dias": 14,
+    "texto": "Chance de o cessar-fogo entre Israel e Irã acabar até 15/12: 13,5%",
     "peso": 0.5,
     "ajuste": 0.75,
-    "ajustada": 0.231,
+    "ajustada": 0.1965,
     "validado": true
    },
    "validado": true,
-   "delta7": 0.04358,
+   "delta7": 0.03837,
    "serie": [
-    {
-     "d": "2026-09-02",
-     "p30": 0.06963,
-     "p7": 0.0167,
-     "p1": 0.0024,
-     "lo": 0.05589,
-     "hi": 0.08644
-    },
     {
      "d": "2026-09-03",
      "p30": 0.05187,
@@ -860,6 +852,14 @@
      "p1": 0.00462,
      "lo": 0.11578,
      "hi": 0.14528
+    },
+    {
+     "d": "2026-12-01",
+     "p30": 0.12881,
+     "p7": 0.03166,
+     "p1": 0.00459,
+     "lo": 0.11605,
+     "hi": 0.14274
     }
    ]
   },
@@ -868,42 +868,42 @@
    "nome": "Rússia x OTAN",
    "curto": "Rússia e OTAN",
    "partes": "Rússia e países da OTAN",
-   "p30": 0.00753,
-   "p7": 0.00176,
-   "p1": 0.00025,
-   "lo": 0.00625,
-   "hi": 0.00908,
+   "p30": 0.00663,
+   "p7": 0.00155,
+   "p1": 0.00022,
+   "lo": 0.00571,
+   "hi": 0.00771,
    "prior30": 0.00114,
-   "p30_modelo": 0.00298,
-   "lambda": 0.0002519,
-   "L": -4.8809,
+   "p30_modelo": 0.0026,
+   "lambda": 0.0002217,
+   "L": -5.0091,
    "estado": "ESTAVEL",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     0.0445
+     0.1575
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     0.0399
+     0.0219
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     0.5121
+     0.3854
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     0.0986
+     0.055
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     -0.6246
+     -0.6859
     ],
     [
      "Ajuste geral do modelo",
@@ -913,7 +913,7 @@
     [
      "Mercado de previsão",
      "combinação com o mercado, ajustado à nossa definição",
-     0.9314
+     0.9397
     ]
    ],
    "fatores": [
@@ -927,41 +927,33 @@
     ],
     [
      "up",
-     "Quantidade de reportagens sobre as partes na última semana: um pouco abaixo do normal dos últimos 90 dias"
+     "Quantidade de reportagens sobre as partes na última semana: dentro do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": 0.164,
-    "forca_z7": 1.429,
-    "ameacas_z7": 0.302,
-    "postura_z7": 4.67,
-    "eventos_z7": -1.261,
-    "artigos_z7": -1.133,
-    "tom_z7": 0.402,
-    "goldstein_z7": -2.179
+    "forca_z1": 0.868,
+    "forca_z7": 0.861,
+    "ameacas_z7": 0.166,
+    "postura_z7": 3.514,
+    "eventos_z7": -1.086,
+    "artigos_z7": -0.822,
+    "tom_z7": 0.078,
+    "goldstein_z7": -2.241
    },
    "mercado": {
-    "prob": 0.1109,
-    "prob_prazo": 0.115,
+    "prob": 0.099,
+    "prob_prazo": 0.1,
     "ate": "2026-12-31",
-    "dias": 31,
-    "texto": "Chance de um choque militar entre OTAN e Rússia até 31/12: 11,5%",
+    "dias": 30,
+    "texto": "Chance de um choque militar entre OTAN e Rússia até 31/12: 10,0%",
     "peso": 0.5,
     "ajuste": 0.17,
-    "ajustada": 0.0189,
+    "ajustada": 0.0168,
     "validado": false
    },
    "validado": false,
-   "delta7": -0.00341,
+   "delta7": -0.00022,
    "serie": [
-    {
-     "d": "2026-09-02",
-     "p30": 0.00602,
-     "p7": 0.00141,
-     "p1": 0.0002,
-     "lo": 0.00379,
-     "hi": 0.00955
-    },
     {
      "d": "2026-09-03",
      "p30": 0.0052,
@@ -1673,6 +1665,14 @@
      "p1": 0.00025,
      "lo": 0.00625,
      "hi": 0.00908
+    },
+    {
+     "d": "2026-12-01",
+     "p30": 0.00663,
+     "p7": 0.00155,
+     "p1": 0.00022,
+     "lo": 0.00571,
+     "hi": 0.00771
     }
    ]
   },
@@ -1681,42 +1681,42 @@
    "nome": "China x Taiwan",
    "curto": "China e Taiwan",
    "partes": "China e Taiwan",
-   "p30": 0.00424,
-   "p7": 0.00099,
+   "p30": 0.00416,
+   "p7": 0.00097,
    "p1": 0.00014,
-   "lo": 0.00317,
-   "hi": 0.00568,
+   "lo": 0.00316,
+   "hi": 0.00548,
    "prior30": 0.00114,
-   "p30_modelo": 0.00277,
-   "lambda": 0.0001416,
-   "L": -5.4583,
+   "p30_modelo": 0.00251,
+   "lambda": 0.000139,
+   "L": -5.4769,
    "estado": "ESTAVEL",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     -0.0191
+     0.0158
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     0.1963
+     0.295
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     0.0643
+     0.067
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     -0.3456
+     -0.3763
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     0.0983
+     -0.1045
     ],
     [
      "Ajuste geral do modelo",
@@ -1726,55 +1726,47 @@
     [
      "Mercado de previsão",
      "combinação com o mercado, ajustado à nossa definição",
-     0.4289
+     0.5076
     ]
    ],
    "fatores": [
     [
      "down",
-     "Quantidade de reportagens sobre as partes na última semana: bem acima do normal dos últimos 90 dias"
+     "Quantidade de reportagens sobre as partes na última semana: muito acima do normal dos últimos 90 dias"
     ],
     [
      "up",
-     "Volume de notícias envolvendo as partes na última semana: bem acima do normal dos últimos 90 dias"
+     "Ameaças entre as partes na última semana: bem acima do normal dos últimos 90 dias"
     ],
     [
-     "up",
-     "Ameaças entre as partes na última semana: um pouco acima do normal dos últimos 90 dias"
+     "down",
+     "Equilíbrio entre gestos de cooperação e de conflito na última semana: dentro do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": -0.522,
-    "forca_z7": 6.0,
-    "ameacas_z7": 1.489,
-    "postura_z7": 0.586,
-    "eventos_z7": 2.119,
-    "artigos_z7": 2.83,
-    "tom_z7": 0.467,
-    "goldstein_z7": 0.121
+    "forca_z1": -0.313,
+    "forca_z7": 5.95,
+    "ameacas_z7": 2.237,
+    "postura_z7": 0.611,
+    "eventos_z7": 2.443,
+    "artigos_z7": 3.149,
+    "tom_z7": 1.055,
+    "goldstein_z7": -0.778
    },
    "mercado": {
-    "prob": 0.013,
-    "prob_prazo": 0.0135,
+    "prob": 0.0139,
+    "prob_prazo": 0.014,
     "ate": "2026-12-31",
-    "dias": 31,
+    "dias": 30,
     "texto": "Chance de um choque militar entre China e Taiwan até 31/12: 1,4%",
     "peso": 0.5,
     "ajuste": 0.5,
-    "ajustada": 0.0065,
+    "ajustada": 0.0069,
     "validado": false
    },
    "validado": false,
-   "delta7": -0.00161,
+   "delta7": -0.00255,
    "serie": [
-    {
-     "d": "2026-09-02",
-     "p30": 0.0008,
-     "p7": 0.00019,
-     "p1": 3e-05,
-     "lo": 0.0006,
-     "hi": 0.00106
-    },
     {
      "d": "2026-09-03",
      "p30": 0.00105,
@@ -2486,6 +2478,14 @@
      "p1": 0.00014,
      "lo": 0.00317,
      "hi": 0.00568
+    },
+    {
+     "d": "2026-12-01",
+     "p30": 0.00416,
+     "p7": 0.00097,
+     "p1": 0.00014,
+     "lo": 0.00316,
+     "hi": 0.00548
     }
    ]
   }
