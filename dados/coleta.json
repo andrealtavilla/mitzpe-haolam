@@ -1,0 +1,4959 @@
+{
+ "gerado_em": "2026-12-05T15:50:12+00:00",
+ "duracao_s": 13.2,
+ "fontes": {
+  "gdelt:diario": {
+   "ativa": true,
+   "detalhe": "105 dias no histórico; 0 baixados agora; 0 falhas"
+  },
+  "gdelt:24h": {
+   "ativa": true,
+   "detalhe": "95 de 96 arquivos de 15 min; último 2026-12-05T16:00:00+00:00"
+  },
+  "mercado:brent": {
+   "ativa": true,
+   "detalhe": "Yahoo BZ=F, 127 dias"
+  },
+  "mercado:ouro": {
+   "ativa": true,
+   "detalhe": "Yahoo GC=F, 127 dias"
+  },
+  "mercado:ita": {
+   "ativa": true,
+   "detalhe": "Yahoo ITA, 127 dias"
+  },
+  "mercado:usd_ils": {
+   "ativa": true,
+   "detalhe": "Yahoo ILS=X, 131 dias"
+  },
+  "mercado:usd_rub": {
+   "ativa": true,
+   "detalhe": "Yahoo RUB=X, 131 dias"
+  },
+  "mercado:usd_twd": {
+   "ativa": true,
+   "detalhe": "Yahoo TWD=X, 131 dias"
+  },
+  "polymarket": {
+   "ativa": true,
+   "detalhe": "45 mercados candidatos; 1 buscas falharam"
+  },
+  "espaco_aereo": {
+   "ativa": true,
+   "detalhe": "contagem atual gravada (sem peso no modelo)"
+  },
+  "fcdo": {
+   "ativa": true,
+   "detalhe": "1032 dias com mudanças"
+  }
+ },
+ "gdelt_ultimas_24h": {
+  "_total_eventos": 90266,
+  "ira-israel": {
+   "eventos": 573,
+   "ameacas_13": 35,
+   "postura_15": 0,
+   "forca_18_20": 111,
+   "artigos": 2037,
+   "goldstein_medio": -0.987,
+   "tom_medio": -3.168
+  },
+  "russia-otan": {
+   "eventos": 862,
+   "ameacas_13": 40,
+   "postura_15": 3,
+   "forca_18_20": 73,
+   "artigos": 2754,
+   "goldstein_medio": 0.045,
+   "tom_medio": -3.897
+  },
+  "china-taiwan": {
+   "eventos": 31,
+   "ameacas_13": 0,
+   "postura_15": 0,
+   "forca_18_20": 0,
+   "artigos": 112,
+   "goldstein_medio": -0.003,
+   "tom_medio": -1.232
+  }
+ },
+ "features": {
+  "ira-israel": {
+   "gdelt": {
+    "ameacas_13": {
+     "bruto_24h": 35,
+     "valor_24h": 3.8774,
+     "media_base": 5.054,
+     "z": -0.36,
+     "razao": 0.77,
+     "dias_base": 90
+    },
+    "postura_15": {
+     "bruto_24h": 0,
+     "valor_24h": 0.0,
+     "media_base": 0.303,
+     "z": -0.73,
+     "razao": 0.0,
+     "dias_base": 90
+    },
+    "forca_18_20": {
+     "bruto_24h": 111,
+     "valor_24h": 12.297,
+     "media_base": 9.603,
+     "z": 0.69,
+     "razao": 1.28,
+     "dias_base": 90
+    },
+    "eventos": {
+     "bruto_24h": 573,
+     "valor_24h": 63.4791,
+     "media_base": 69.298,
+     "z": -0.25,
+     "razao": 0.92,
+     "dias_base": 90
+    },
+    "artigos": {
+     "bruto_24h": 2037,
+     "valor_24h": 225.6664,
+     "media_base": 221.431,
+     "z": 0.06,
+     "razao": 1.02,
+     "dias_base": 90
+    },
+    "tom_medio": {
+     "bruto_24h": -3.168,
+     "valor_24h": -3.168,
+     "media_base": -3.716,
+     "z": 0.88,
+     "razao": null,
+     "dias_base": 90
+    },
+    "goldstein_medio": {
+     "bruto_24h": -0.987,
+     "valor_24h": -0.987,
+     "media_base": -0.772,
+     "z": -0.28,
+     "razao": null,
+     "dias_base": 90
+    }
+   },
+   "principais": [
+    {
+     "metrica": "tom_medio",
+     "z": 0.88,
+     "texto": "Tom médio das notícias entre Irã e Israel/EUA: 0,9 desvios acima do normal"
+    },
+    {
+     "metrica": "postura_15",
+     "z": -0.73,
+     "texto": "Movimentação militar (CAMEO 15x) entre Irã e Israel/EUA: nenhum registro nas últimas 24 horas"
+    },
+    {
+     "metrica": "forca_18_20",
+     "z": 0.69,
+     "texto": "Uso de força (CAMEO 18x a 20x) entre Irã e Israel/EUA: 1,3× acima do normal de 90 dias"
+    }
+   ]
+  },
+  "russia-otan": {
+   "gdelt": {
+    "ameacas_13": {
+     "bruto_24h": 40,
+     "valor_24h": 4.4313,
+     "media_base": 3.226,
+     "z": 0.86,
+     "razao": 1.37,
+     "dias_base": 90
+    },
+    "postura_15": {
+     "bruto_24h": 3,
+     "valor_24h": 0.3324,
+     "media_base": 0.572,
+     "z": -0.38,
+     "razao": 0.58,
+     "dias_base": 90
+    },
+    "forca_18_20": {
+     "bruto_24h": 73,
+     "valor_24h": 8.0872,
+     "media_base": 4.406,
+     "z": 1.09,
+     "razao": 1.84,
+     "dias_base": 90
+    },
+    "eventos": {
+     "bruto_24h": 862,
+     "valor_24h": 95.4955,
+     "media_base": 74.954,
+     "z": 0.79,
+     "razao": 1.27,
+     "dias_base": 90
+    },
+    "artigos": {
+     "bruto_24h": 2754,
+     "valor_24h": 305.0983,
+     "media_base": 239.983,
+     "z": 0.81,
+     "razao": 1.27,
+     "dias_base": 90
+    },
+    "tom_medio": {
+     "bruto_24h": -3.897,
+     "valor_24h": -3.897,
+     "media_base": -3.064,
+     "z": -1.21,
+     "razao": null,
+     "dias_base": 90
+    },
+    "goldstein_medio": {
+     "bruto_24h": 0.045,
+     "valor_24h": 0.045,
+     "media_base": 0.453,
+     "z": -0.43,
+     "razao": null,
+     "dias_base": 90
+    }
+   },
+   "principais": [
+    {
+     "metrica": "tom_medio",
+     "z": -1.21,
+     "texto": "Tom médio das notícias entre Rússia e OTAN: 1,2 desvios abaixo do normal"
+    },
+    {
+     "metrica": "forca_18_20",
+     "z": 1.09,
+     "texto": "Uso de força (CAMEO 18x a 20x) entre Rússia e OTAN: 1,8× acima do normal de 90 dias"
+    },
+    {
+     "metrica": "ameacas_13",
+     "z": 0.86,
+     "texto": "Ameaças (CAMEO 13x) entre Rússia e OTAN: 1,4× acima do normal de 90 dias"
+    }
+   ]
+  },
+  "china-taiwan": {
+   "gdelt": {
+    "ameacas_13": {
+     "bruto_24h": 0,
+     "valor_24h": 0.0,
+     "media_base": 0.34,
+     "z": -0.95,
+     "razao": 0.0,
+     "dias_base": 90
+    },
+    "postura_15": {
+     "bruto_24h": 0,
+     "valor_24h": 0.0,
+     "media_base": 0.079,
+     "z": -0.54,
+     "razao": 0.0,
+     "dias_base": 90
+    },
+    "forca_18_20": {
+     "bruto_24h": 0,
+     "valor_24h": 0.0,
+     "media_base": 0.219,
+     "z": -0.48,
+     "razao": 0.0,
+     "dias_base": 90
+    },
+    "eventos": {
+     "bruto_24h": 31,
+     "valor_24h": 3.4343,
+     "media_base": 8.833,
+     "z": -1.03,
+     "razao": 0.39,
+     "dias_base": 90
+    },
+    "artigos": {
+     "bruto_24h": 112,
+     "valor_24h": 12.4078,
+     "media_base": 32.528,
+     "z": -1.03,
+     "razao": 0.38,
+     "dias_base": 90
+    },
+    "tom_medio": {
+     "bruto_24h": -1.232,
+     "valor_24h": -1.232,
+     "media_base": -1.508,
+     "z": 0.25,
+     "razao": null,
+     "dias_base": 90
+    },
+    "goldstein_medio": {
+     "bruto_24h": -0.003,
+     "valor_24h": -0.003,
+     "media_base": 0.304,
+     "z": -0.31,
+     "razao": null,
+     "dias_base": 90
+    }
+   },
+   "principais": [
+    {
+     "metrica": "eventos",
+     "z": -1.03,
+     "texto": "Total de eventos entre as partes entre China e Taiwan: 61% abaixo do normal de 90 dias"
+    },
+    {
+     "metrica": "artigos",
+     "z": -1.03,
+     "texto": "Volume de cobertura (artigos) entre China e Taiwan: 62% abaixo do normal de 90 dias"
+    },
+    {
+     "metrica": "ameacas_13",
+     "z": -0.95,
+     "texto": "Ameaças (CAMEO 13x) entre China e Taiwan: nenhum registro nas últimas 24 horas"
+    }
+   ]
+  }
+ },
+ "mercados": {
+  "brent": {
+   "data": "2026-12-04",
+   "fechamento": 91.63,
+   "variacao_1d_pct": -1.41,
+   "z": -0.51
+  },
+  "ouro": {
+   "data": "2026-12-04",
+   "fechamento": 3783.3,
+   "variacao_1d_pct": 0.33,
+   "z": 0.26
+  },
+  "ita": {
+   "data": "2026-12-04",
+   "fechamento": 73.17,
+   "variacao_1d_pct": -0.77,
+   "z": -0.44
+  },
+  "usd_ils": {
+   "data": "2026-12-04",
+   "fechamento": 3.2574,
+   "variacao_1d_pct": -0.21,
+   "z": -0.37
+  },
+  "usd_rub": {
+   "data": "2026-12-04",
+   "fechamento": 82.797,
+   "variacao_1d_pct": -0.2,
+   "z": -0.19
+  },
+  "usd_twd": {
+   "data": "2026-12-04",
+   "fechamento": 32.918,
+   "variacao_1d_pct": -0.14,
+   "z": -0.49
+  }
+ },
+ "polymarket_candidatos": {
+  "ira-israel": [
+   {
+    "id": "665374",
+    "pergunta": "Will the U.S. invade Iran before 2027?",
+    "slug": "will-the-us-invade-iran-before-2027",
+    "prob_sim": 0.0425,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 82733085.51357001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "3128886",
+    "pergunta": "US announces end of Iranian blockade by December 31, 2026?",
+    "slug": "us-announces-end-of-iranian-blockade-by-december-31-2026-20260727171803489-375-949-645-919-269-157-255-857",
+    "prob_sim": 0.085,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 7609020.6142070005,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2696747",
+    "pergunta": "US-Iran Final Nuclear Deal by December 31, 2026?",
+    "slug": "us-iran-final-nuclear-deal-by-december-31-2026-191",
+    "prob_sim": 0.023,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 4998401.99882,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "3399468",
+    "pergunta": "Israel x Iran ceasefire continues through December 31?",
+    "slug": "israel-x-iran-ceasefire-continues-through-december-31-415",
+    "prob_sim": 0.775,
+    "encerra": "2026-12-31T20:29:00Z",
+    "volume": 4532462.632046999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2006983",
+    "pergunta": "US obtains Iranian enriched uranium by December 31?",
+    "slug": "us-obtains-iranian-enriched-uranium-by-december-31-725-733-123-574-634",
+    "prob_sim": 0.0085,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 2772297.342145999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6367369",
+    "pergunta": "Israel x Iran ceasefire continues through December 15?",
+    "slug": "israel-x-iran-ceasefire-continues-through-december-15",
+    "prob_sim": 0.88,
+    "encerra": "2026-12-16T04:59:00Z",
+    "volume": 2137359.99664,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6831495",
+    "pergunta": "US x Iran Effective Ceasefire by November 22?",
+    "slug": "us-x-iran-effective-ceasefire-by-november-22-20261108",
+    "prob_sim": 0.0005,
+    "encerra": "2026-11-22T20:29:00Z",
+    "volume": 1779715.9157160001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "3128768",
+    "pergunta": "Iran full airspace closure by December 31?",
+    "slug": "iran-full-airspace-closure-by-december-31-20260727170429885",
+    "prob_sim": 0.08,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 1555993.9110869998,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "678747",
+    "pergunta": "Will Israel strike 4 countries in 2026?",
+    "slug": "will-israel-strike-4-countries-in-november-2025",
+    "prob_sim": 0.9275,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 1543945.0527070002,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "4906129",
+    "pergunta": "US announces end of Iranian blockade by March 31, 2027?",
+    "slug": "us-announces-end-of-iranian-blockade-by-march-31-2027",
+    "prob_sim": 0.385,
+    "encerra": "2027-04-01T03:59:00Z",
+    "volume": 1151962.523772,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "4867452",
+    "pergunta": "Next US-Iran senior diplomatic meeting by December 31, 2026?",
+    "slug": "us-x-iran-diplomatic-meeting-by-december-31-2026-20260922",
+    "prob_sim": 0.105,
+    "encerra": "2026-12-31T23:59:00Z",
+    "volume": 1053603.578783,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1170144",
+    "pergunta": "Will the US officially declare war on Iran by December 31, 2026?",
+    "slug": "will-the-us-officially-declare-war-on-iran-by-december-31-2026-746",
+    "prob_sim": 0.016,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 1006458.8051309999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6831496",
+    "pergunta": "US x Iran Effective Ceasefire by November 30?",
+    "slug": "us-x-iran-effective-ceasefire-by-november-30-20261108",
+    "prob_sim": 0.5685,
+    "encerra": "2026-11-30T20:29:00Z",
+    "volume": 862573.4564380001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6831497",
+    "pergunta": "US x Iran Effective Ceasefire by December 31?",
+    "slug": "us-x-iran-effective-ceasefire-by-december-31-20261108",
+    "prob_sim": 0.7815,
+    "encerra": "2026-12-31T20:29:00Z",
+    "volume": 707891.425629,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "678749",
+    "pergunta": "Will Israel strike 6 countries in 2026?",
+    "slug": "will-israel-strike-6-countries-in-2026",
+    "prob_sim": 0.014,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 654390.6255679999,
+    "ativo": true,
+    "fechado": false
+   }
+  ],
+  "russia-otan": [
+   {
+    "id": "1090496",
+    "pergunta": "NATO x Russia military clash by December 31, 2026?",
+    "slug": "nato-x-russia-military-clash-by-december-31-2026-244-538-582",
+    "prob_sim": 0.12,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 4299756.619253999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "4713962",
+    "pergunta": "Russia military action against an EU country by December 31, 2026?",
+    "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+    "prob_sim": 0.355,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 893772.019313,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1194695",
+    "pergunta": "Will Russia invade another country in 2026?",
+    "slug": "will-russia-invade-another-country-in-2026",
+    "prob_sim": 0.0165,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 865685.3410720001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2749367",
+    "pergunta": "Will Russia invade a NATO country by December 31, 2026?",
+    "slug": "will-russia-invade-a-nato-country-by-december-31-2026-793",
+    "prob_sim": 0.0115,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 598384.0001279998,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665243",
+    "pergunta": "NATO article 5 before 2027?",
+    "slug": "nato-article-5-before-2027",
+    "prob_sim": 0.054,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 330701.40830600006,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665353",
+    "pergunta": "Ukraine agrees not to join NATO by December 31, 2026?",
+    "slug": "ukraine-agrees-not-to-join-nato-by-december-31-2026",
+    "prob_sim": 0.0135,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 194699.83730400002,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2749382",
+    "pergunta": "NATO/EU troops fighting in Ukraine by December 31, 2026?",
+    "slug": "natoeu-troops-fighting-in-ukraine-by-december-31-2026",
+    "prob_sim": 0.0295,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 161682.99355300004,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "5203112",
+    "pergunta": "Will Russia invade another country by December 31, 2027?",
+    "slug": "will-russia-invade-another-country-by-december-31-2027",
+    "prob_sim": 0.19,
+    "encerra": "2028-01-01T04:59:00Z",
+    "volume": 120602.56172899998,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6280833",
+    "pergunta": "Ukraine agrees not to join NATO by December 31, 2027?",
+    "slug": "ukraine-agrees-not-to-join-nato-by-december-31-2027",
+    "prob_sim": 0.165,
+    "encerra": "2028-01-01T04:59:00Z",
+    "volume": 65280.57268600001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "5203096",
+    "pergunta": "Russia military action against an EU country by December 31, 2027?",
+    "slug": "russia-military-action-against-an-eu-country-by-december-31-2027",
+    "prob_sim": 0.535,
+    "encerra": "2028-01-01T04:59:00Z",
+    "volume": 59032.190025,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "7183273",
+    "pergunta": "EU country blames Russia for new sabotage attack by December 31, 2026?",
+    "slug": "eu-country-blames-russia-for-new-sabotage-attack-by-december-31-2026-20261119",
+    "prob_sim": 0.61,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 13597.965068,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "7403864",
+    "pergunta": "Russian missile or drone impact in an EU country by December 31, 2026?",
+    "slug": "russian-missile-or-drone-impact-in-an-eu-country-by-december-31-2026",
+    "prob_sim": 0.375,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 6954.209541,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "6280832",
+    "pergunta": "Ukraine agrees not to join NATO by June 30, 2027?",
+    "slug": "ukraine-agrees-not-to-join-nato-by-june-30-2027",
+    "prob_sim": 0.115,
+    "encerra": "2027-07-01T03:59:00Z",
+    "volume": 5240.531932,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "7403863",
+    "pergunta": "Russian missile or drone impact in an EU country by December 15, 2026?",
+    "slug": "russian-missile-or-drone-impact-in-an-eu-country-by-december-15-2026",
+    "prob_sim": 0.145,
+    "encerra": "2026-12-16T04:59:00Z",
+    "volume": 3384.9010719999997,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "7183274",
+    "pergunta": "EU country blames Russia for new sabotage attack by January 31, 2027?",
+    "slug": "eu-country-blames-russia-for-new-sabotage-attack-by-january-31-2027-20261119",
+    "prob_sim": 0.83,
+    "encerra": "2027-02-01T04:59:00Z",
+    "volume": 2593.1424870000005,
+    "ativo": true,
+    "fechado": false
+   }
+  ],
+  "china-taiwan": [
+   {
+    "id": "567621",
+    "pergunta": "Will China invade Taiwan by end of 2026?",
+    "slug": "will-china-invade-taiwan-before-2027",
+    "prob_sim": 0.013,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 48217663.397767015,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1633611",
+    "pergunta": "Will China invade Taiwan by December 31, 2027?",
+    "slug": "will-china-invade-taiwan-by-december-31-2027",
+    "prob_sim": 0.085,
+    "encerra": "2028-01-01T04:59:00Z",
+    "volume": 4139945.0811190004,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "677407",
+    "pergunta": "China x Taiwan military clash before 2027?",
+    "slug": "china-x-taiwan-military-clash-before-2027",
+    "prob_sim": 0.019,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 3596509.9318339997,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1811266",
+    "pergunta": "Will China invade Taiwan by June 30, 2027?",
+    "slug": "will-china-invade-taiwan-by-june-30-2027",
+    "prob_sim": 0.0485,
+    "encerra": "2027-07-01T03:59:00Z",
+    "volume": 637692.7260309999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2382819",
+    "pergunta": "Will China blockade Taiwan by December 31, 2026??",
+    "slug": "will-china-blockade-taiwan-by-in-2026",
+    "prob_sim": 0.0185,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 534634.2252310001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1131161",
+    "pergunta": "Lai Ching-te out as President of Taiwan by December 31, 2026?",
+    "slug": "lai-ching-te-out-as-president-of-taiwan-in-2026",
+    "prob_sim": 0.0105,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 111990.459932,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665270",
+    "pergunta": "Will Donald Trump visit Taiwan in 2026?",
+    "slug": "will-donald-trump-visit-taiwan-in-2026",
+    "prob_sim": 0.0085,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 90591.825425,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1175411",
+    "pergunta": "Will Donald Trump visit North Korea in 2026?",
+    "slug": "will-donald-trump-visit-north-korea-in-2026",
+    "prob_sim": 0.01,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 72205.88687,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665260",
+    "pergunta": "Will Donald Trump visit Israel in 2026?",
+    "slug": "will-donald-trump-visit-israel-in-2026",
+    "prob_sim": 0.03,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 39393.60698000001,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "2002700",
+    "pergunta": "Will Donald Trump visit Lebanon in 2026?",
+    "slug": "will-donald-trump-visit-lebanon-in-2026",
+    "prob_sim": 0.0095,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 32942.446275,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665272",
+    "pergunta": "Will Donald Trump visit Italy in 2026?",
+    "slug": "will-donald-trump-visit-italy-in-2026",
+    "prob_sim": 0.01,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 31719.74429399999,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665264",
+    "pergunta": "Will Donald Trump visit Japan in 2026?",
+    "slug": "will-donald-trump-visit-japan-in-2026",
+    "prob_sim": 0.0185,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 31586.159891,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665265",
+    "pergunta": "Will Donald Trump visit Germany in 2026?",
+    "slug": "will-donald-trump-visit-germany-in-2026",
+    "prob_sim": 0.017,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 24848.877893000004,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "1171825",
+    "pergunta": "Taiwanese Premier Cho Jung-tai out by December 31, 2026?",
+    "slug": "taiwanese-premier-cho-jung-tai-out-by-december-31-2026",
+    "prob_sim": 0.035,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 21016.819944,
+    "ativo": true,
+    "fechado": false
+   },
+   {
+    "id": "665266",
+    "pergunta": "Will Donald Trump visit South Korea in 2026?",
+    "slug": "will-donald-trump-visit-south-korea-in-2026",
+    "prob_sim": 0.033,
+    "encerra": "2027-01-01T04:59:00Z",
+    "volume": 18085.704296000004,
+    "ativo": true,
+    "fechado": false
+   }
+  ]
+ },
+ "espaco_aereo": {
+  "ira-israel": {
+   "ira": 75,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 11
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 39
+  }
+ },
+ "avisos_reino_unido": {
+  "ira-israel": {
+   "2026-12-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-11-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-11-18": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2026-10-27": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2026-07-22": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2026-06-18": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2026-06-08": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-06-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-04-14": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-04-01": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-03-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-03": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-03-01": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2026-02-28": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2026-02-27": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2026-01-21": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2026-01-14": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2025-12-10": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-11-28": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-09-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-25": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-06-22": {
+    "mudancas": 3,
+    "seguranca": 1
+   },
+   "2025-06-20": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2025-06-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-06-15": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-06-14": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2025-06-13": {
+    "mudancas": 3,
+    "seguranca": 2
+   },
+   "2025-05-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-05-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-04-02": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-03-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-03-03": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-02-27": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2024-12-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-12-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-11-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-26": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2024-10-14": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-10-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-02": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2024-09-28": {
+    "mudancas": 4,
+    "seguranca": 4
+   },
+   "2024-09-22": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-09-11": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-09-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-08-25": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-07-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-26": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2024-04-19": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2024-04-14": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2024-04-11": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-04-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-02-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-12-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-11-02": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2023-10-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-23": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2023-10-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-13": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2023-10-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-08": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-10-07": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2023-07-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-06-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-06-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-20": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-05-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-10": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-04-08": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-03-27": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-03-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-02-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-02-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-11-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-10-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-08-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-08-07": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-07-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-08": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-04-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-02-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-02-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-24": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-11-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-14": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2021-05-12": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-05-10": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-05-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-14": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2020-03-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-06": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-26": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-02-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-28": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-01-06": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2020-01-04": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2019-12-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-12-20": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-11-12": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-09-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-04-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-03-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-02-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-04": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2018-11-13": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-08-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-04-07": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-01-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-01-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-11-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-08-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-28": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2025-06-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-03-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-08-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-04-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-19": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-01-05": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-01-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-02-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-01-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-06": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-12-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-10": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-01-08": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-01-05": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-01-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-09-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-07-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-07-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-06-27": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-05-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-04-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-04-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   }
+  },
+  "russia-otan": {
+   "2026-12-01": {
+    "mudancas": 6,
+    "seguranca": 6
+   },
+   "2026-11-30": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2026-09-18": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-07-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-05-05": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-04-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-01-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-01-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-12-10": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2025-10-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-13": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2025-08-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-30": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2025-06-04": {
+    "mudancas": 12,
+    "seguranca": 0
+   },
+   "2025-05-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-04-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-02-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-01-17": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-11-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-08-23": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-07-04": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-06-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-05": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2024-03-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-24": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-03-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2024-03-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-02-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-02-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2024-02-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-12-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-12-15": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-12-14": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-12-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-30": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2023-09-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-06-30": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2023-06-25": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-06-24": {
+    "mudancas": 2,
+    "seguranca": 2
+   },
+   "2023-06-22": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2023-05-30": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2023-05-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-01-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-11-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-09-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-09-26": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-09-23": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-08-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-04-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-11": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-04-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-04-02": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-03-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-03-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-07": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-03-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-05": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-03-02": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-02-28": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-02-26": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2022-02-25": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2022-02-24": {
+    "mudancas": 5,
+    "seguranca": 3
+   },
+   "2022-02-21": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-02-17": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-01-31": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-01-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-16": {
+    "mudancas": 8,
+    "seguranca": 0
+   },
+   "2021-12-13": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-12-08": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-11-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-18": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-11-02": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-10-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-10-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-21": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-09-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-09-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-03": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-08-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-13": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-08-10": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-08-04": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-07-27": {
+    "mudancas": 7,
+    "seguranca": 0
+   },
+   "2021-07-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-07-02": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-06-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-24": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-06-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-04-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-04-16": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-04-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-02": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-01": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-01-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-26": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-01-25": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-01-22": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-01-15": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-01-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-12-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-24": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-12-23": {
+    "mudancas": 3,
+    "seguranca": 2
+   },
+   "2020-12-21": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2020-12-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-25": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-08-13": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-24": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-07-17": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-06": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-03": {
+    "mudancas": 8,
+    "seguranca": 0
+   },
+   "2020-06-19": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-06-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-06-08": {
+    "mudancas": 8,
+    "seguranca": 0
+   },
+   "2020-06-04": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-06-01": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-15": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2020-05-14": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2020-05-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-15": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-31": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-26": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-03-23": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-03-20": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-03-17": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-03-16": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-03-15": {
+    "mudancas": 7,
+    "seguranca": 0
+   },
+   "2020-03-14": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2020-03-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-07": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-02-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-12-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-12-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-10-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-10-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-07-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-06-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-11-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-11-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-08-11": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2026-04-10": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2026-03-27": {
+    "mudancas": 3,
+    "seguranca": 3
+   },
+   "2026-02-18": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2025-10-06": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2025-08-07": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2025-03-17": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2024-12-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-09-05": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2024-07-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-01-20": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-06-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-12": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2022-03-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-03": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-11-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-11": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2021-11-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-08": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2021-08-06": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-07-22": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2021-07-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-06-28": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-03-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-13": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-01-06": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-12-31": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-12-29": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-12-20": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-12-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-26": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-11-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-19": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2020-11-06": {
+    "mudancas": 8,
+    "seguranca": 0
+   },
+   "2020-10-02": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2020-09-07": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-09-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-21": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-28": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-02": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-07-01": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-05-20": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2020-05-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-01": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-13": {
+    "mudancas": 6,
+    "seguranca": 0
+   },
+   "2020-02-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-21": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2019-07-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-25": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2019-02-19": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2019-01-31": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2019-01-30": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2019-01-22": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2018-11-22": {
+    "mudancas": 5,
+    "seguranca": 0
+   },
+   "2026-12-02": {
+    "mudancas": 3,
+    "seguranca": 3
+   },
+   "2025-09-15": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-05-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-06-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-05-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-06": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-03-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-11": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-01-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-30": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-12-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-21": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-05-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-07": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-03-19": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-26": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2021-02-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-02-05": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-01-19": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-01-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-08": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2021-01-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-30": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-12-07": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-12-02": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-11-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-05": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-09-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-14": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-08-10": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-07-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-29": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2020-06-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-05": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-08": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2020-04-07": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-03-27": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-03-24": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-03-19": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-07-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-01-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-05-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-07-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-06-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-02-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-02-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-02-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-26": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-11-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-11-03": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2021-10-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-31": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-08-26": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-07-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-17": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-06-11": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-05-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-26": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-03-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-12": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-03-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-01-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-05": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-12-18": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-12-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-11-17": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-10-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-10-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-10-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-09": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-10-01": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-09-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-24": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2020-04-20": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-28": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2019-07-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-11-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-11-11": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-11-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-20": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-09-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-09-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-09-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-09-10": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2025-07-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-03-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-01-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-09-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2024-09-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-06-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-05-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-19": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-08-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-07-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-07-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-02-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-12-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-09-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-14": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-02-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-21": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-12-20": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2021-12-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-16": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-08-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-16": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-06-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-26": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-05-23": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-05-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-09": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-04-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-04": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-25": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-09-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-07-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-11-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-11-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-05-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-06-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-06-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-06-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-27": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-11-22": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2019-07-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   }
+  },
+  "china-taiwan": {
+   "2026-11-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-08-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-08-26": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2026-08-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-07-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-07-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-07-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-12-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-12-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-12-10": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-12-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-11-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-11-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-09-26": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2025-09-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-08-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-08-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-30": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2025-07-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-06-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-12-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-11-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-11-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-10-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-09-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-05-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-03-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-11-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-10-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-07-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-07-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-06-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-06-12": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-06-01": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-05-26": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2023-04-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-03-17": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2023-02-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-11-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-26": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-10-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-09-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-09-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-08-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-08-11": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-08-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-07-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-06-21": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2022-06-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-06-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-05-03": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-28": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-01-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-11": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2022-01-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-12-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-12-17": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-12-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-14": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-12-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-12-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-11-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-11-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-12": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-09-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-09-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-13": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2021-09-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-17": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-08-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-22": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-07-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-17": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-05-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-03-22": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-03-02": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-02-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-21": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2021-01-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-24": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-12-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-30": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-11-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-08": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-27": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-05-20": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-05-01": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-17": {
+    "mudancas": 2,
+    "seguranca": 1
+   },
+   "2020-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-04-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-21": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2020-03-20": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-18": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-03-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-03-04": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-02-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-07": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-02-06": {
+    "mudancas": 4,
+    "seguranca": 0
+   },
+   "2020-02-04": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-01-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-01-22": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2019-10-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-09-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-23": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2019-07-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-03-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-11-21": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2026-12-02": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-08-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2026-08-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-05-15": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2026-04-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-03-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2026-02-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-10-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-09-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-08-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2025-07-22": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2025-04-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-11-29": {
+    "mudancas": 1,
+    "seguranca": 1
+   },
+   "2024-08-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-07-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-06-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-04-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2024-01-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-12-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-12-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-09-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-08-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-05-03": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-04-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-04-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-01-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2023-01-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-30": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2022-12-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-12-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-11-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-10-31": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-08-12": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2022-07-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-06-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-22": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-04-06": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-03-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2022-01-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-10-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-09-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-08-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-25": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-07-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-06-24": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-05-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-04-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-02-18": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2021-01-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-12-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-11-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-10-23": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-30": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-09-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-08-05": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-07-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-10": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-06-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-05-29": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-04-13": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-26": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-11": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-03-02": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-02-01": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-28": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-27": {
+    "mudancas": 2,
+    "seguranca": 0
+   },
+   "2020-01-25": {
+    "mudancas": 3,
+    "seguranca": 0
+   },
+   "2020-01-21": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2020-01-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-14": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-11-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-10-04": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-09-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-09-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-29": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-15": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-09": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-08-08": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-20": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-05-07": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-04-12": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-17": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2019-01-16": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-12-19": {
+    "mudancas": 1,
+    "seguranca": 0
+   },
+   "2018-11-27": {
+    "mudancas": 1,
+    "seguranca": 0
+   }
+  }
+ },
+ "erros_gdelt_diario": []
+}
