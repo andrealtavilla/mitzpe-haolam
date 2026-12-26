@@ -1,8 +1,8 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-25T18:53:31+00:00",
- "proxima_coleta": "2026-12-26T00:23:00+00:00",
- "dados_ate": "2026-12-25T18:53:18+00:00",
+ "gerado_em": "2026-12-26T06:21:09+00:00",
+ "proxima_coleta": "2026-12-26T12:23:00+00:00",
+ "dados_ate": "2026-12-26T06:20:29+00:00",
  "fontes": [
   {
    "categoria": "noticias",
@@ -55,41 +55,41 @@
    "nome": "Irã x Israel/EUA",
    "curto": "Irã e Israel",
    "partes": "Irã, Israel e EUA",
-   "p30": 0.16231,
-   "p7": 0.04048,
-   "p1": 0.00589,
-   "lo": 0.13422,
-   "hi": 0.19497,
-   "prior30": 0.07584,
-   "lambda": 0.0059036,
-   "L": -1.6411,
-   "estado": "ALERTA",
+   "p30": 0.14982,
+   "p7": 0.03716,
+   "p1": 0.0054,
+   "lo": 0.12029,
+   "hi": 0.18507,
+   "prior30": 0.07581,
+   "lambda": 0.0054102,
+   "L": -1.7361,
+   "estado": "TENSAO",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     -0.1265
+     -0.0857
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     0.1674
+     0.3311
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     -0.0972
+     -0.0645
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     -0.1849
+     -0.2463
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     0.206
+     -0.0645
     ],
     [
      "Ajuste geral do modelo",
@@ -100,39 +100,31 @@
    "fatores": [
     [
      "down",
-     "Quantidade de reportagens sobre as partes na última semana: um pouco acima do normal dos últimos 90 dias"
+     "Quantidade de reportagens sobre as partes na última semana: bem acima do normal dos últimos 90 dias"
     ],
     [
      "up",
-     "Equilíbrio entre gestos de cooperação e de conflito na última semana: dentro do normal dos últimos 90 dias"
+     "Ameaças entre as partes na última semana: bem acima do normal dos últimos 90 dias"
     ],
     [
      "up",
-     "Volume de notícias envolvendo as partes na última semana: um pouco acima do normal dos últimos 90 dias"
+     "Volume de notícias envolvendo as partes na última semana: bem acima do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": -0.774,
-    "forca_z7": 0.435,
-    "ameacas_z7": 1.269,
-    "postura_z7": -0.886,
-    "eventos_z7": 1.999,
-    "artigos_z7": 1.944,
-    "tom_z7": -0.17,
-    "goldstein_z7": 0.734
+    "forca_z1": -0.542,
+    "forca_z7": 0.563,
+    "ameacas_z7": 2.511,
+    "postura_z7": -0.588,
+    "eventos_z7": 2.204,
+    "artigos_z7": 2.361,
+    "tom_z7": -0.934,
+    "goldstein_z7": 0.184
    },
    "mercado": null,
    "validado": true,
-   "delta7": -0.03707,
+   "delta7": -0.0425,
    "serie": [
-    {
-     "d": "2026-09-27",
-     "p30": 0.33211,
-     "p7": 0.08988,
-     "p1": 0.01336,
-     "lo": 0.2771,
-     "hi": 0.39212
-    },
     {
      "d": "2026-09-28",
      "p30": 0.30409,
@@ -844,6 +836,14 @@
      "p1": 0.00589,
      "lo": 0.13422,
      "hi": 0.19497
+    },
+    {
+     "d": "2026-12-26",
+     "p30": 0.14982,
+     "p7": 0.03716,
+     "p1": 0.0054,
+     "lo": 0.12029,
+     "hi": 0.18507
     }
    ]
   },
@@ -852,41 +852,41 @@
    "nome": "Rússia x OTAN",
    "curto": "Rússia e OTAN",
    "partes": "Rússia e países da OTAN",
-   "p30": 0.00249,
-   "p7": 0.00058,
-   "p1": 8e-05,
-   "lo": 0.00153,
-   "hi": 0.00405,
+   "p30": 0.00258,
+   "p7": 0.0006,
+   "p1": 9e-05,
+   "lo": 0.00132,
+   "hi": 0.00502,
    "prior30": 0.00114,
-   "lambda": 8.31e-05,
-   "L": -5.992,
+   "lambda": 8.61e-05,
+   "L": -5.9577,
    "estado": "ESTAVEL",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     0.7352
+     1.078
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     -0.1958
+     -0.1566
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     0.0798
+     0.4136
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     0.1469
+     -0.1339
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     -0.8752
+     -1.2759
     ],
     [
      "Ajuste geral do modelo",
@@ -901,35 +901,27 @@
     ],
     [
      "down",
-     "Equilíbrio entre gestos de cooperação e de conflito na última semana: bem mais hostil que o normal dos últimos 90 dias"
+     "Equilíbrio entre gestos de cooperação e de conflito na última semana: muito mais hostil que o normal dos últimos 90 dias"
     ],
     [
      "up",
-     "Quantidade de reportagens sobre as partes na última semana: um pouco abaixo do normal dos últimos 90 dias"
+     "Notícias de tropas, exercícios e alerta militar na última semana: muito acima do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": 4.268,
-    "forca_z7": 0.822,
-    "ameacas_z7": -1.485,
-    "postura_z7": 0.727,
-    "eventos_z7": -1.677,
-    "artigos_z7": -1.588,
-    "tom_z7": -1.842,
-    "goldstein_z7": -2.046
+    "forca_z1": 6.0,
+    "forca_z7": 4.989,
+    "ameacas_z7": -1.188,
+    "postura_z7": 3.771,
+    "eventos_z7": 0.107,
+    "artigos_z7": 0.742,
+    "tom_z7": -2.159,
+    "goldstein_z7": -3.203
    },
    "mercado": null,
    "validado": false,
-   "delta7": -0.0041,
+   "delta7": -0.00364,
    "serie": [
-    {
-     "d": "2026-09-27",
-     "p30": 0.00624,
-     "p7": 0.00146,
-     "p1": 0.00021,
-     "lo": 0.00409,
-     "hi": 0.00952
-    },
     {
      "d": "2026-09-28",
      "p30": 0.00656,
@@ -1641,6 +1633,14 @@
      "p1": 8e-05,
      "lo": 0.00153,
      "hi": 0.00405
+    },
+    {
+     "d": "2026-12-26",
+     "p30": 0.00258,
+     "p7": 0.0006,
+     "p1": 9e-05,
+     "lo": 0.00132,
+     "hi": 0.00502
     }
    ]
   },
@@ -1649,41 +1649,41 @@
    "nome": "China x Taiwan",
    "curto": "China e Taiwan",
    "partes": "China e Taiwan",
-   "p30": 0.00201,
-   "p7": 0.00047,
-   "p1": 7e-05,
-   "lo": 0.00163,
-   "hi": 0.00248,
+   "p30": 0.00229,
+   "p7": 0.00054,
+   "p1": 8e-05,
+   "lo": 0.00177,
+   "hi": 0.00297,
    "prior30": 0.00114,
-   "lambda": 6.71e-05,
-   "L": -6.2079,
+   "lambda": 7.64e-05,
+   "L": -6.0761,
    "estado": "ESTAVEL",
    "guerra": null,
    "contrib": [
     [
      "Ataques e uso de força",
      "notícias de ataques",
-     -0.0902
+     -0.0951
     ],
     [
      "Ameaças",
      "notícias de ameaças",
-     -0.1348
+     -0.1258
     ],
     [
      "Movimentação militar",
      "tropas e exercícios",
-     0.0265
+     0.2884
     ],
     [
      "Volume de notícias",
      "atenção da imprensa",
-     -0.047
+     -0.0137
     ],
     [
      "Tom das notícias",
      "imprensa mundial",
-     -0.0809
+     -0.2485
     ],
     [
      "Ajuste geral do modelo",
@@ -1693,40 +1693,32 @@
    ],
    "fatores": [
     [
+     "up",
+     "Notícias de tropas, exercícios e alerta militar na última semana: bem acima do normal dos últimos 90 dias"
+    ],
+    [
      "down",
      "Tom das notícias sobre as partes na última semana: um pouco mais pesado que o normal dos últimos 90 dias"
     ],
     [
      "down",
-     "Ameaças entre as partes na última semana: um pouco abaixo do normal dos últimos 90 dias"
-    ],
-    [
-     "up",
-     "Equilíbrio entre gestos de cooperação e de conflito na última semana: dentro do normal dos últimos 90 dias"
+     "Ameaças entre as partes na última semana: dentro do normal dos últimos 90 dias"
     ]
    ],
    "sinais": {
-    "forca_z1": -0.526,
-    "forca_z7": -0.063,
-    "ameacas_z7": -1.023,
-    "postura_z7": 0.242,
-    "eventos_z7": -0.009,
-    "artigos_z7": 0.238,
-    "tom_z7": -1.486,
-    "goldstein_z7": 0.362
+    "forca_z1": -0.519,
+    "forca_z7": -0.593,
+    "ameacas_z7": -0.954,
+    "postura_z7": 2.63,
+    "eventos_z7": -0.439,
+    "artigos_z7": -0.147,
+    "tom_z7": -1.707,
+    "goldstein_z7": -0.085
    },
    "mercado": null,
    "validado": false,
-   "delta7": -0.00316,
+   "delta7": -0.00318,
    "serie": [
-    {
-     "d": "2026-09-27",
-     "p30": 0.00543,
-     "p7": 0.00127,
-     "p1": 0.00018,
-     "lo": 0.00317,
-     "hi": 0.00929
-    },
     {
      "d": "2026-09-28",
      "p30": 0.00701,
@@ -2438,6 +2430,14 @@
      "p1": 7e-05,
      "lo": 0.00163,
      "hi": 0.00248
+    },
+    {
+     "d": "2026-12-26",
+     "p30": 0.00229,
+     "p7": 0.00054,
+     "p1": 8e-05,
+     "lo": 0.00177,
+     "hi": 0.00297
     }
    ]
   }
