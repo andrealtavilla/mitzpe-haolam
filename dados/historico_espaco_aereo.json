@@ -1,0 +1,758 @@
+[
+ {
+  "em": "2026-11-30T00:39:27+00:00",
+  "ira-israel": {
+   "ira": 74,
+   "israel": 1
+  },
+  "russia-otan": {
+   "baltico": 4,
+   "polonia_leste": 4
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 75
+  }
+ },
+ {
+  "em": "2026-11-30T01:43:13+00:00",
+  "ira-israel": {
+   "ira": 85,
+   "israel": 0
+  },
+  "russia-otan": {
+   "baltico": 2,
+   "polonia_leste": 1
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 67
+  }
+ },
+ {
+  "em": "2026-11-30T02:15:16+00:00",
+  "ira-israel": {
+   "ira": 75,
+   "israel": 0
+  },
+  "russia-otan": {
+   "baltico": 5,
+   "polonia_leste": 0
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 80
+  }
+ },
+ {
+  "em": "2026-11-30T02:18:28+00:00",
+  "ira-israel": {
+   "ira": 75,
+   "israel": 0
+  },
+  "russia-otan": {
+   "baltico": 4,
+   "polonia_leste": 0
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 79
+  }
+ },
+ {
+  "em": "2026-11-30T19:34:17+00:00",
+  "ira-israel": {
+   "ira": 69,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 13
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 38
+  }
+ },
+ {
+  "em": "2026-12-01T16:20:36+00:00",
+  "ira-israel": {
+   "ira": 75,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 21,
+   "polonia_leste": 14
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 29
+  }
+ },
+ {
+  "em": "2026-12-02T15:13:29+00:00",
+  "ira-israel": {
+   "ira": 72,
+   "israel": 8
+  },
+  "russia-otan": {
+   "baltico": 34,
+   "polonia_leste": 18
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 47
+  }
+ },
+ {
+  "em": "2026-12-03T19:46:27+00:00",
+  "ira-israel": {
+   "ira": 77,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 27,
+   "polonia_leste": 14
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 42
+  }
+ },
+ {
+  "em": "2026-12-04T13:28:36+00:00",
+  "ira-israel": {
+   "ira": 83,
+   "israel": 11
+  },
+  "russia-otan": {
+   "baltico": 35,
+   "polonia_leste": 13
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 76
+  }
+ },
+ {
+  "em": "2026-12-05T01:07:52+00:00",
+  "ira-israel": {
+   "ira": 76,
+   "israel": 2
+  },
+  "russia-otan": {
+   "baltico": 4,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 84
+  }
+ },
+ {
+  "em": "2026-12-05T15:50:12+00:00",
+  "ira-israel": {
+   "ira": 75,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 11
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 39
+  }
+ },
+ {
+  "em": "2026-12-06T00:20:44+00:00",
+  "ira-israel": {
+   "ira": 81,
+   "israel": 7
+  },
+  "russia-otan": {
+   "baltico": 2,
+   "polonia_leste": 9
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 65
+  }
+ },
+ {
+  "em": "2026-12-06T07:57:49+00:00",
+  "ira-israel": {
+   "ira": 59,
+   "israel": 9
+  },
+  "russia-otan": {
+   "baltico": 22,
+   "polonia_leste": 12
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 82
+  }
+ },
+ {
+  "em": "2026-12-06T20:46:05+00:00",
+  "ira-israel": {
+   "ira": 59,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 34,
+   "polonia_leste": 19
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 36
+  }
+ },
+ {
+  "em": "2026-12-07T08:41:18+00:00",
+  "ira-israel": {
+   "ira": 47,
+   "israel": 9
+  },
+  "russia-otan": {
+   "baltico": 29,
+   "polonia_leste": 10
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 79
+  }
+ },
+ {
+  "em": "2026-12-08T02:23:46+00:00",
+  "ira-israel": {
+   "ira": 58,
+   "israel": 1
+  },
+  "russia-otan": {
+   "baltico": 5,
+   "polonia_leste": 1
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 74
+  }
+ },
+ {
+  "em": "2026-12-08T18:52:44+00:00",
+  "ira-israel": {
+   "ira": 55,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 13,
+   "polonia_leste": 5
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 34
+  }
+ },
+ {
+  "em": "2026-12-09T11:45:59+00:00",
+  "ira-israel": {
+   "ira": 68,
+   "israel": 11
+  },
+  "russia-otan": {
+   "baltico": 29,
+   "polonia_leste": 15
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 65
+  }
+ },
+ {
+  "em": "2026-12-10T03:25:40+00:00",
+  "ira-israel": {
+   "ira": 54,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 2,
+   "polonia_leste": 0
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 82
+  }
+ },
+ {
+  "em": "2026-12-10T23:14:25+00:00",
+  "ira-israel": {
+   "ira": 52,
+   "israel": 3
+  },
+  "russia-otan": {
+   "baltico": 10,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 39
+  }
+ },
+ {
+  "em": "2026-12-11T15:29:25+00:00",
+  "ira-israel": {
+   "ira": 67,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 32,
+   "polonia_leste": 11
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 54
+  }
+ },
+ {
+  "em": "2026-12-12T09:49:19+00:00",
+  "ira-israel": {
+   "ira": 64,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 12,
+   "polonia_leste": 9
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 91
+  }
+ },
+ {
+  "em": "2026-12-13T04:45:44+00:00",
+  "ira-israel": {
+   "ira": 92,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 8,
+   "polonia_leste": 1
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 87
+  }
+ },
+ {
+  "em": "2026-12-13T21:59:59+00:00",
+  "ira-israel": {
+   "ira": 37,
+   "israel": 8
+  },
+  "russia-otan": {
+   "baltico": 19,
+   "polonia_leste": 7
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 26
+  }
+ },
+ {
+  "em": "2026-12-14T14:37:36+00:00",
+  "ira-israel": {
+   "ira": 64,
+   "israel": 14
+  },
+  "russia-otan": {
+   "baltico": 34,
+   "polonia_leste": 20
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 60
+  }
+ },
+ {
+  "em": "2026-12-15T14:15:10+00:00",
+  "ira-israel": {
+   "ira": 72,
+   "israel": 9
+  },
+  "russia-otan": {
+   "baltico": 33,
+   "polonia_leste": 17
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 62
+  }
+ },
+ {
+  "em": "2026-12-16T08:44:39+00:00",
+  "ira-israel": {
+   "ira": 78,
+   "israel": 8
+  },
+  "russia-otan": {
+   "baltico": 14,
+   "polonia_leste": 11
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 71
+  }
+ },
+ {
+  "em": "2026-12-16T21:16:48+00:00",
+  "ira-israel": {
+   "ira": 35,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 16,
+   "polonia_leste": 18
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 44
+  }
+ },
+ {
+  "em": "2026-12-17T06:15:32+00:00",
+  "ira-israel": {
+   "ira": 66,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 33,
+   "polonia_leste": 5
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 72
+  }
+ },
+ {
+  "em": "2026-12-17T13:34:31+00:00",
+  "ira-israel": {
+   "ira": 80,
+   "israel": 8
+  },
+  "russia-otan": {
+   "baltico": 38,
+   "polonia_leste": 26
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 75
+  }
+ },
+ {
+  "em": "2026-12-17T22:20:06+00:00",
+  "ira-israel": {
+   "ira": 47,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 15,
+   "polonia_leste": 9
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 21
+  }
+ },
+ {
+  "em": "2026-12-18T05:41:29+00:00",
+  "ira-israel": {
+   "ira": 109,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 28,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 73
+  }
+ },
+ {
+  "em": "2026-12-18T13:07:26+00:00",
+  "ira-israel": {
+   "ira": 84,
+   "israel": 18
+  },
+  "russia-otan": {
+   "baltico": 49,
+   "polonia_leste": 23
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 76
+  }
+ },
+ {
+  "em": "2026-12-18T22:14:37+00:00",
+  "ira-israel": {
+   "ira": 36,
+   "israel": 4
+  },
+  "russia-otan": {
+   "baltico": 16,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 34
+  }
+ },
+ {
+  "em": "2026-12-19T05:30:35+00:00",
+  "ira-israel": {
+   "ira": 99,
+   "israel": 1
+  },
+  "russia-otan": {
+   "baltico": 16,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 69
+  }
+ },
+ {
+  "em": "2026-12-19T12:37:00+00:00",
+  "ira-israel": {
+   "ira": 87,
+   "israel": 9
+  },
+  "russia-otan": {
+   "baltico": 38,
+   "polonia_leste": 21
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 76
+  }
+ },
+ {
+  "em": "2026-12-19T21:32:08+00:00",
+  "ira-israel": {
+   "ira": 42,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 14,
+   "polonia_leste": 7
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 37
+  }
+ },
+ {
+  "em": "2026-12-20T05:25:11+00:00",
+  "ira-israel": {
+   "ira": 94,
+   "israel": 10
+  },
+  "russia-otan": {
+   "baltico": 25,
+   "polonia_leste": 7
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 88
+  }
+ },
+ {
+  "em": "2026-12-20T12:42:46+00:00",
+  "ira-israel": {
+   "ira": 91,
+   "israel": 12
+  },
+  "russia-otan": {
+   "baltico": 39,
+   "polonia_leste": 22
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 91
+  }
+ },
+ {
+  "em": "2026-12-20T21:49:05+00:00",
+  "ira-israel": {
+   "ira": 34,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 16,
+   "polonia_leste": 9
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 30
+  }
+ },
+ {
+  "em": "2026-12-21T05:58:09+00:00",
+  "ira-israel": {
+   "ira": 116,
+   "israel": 13
+  },
+  "russia-otan": {
+   "baltico": 32,
+   "polonia_leste": 5
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 81
+  }
+ },
+ {
+  "em": "2026-12-21T15:53:52+00:00",
+  "ira-israel": {
+   "ira": 72,
+   "israel": 9
+  },
+  "russia-otan": {
+   "baltico": 33,
+   "polonia_leste": 12
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 31
+  }
+ },
+ {
+  "em": "2026-12-22T00:52:46+00:00",
+  "ira-israel": {
+   "ira": 70,
+   "israel": 7
+  },
+  "russia-otan": {
+   "baltico": 6,
+   "polonia_leste": 7
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 57
+  }
+ },
+ {
+  "em": "2026-12-22T14:26:30+00:00",
+  "ira-israel": {
+   "ira": 90,
+   "israel": 10
+  },
+  "russia-otan": {
+   "baltico": 42,
+   "polonia_leste": 21
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 69
+  }
+ },
+ {
+  "em": "2026-12-22T23:24:14+00:00",
+  "ira-israel": {
+   "ira": 89,
+   "israel": 5
+  },
+  "russia-otan": {
+   "baltico": 3,
+   "polonia_leste": 7
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 41
+  }
+ },
+ {
+  "em": "2026-12-23T06:20:28+00:00",
+  "ira-israel": {
+   "ira": 101,
+   "israel": 10
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 11
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 69
+  }
+ },
+ {
+  "em": "2026-12-23T14:10:41+00:00",
+  "ira-israel": {
+   "ira": 65,
+   "israel": 11
+  },
+  "russia-otan": {
+   "baltico": 37,
+   "polonia_leste": 14
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 81
+  }
+ },
+ {
+  "em": "2026-12-23T23:20:19+00:00",
+  "ira-israel": {
+   "ira": 62,
+   "israel": 7
+  },
+  "russia-otan": {
+   "baltico": 8,
+   "polonia_leste": 10
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 47
+  }
+ },
+ {
+  "em": "2026-12-24T06:29:24+00:00",
+  "ira-israel": {
+   "ira": 96,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 19,
+   "polonia_leste": 9
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 73
+  }
+ },
+ {
+  "em": "2026-12-24T19:01:31+00:00",
+  "ira-israel": {
+   "ira": 71,
+   "israel": 14
+  },
+  "russia-otan": {
+   "baltico": 15,
+   "polonia_leste": 8
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 45
+  }
+ },
+ {
+  "em": "2026-12-25T06:36:45+00:00",
+  "ira-israel": {
+   "ira": 98,
+   "israel": 7
+  },
+  "russia-otan": {
+   "baltico": 15,
+   "polonia_leste": 5
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 79
+  }
+ },
+ {
+  "em": "2026-12-25T18:53:18+00:00",
+  "ira-israel": {
+   "ira": 79,
+   "israel": 3
+  },
+  "russia-otan": {
+   "baltico": 6,
+   "polonia_leste": 14
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 31
+  }
+ },
+ {
+  "em": "2026-12-26T06:20:29+00:00",
+  "ira-israel": {
+   "ira": 99,
+   "israel": 3
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 2
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 73
+  }
+ },
+ {
+  "em": "2026-12-26T13:34:27+00:00",
+  "ira-israel": {
+   "ira": 72,
+   "israel": 6
+  },
+  "russia-otan": {
+   "baltico": 30,
+   "polonia_leste": 14
+  },
+  "china-taiwan": {
+   "estreito_taiwan": 72
+  }
+ }
+]
